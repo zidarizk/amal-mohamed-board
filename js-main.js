@@ -3,9 +3,9 @@ function renderLanding(root) {
   const code = new URLSearchParams(location.search).get('room') || '';
   root.innerHTML = `
   <div class="landing">
-    <img class="logo" src="${window.AMAL_LOGO}" alt="شعار سبورة أمل محمد — معلمة قرآن">
+    <img class="logo" src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد — معلمة قرآن">
     <div>
-      <h1>سبورة أمل محمد</h1>
+      <h1>المعلمة أمال محمد</h1>
       <div class="en">AMAL MOHAMED · QURAN BOARD</div>
     </div>
     <p>سبورة تفاعلية لتعليم القرآن والتجويد للأطفال: نص مصحف ملوّن بأحكام التجويد، تفسير ميسّر، مؤقتات تحفيزية، وأسئلة يجيب عنها التلاميذ من جوالاتهم أثناء حصة جوجل ميت.</p>
@@ -28,8 +28,8 @@ function boot() {
   const role = p.get('role');
   root.innerHTML = '';
   document.body.style.background = '';
-  if (role === 'teacher') { document.title = 'سبورة أمل محمد — لوحة المعلمة'; renderTeacher(root); }
-  else if (role === 'student') { document.title = 'سبورة أمل محمد — إجابات التلميذ'; renderStudent(root, (p.get('room') || '').toUpperCase()); }
-  else { document.title = 'سبورة أمل محمد — سبورة القرآن التفاعلية'; renderLanding(root); }
+  if (role === 'teacher') { document.title = 'المعلمة أمال محمد — لوحة المعلمة'; renderTeacher(root); }
+  else if (role === 'student') { document.title = 'المعلمة أمال محمد — إجابات التلميذ'; renderStudent(root, (p.get('room') || '').toUpperCase()); }
+  else { document.title = 'المعلمة أمال محمد — سبورة القرآن التفاعلية'; renderLanding(root); }
 }
 window.addEventListener('DOMContentLoaded', boot);
