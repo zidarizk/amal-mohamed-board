@@ -29,11 +29,61 @@ function renderStudent(root, preCode) {
     <div class="card hidden" id="qCard">
       <div class="row" style="justify-content:space-between;font-size:12.5px;color:var(--muted)">
         <span id="qSurah"></span><span class="big-stars" id="qStars"></span>
+const S = { name: store.get('name', ''), code: (store.get('room', '') || ''), joined: false, room: null, state: null, answer: null, lastQid: 0, connected: false, celebrate: false };
+
+function renderStudent(root, preCode) {
+  root.innerHTML = `
+  <div class="student">
+    <div class="stu-head">
+      <img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد">
+      <div style="font-weight:800;font-size:20px">المعلمة أمال محمد</div>
+      <div class="src">سبورة القرآن التفاعلية — أجب واكتب من جوالك</div>
+      <button class="btn sm ghost" id="sMute" type="button">🔔</button>
+    </div>
+    <div class="card" id="joinCard">
+      <h2><span class="em">🔑</span> ادخل إلى الحلقة</h2>
+      <label class="lbl">اسمك</label>
+      <input type="text" id="sName" value="${esc(S.name)}" placeholder="اكتب اسمك" autocomplete="name">
+      <label class="lbl" style="margin-top:10px">كود الغرفة</label>
+      <input type="text" id="sCode" value="${esc(preCode || S.code)}" placeholder="مثال: K7MA9QW2" maxlength="8" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center;font-weight:800">
+      <button class="btn primary" id="joinBtn" type="button" style="width:100%;margin-top:12px;font-size:17px;padding:12px">دخول</button>
+      <div class="src" id="joinErr" style="color:#c0392b"></div>
+      <div class="src" style="margin-top:10px;background:var(--mint-l);padding:8px 10px;border-radius:12px">🔒 اكتب اسمك الأول فقط. ما تكتبه أو ترسمه هنا يراه معلمك وباقي الحلقة، فلا تكتب رقم هاتف أو عنوان أو أي معلومة شخصية.</div>
+    </div>
+    <div class="card hidden" id="waitCard">
+      <div class="center" style="padding:10px 0">
+        <div style="font-size:44px">⏳</div>
+        <div style="font-weight:800;font-size:17px;margin-top:6px">في انتظار المعلمة…</div>
+        <div class="src">أهلاً <b id="wName"></b> — ابقَ في هذه الصفحة، سيظهر السؤال هنا تلقائيًا.</div>
+        <div class="src" id="wNet" style="margin-top:8px">جارٍ الاتصال…</div>
+      </div>
+    </div>
+    <div class="card hidden" id="qCard">
+      <div class="row" style="justify-content:space-between;font-size:12.5px;color:var(--muted)">
+        <span id="qSurah"></span><span class="big-stars" id="qStars"></span>
       </div>
       <div id="qAyah" style="font-family:'Amiri Quran',serif;font-size:19px;text-align:center;line-height:2;color:#8a7a4a;margin:4px 0 10px"></div>
       <div class="qtext" id="qText" style="font-size:19px"></div>
       <div class="opts" id="qOptsStu"></div>
       <div class="status" id="qStatus"></div>
+    </div>
+    <div class="card hidden" id="drawCard">
+      <h2><span class="em">🖊️</span> لوحتي للمعلمة</h2>
+      <div class="src">اكتب أو ارسم بإصبعك، وتظهر لوحتك عند المعلمة على طول.</div>
+      <div class="wb-mini"><canvas id="sCv" width="340" height="250"></canvas></div>
+      <div class="row" style="margin-top:8px;align-items:center">
+        <span class="src">اللون</span>
+        <button class="dot-btn on" data-c="#1f2d3a" style="--c:#1f2d3a" type="button"></button>
+        <button class="dot-btn" data-c="#e0524b" style="--c:#e0524b" type="button"></button>
+        <button class="dot-btn" data-c="#2fb59a" style="--c:#2fb59a" type="button"></button>
+        <button class="dot-btn" data-c="#2f6fdb" style="--c:#2f6fdb" type="button"></button>
+        <span class="spacer" style="flex:1"></span>
+        <button class="btn sm" id="sUndo" type="button">↩︎</button>
+        <button class="btn sm" id="sClear" type="button">مسح</button>
+      </div>
+      <input type="text" id="sTxt" placeholder="أو اكتب كلمة هنا (مثال: الصمد)">
+      <button class="btn primary" id="sSend" type="button" style="width:100%;margin-top:8px">📤 أرسل لوحتي للمعلمة</button>
+      <div class="status" id="sDrawSt"></div>
     </div>
     <div class="foot">النص القرآني والتفسير من Quran.com — التلاوة: مشاري العفاسي عبر EveryAyah.</div>
   </div>`;
@@ -55,12 +105,16 @@ function initStudent(preCode) {
   joinBtn.addEventListener('click', go);
   qs('#sCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
   qs('#sName').addEventListener('keydown', (e) => { if (e.key === 'Enter') qs('#sCode').focus(); });
+  qs('#sMute').textContent = SOUND ? '🔔' : '🔇';
+  qs('#sMute').addEventListener('click', () => { setSound(!SOUND); qs('#sMute').textContent = SOUND ? '🔔' : '🔇'; if (SOUND) sndOk(); });
   if (preCode && S.name) go();
 }
 
 function joinRoom() {
   qs('#joinCard').classList.add('hidden');
   qs('#waitCard').classList.remove('hidden');
+  qs('#drawCard').classList.remove('hidden');
+  initDraw();
   qs('#wName').textContent = S.name;
   S.joined = true;
   if (S.room && S.room.client) { try { S.room.client.end(true); } catch (e) {} }
@@ -138,4 +192,48 @@ function sendAnswer(qid, choice) {
   if (!S.room) return;
   S.room.publish(S.room.topic + 'answer', { name: S.name, qid, choice, ts: Date.now() });
   beep(720, 0.07);
+}
+
+
+/* ===== لوحة التلميذ ===== */
+function initDraw() {
+  const cv = qs('#sCv'); if (!cv) return;
+  const ctx = cv.getContext('2d');
+  let color = '#1f2d3a', drawing = false, timer = null;
+  const undoStack = [];
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pos = (e) => {
+    const r = cv.getBoundingClientRect();
+    const t = e.touches ? e.touches[0] : e;
+    return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
+  };
+  const snap = () => { try { undoStack.push(cv.toDataURL()); if (undoStack.length > 12) undoStack.shift(); } catch (e) {} };
+  const down = (e) => { e.preventDefault(); snap(); drawing = true; const p = pos(e); ctx.strokeStyle = color; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const move = (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
+  const up = () => { if (!drawing) return; drawing = false; queueSend(); };
+  cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move);
+  window.addEventListener('pointerup', up);
+  cv.addEventListener('touchstart', down, { passive: false });
+  cv.addEventListener('touchmove', move, { passive: false });
+  cv.addEventListener('touchend', up);
+  qsa('.dot-btn', qs('#drawCard')).forEach((b) => b.addEventListener('click', () => {
+    qsa('.dot-btn', qs('#drawCard')).forEach((x) => x.classList.remove('on'));
+    b.classList.add('on'); color = b.dataset.c;
+  }));
+  qs('#sUndo').addEventListener('click', () => {
+    const d = undoStack.pop(); if (!d) return;
+    const im = new Image(); im.onload = () => { ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(im, 0, 0); queueSend(); }; im.src = d;
+  });
+  qs('#sClear').addEventListener('click', () => { snap(); ctx.clearRect(0, 0, cv.width, cv.height); sendBoard(); });
+  qs('#sSend').addEventListener('click', sendBoard);
+  qs('#sTxt').addEventListener('keydown', (e) => { if (e.key === 'Enter') sendBoard(); });
+  function queueSend() { clearTimeout(timer); timer = setTimeout(sendBoard, 900); }
+  function sendBoard() {
+    if (!S.room || !S.room.connected) { qs('#sDrawSt').textContent = 'لا يوجد اتصال الآن…'; return; }
+    let img = '';
+    try { img = cv.toDataURL('image/png'); } catch (e) {}
+    S.room.publish(S.room.topic + 'draw', { name: S.name, img, text: (qs('#sTxt').value || '').trim(), ts: Date.now() });
+    qs('#sDrawSt').textContent = 'وصلت للمعلمة ✓';
+    beep(700, 0.07, 'sine', 0.12);
+  }
 }
