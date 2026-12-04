@@ -3,7 +3,7 @@
   var DATA = window.SFX_DATA || {};
   var players = {};
   var primed = false;
-  var VOL = { applause: 0.95, bravo: 1.0, hehe: 0.9, wrong: 0.8 };
+  var VOL = { applause: 0.95, bravo: 1.0, giggle: 0.9, hehe: 0.85, pop: 0.8, wrong: 0.8 };
 
   function make(name) {
     var b64 = DATA[name];
@@ -59,9 +59,15 @@
   }
   window.sfxPlay = play;
   window.sfxCorrect = function () {
+    play('pop');
+    setTimeout(function () { play('applause'); }, 90);
+    setTimeout(function () { play('bravo'); }, 620);
+    setTimeout(function () { play('giggle'); }, 1950);
+  };
+  window.sfxCelebrate = function () {
     play('applause');
-    setTimeout(function () { play('bravo'); }, 600);
-    setTimeout(function () { play('hehe'); }, 2000);
+    setTimeout(function () { play('bravo'); }, 500);
+    setTimeout(function () { play('hehe'); }, 1800);
   };
   window.sfxWrong = function () { play('wrong'); };
   window.sfxPrime = prime;
