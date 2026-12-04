@@ -1,5 +1,6 @@
 /* sfx.js — plays real mp3 files (applause, bravo, hehe, wrong) with mobile unlock */
 (function () {
+(function () {
   var DATA = window.SFX_DATA || {};
   var players = {};
   var primed = false;
