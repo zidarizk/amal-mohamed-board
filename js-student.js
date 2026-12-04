@@ -5,8 +5,8 @@ function renderStudent(root, preCode) {
   root.innerHTML = `
   <div class="student">
     <div class="stu-head">
-      <img src="${window.AMAL_LOGO}" alt="شعار سبورة أمل محمد">
-      <div style="font-weight:800;font-size:20px">سبورة أمل محمد</div>
+      <img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد">
+      <div style="font-weight:800;font-size:20px">المعلمة أمال محمد</div>
       <div class="src">سبورة القرآن التفاعلية — أجب من جوالك</div>
     </div>
     <div class="card" id="joinCard">
