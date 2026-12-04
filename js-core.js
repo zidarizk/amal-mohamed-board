@@ -48,6 +48,84 @@ const TAJWEED = {
   ghunnah: { name: 'غُنّة', color: '#c2185b', hint: 'صوت من الأنف بمقدار حركتين في النون والميم المشددة' },
   ham_wasl: { name: 'همزة وصل', color: '#9aa8a4', hint: 'تُنطق في الابتداء وتسقط في الوصل' },
   laam_shamsiyah: { name: 'لام شمسية', color: '#9aa8a4', hint: 'تُكتب ولا تُنطق، والحرف بعدها مشدد' },
+const qs = (s, r = document) => r.querySelector(s);
+const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
+const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('amal:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+  set(k, v) { try { localStorage.setItem('amal:' + k, JSON.stringify(v)); } catch (e) {} }
+};
+const DATA = (window.SURAH_DATA && window.SURAH_DATA.surahs) || {};
+let SOUND = store.get('sound', true);
+function setSound(on) { SOUND = !!on; store.set('sound', SOUND); return SOUND; }
+function soundLabel() { return SOUND ? '🔔 الصوت' : '🔇 صامت'; }
+
+function toast(msg, ms = 2200) {
+  const t = document.createElement('div');
+  t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
+  setTimeout(() => t.remove(), ms);
+}
+function confetti(n = 44) {
+  const colors = ['#2fb59a', '#ff7a59', '#f7b731', '#7b3fa0', '#43c6a8', '#ff9f80'];
+  for (let i = 0; i < n; i++) {
+    const c = document.createElement('div');
+    c.className = 'confetti';
+    c.style.left = Math.random() * 100 + 'vw';
+    c.style.background = colors[i % colors.length];
+    c.style.animationDelay = Math.random() * 0.5 + 's';
+    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 2600);
+  }
+}
+let AC = null;
+function beep(freq = 660, dur = 0.13, type = 'sine', vol = 0.18) {
+  if (!SOUND) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(AC.destination);
+    g.gain.setValueAtTime(vol, AC.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + dur);
+    o.start(); o.stop(AC.currentTime + dur);
+  } catch (e) {}
+}
+function noiseBurst(dur = 0.5, vol = 0.09) {
+  if (!SOUND) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const n = Math.floor(AC.sampleRate * dur);
+    const buf = AC.createBuffer(1, n, AC.sampleRate);
+    const d = buf.getChannelData(0);
+    for (let i = 0; i < n; i++) {
+      const env = Math.pow(1 - i / n, 2.2);
+      d[i] = (Math.random() * 2 - 1) * env;
+    }
+    const src = AC.createBufferSource(); src.buffer = buf;
+    const bp = AC.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 1800; bp.Q.value = 0.8;
+    const g = AC.createGain(); g.gain.value = vol;
+    src.connect(bp); bp.connect(g); g.connect(AC.destination);
+    src.start();
+  } catch (e) {}
+}
+const sndOk = () => {
+  [784, 988, 1175].forEach((f, i) => setTimeout(() => beep(f, 0.13, 'sine', 0.16), i * 95));
+  setTimeout(() => noiseBurst(0.55, 0.07), 240);
+};
+const sndWin = () => {
+  [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => beep(f, 0.16, 'sine', 0.18), i * 105));
+  setTimeout(() => noiseBurst(0.9, 0.1), 420);
+};
+const sndNo = () => { beep(392, 0.13, 'sine', 0.13); setTimeout(() => beep(294, 0.2, 'sine', 0.11), 130); };
+const sndTick = () => beep(1050, 0.045, 'triangle', 0.07);
+const sndTimer = () => { [660, 880, 660, 880, 1320].forEach((f, i) => setTimeout(() => beep(f, 0.18, 'sine', 0.2), i * 190)); };
+
+/* ===== التجويد ===== */
+const TAJWEED = {
+  ghunnah: { name: 'غُنّة', color: '#c2185b', hint: 'صوت من الأنف بمقدار حركتين في النون والميم المشددة' },
+  ham_wasl: { name: 'همزة وصل', color: '#9aa8a4', hint: 'تُنطق في الابتداء وتسقط في الوصل' },
+  laam_shamsiyah: { name: 'لام شمسية', color: '#9aa8a4', hint: 'تُكتب ولا تُنطق، والحرف بعدها مشدد' },
   slnt: { name: 'حرف لا يُنطق', color: '#b3bdb9', hint: 'يُكتب في الرسم ولا يُنطق' },
   qalaqah: { name: 'قلقلة', color: '#e08b00', hint: 'اهتزاز الصوت في حروف (قُطْبُ جَدٍّ) عند السكون' },
   ikhafa: { name: 'إخفاء', color: '#00897b', hint: 'نون ساكنة أو تنوين بين الإظهار والإدغام مع غنة' },
@@ -137,6 +215,7 @@ class Room {
       this.h.onStatus && this.h.onStatus('on');
       if (this.role === 'teacher') {
         this.sub(this.topic + 'answer'); this.sub(this.topic + 'join'); this.sub(this.topic + 'leave');
+        this.sub(this.topic + 'draw');
         this.publish(this.topic + 'live', { teacher: true, ts: Date.now() }, true);
         this.h.onReady && this.h.onReady();
       } else {
@@ -163,7 +242,7 @@ class Room {
 function makeCode() {
   const A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
   let s = '';
-  for (let i = 0; i < 4; i++) s += A[Math.floor(Math.random() * A.length)];
+  for (let i = 0; i < 8; i++) s += A[Math.floor(Math.random() * A.length)];
   return s;
 }
 function joinURL(code) {
