@@ -280,6 +280,300 @@ function initTeacher() {
   qs('#stuList').addEventListener('click', (e) => {
     const b = e.target.closest('[data-star]');
     if (!b) return;
+const T = {
+  surah: store.get('surah', 112), ayah: 0, fs: store.get('fs', 1),
+  code: store.get('room', null), room: null, connected: false,
+  qid: 0, question: null, answers: {}, reveal: false, correct: null,
+  points: store.get('points', {}), names: [],
+  blanks: new Set(), blankMode: false, penOn: false,
+  reciter: 'Alafasy_128kbps', audio: null, timer: null, timerEnd: 0, timerTotal: 0, timerPaused: false,
+  tafsirTab: 'muyassar', word: null
+};
+
+function tafsirOf(verse, which) {
+  return (which === 'saadi' ? verse.saadi : verse.muyassar) || '';
+}
+function curSurah() { return DATA[T.surah]; }
+function curVerse() { const s = curSurah(); return s ? s.verses[T.ayah] : null; }
+
+function renderTeacher(root) {
+  const surahs = Object.values(DATA).sort((a, b) => a.n - b.n);
+  const opts = surahs.map((s) => '<option value="' + s.n + '"' + (s.n === T.surah ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.versesCount + ')</option>').join('');
+  root.innerHTML = `
+  <div class="topbar"><div class="inner">
+    <div class="brand"><img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد"><div>المعلمة أمال محمد<small>AMAL MOHAMED</small></div></div>
+    <div class="spacer"></div>
+    <div class="chip"><span class="dot" id="netdot"></span> كود الغرفة <b id="roomcode">----</b>
+      <button class="btn sm ghost" id="copyLink" type="button">نسخ رابط التلاميذ</button>
+      <button class="btn sm ghost" id="qrBtn" type="button">كود QR</button>
+      <button class="btn sm ghost" id="newCode" type="button">غرفة جديدة</button>
+    </div>
+    <button class="btn sm ghost" id="quizBtn" type="button">🏆 المسابقات</button>
+    <button class="btn sm ghost" id="wbBtn" type="button">🖊️ اللوحة البيضاء</button>
+    <button class="btn sm ghost" id="muteBtn" type="button">🔔 الصوت</button>
+    <button class="btn sm ghost" id="helpBtn" type="button">طريقة الاستخدام في جوجل ميت</button>
+  </div></div>
+  <div class="wrap">
+    <div class="grid">
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="card">
+          <div class="row" style="justify-content:space-between">
+            <div class="row">
+              <select id="surahSel" title="اختر السورة">${opts}</select>
+              <button class="btn sm" id="prevAyah" type="button">◀ السابقة</button>
+              <span class="chip" style="padding:4px 10px">الآية <b id="ayahNum" style="font-size:15px">١</b></span>
+              <button class="btn sm" id="nextAyah" type="button">التالية ▶</button>
+            </div>
+            <div class="row">
+              <button class="btn sm" id="fsDown" type="button">أ-</button>
+              <button class="btn sm" id="fsUp" type="button">أ+</button>
+              <button class="btn sm" id="playBtn" type="button">▶ تلاوة</button>
+              <button class="btn sm" id="blankBtn" type="button">إخفاء كلمات</button>
+              <button class="btn sm" id="penBtn" type="button">✏️ قلم</button>
+              <button class="btn sm" id="tjBtn" type="button">📚 التجويد</button>
+            </div>
+          </div>
+          <div class="mushaf-wrap" style="margin-top:10px">
+            <div class="mushaf" id="mushaf"></div>
+            <canvas class="pen hidden" id="penCanvas"></canvas>
+          </div>
+          <div class="row" id="penBar" style="margin-top:8px;display:none">
+            <span class="lbl" style="margin:0">اللون:</span>
+            <button class="btn sm" data-pen="#e05b4d" type="button" style="background:#fdeceb;color:#c0392b">أحمر</button>
+            <button class="btn sm" data-pen="#1565c0" type="button" style="background:#e8f0fb;color:#1565c0">أزرق</button>
+            <button class="btn sm" data-pen="#1d9e6f" type="button" style="background:#e6f7ef;color:#1d9e6f">أخضر</button>
+            <button class="btn sm" data-pen="#1e2f2c" type="button" style="background:#eef2f1;color:#1e2f2c">أسود</button>
+            <button class="btn sm" id="penErase" type="button">ممحاة</button>
+            <button class="btn sm" id="penClear" type="button">مسح الكل</button>
+          </div>
+          <div class="legend" id="legend"></div>
+          <div class="tj-note">اضغطي على أي كلمة لشرحها، وعلى أي آية لفتح تفسيرها.</div>
+        </div>
+        <div class="card" id="wordCard" style="display:none">
+          <h2><span class="em">💡</span> شرح الكلمة</h2>
+          <div class="word-panel">
+            <div class="row" style="justify-content:space-between">
+              <span class="w" id="wWord"></span>
+              <button class="btn sm ghost" id="wClose" type="button">إغلاق</button>
+            </div>
+            <div id="wTafsir" style="margin-top:6px;line-height:1.9"></div>
+            <label class="lbl" style="margin-top:8px">ملاحظتك على الكلمة (تُحفظ في جهازك)</label>
+            <textarea id="wNote" placeholder="مثال: (الصمد) أي الذي يقصده الناس في حوائجهم"></textarea>
+          </div>
+        </div>
+        <div class="card">
+          <h2><span class="em">📖</span> التفسير <span id="tafsirRef" style="font-weight:600;font-size:12.5px;color:var(--muted)"></span></h2>
+          <div class="tabs">
+            <button class="tab on" data-tab="muyassar" type="button">التفسير الميسر</button>
+            <button class="tab" data-tab="saadi" type="button">تفسير السعدي</button>
+          </div>
+          <div class="tafsir-text" id="tafsirText"></div>
+          <div class="src" id="tafsirSrc"></div>
+        </div>
+      </div>
+
+      <div class="side">
+        <div class="card">
+          <h2><span class="em">⏱️</span> مؤقت تحفيزي</h2>
+          <div class="timer-box">
+            <div class="ring">
+              <svg width="118" height="118" viewBox="0 0 118 118">
+                <circle cx="59" cy="59" r="52" fill="none" stroke="#e9f5f1" stroke-width="11"></circle>
+                <circle id="ringFg" cx="59" cy="59" r="52" fill="none" stroke="#2fb59a" stroke-width="11" stroke-linecap="round"
+                  stroke-dasharray="326.7" stroke-dashoffset="0"></circle>
+              </svg>
+              <div class="t"><span id="tMin">00:00</span><small id="tLabel">جاهز</small></div>
+            </div>
+            <div style="flex:1">
+              <div class="timer-msg" id="tMsg">اختاري وقتًا وابدئي</div>
+              <div class="row" style="margin-top:8px">
+                <button class="btn sm" data-sec="60" type="button">١ د</button>
+                <button class="btn sm" data-sec="120" type="button">٢ د</button>
+                <button class="btn sm" data-sec="180" type="button">٣ د</button>
+                <button class="btn sm" data-sec="300" type="button">٥ د</button>
+              </div>
+              <div class="row" style="margin-top:8px">
+                <button class="btn primary sm" id="tStart" type="button">ابدأ</button>
+                <button class="btn sm" id="tPause" type="button">إيقاف مؤقت</button>
+                <button class="btn sm" id="tReset" type="button">تصفير</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">❓</span> سؤال للتلاميذ</h2>
+          <div id="qBuilder">
+            <input type="text" id="qText" placeholder="اكتبي السؤال… مثال: ما معنى (الصمد)؟">
+            <div id="qOpts" style="margin-top:8px"></div>
+            <div class="row" style="margin-top:6px">
+              <button class="btn sm ghost" id="addOpt" type="button">+ خيار</button>
+              <label class="lbl" style="margin:0;display:flex;align-items:center;gap:6px">الإجابة الصحيحة
+                <select id="qCorrect" style="width:auto"></select>
+              </label>
+            </div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary" id="askBtn" type="button">اعرضي السؤال على التلاميذ</button>
+            </div>
+          </div>
+          <div id="qLive" style="display:none">
+            <div class="qtext" id="qLiveText"></div>
+            <div class="bars" id="qBars"></div>
+            <div class="row" style="margin-top:10px">
+              <button class="btn primary sm" id="revealBtn" type="button">أظهري الإجابة الصحيحة</button>
+              <button class="btn sm" id="clearQ" type="button">سؤال جديد</button>
+            </div>
+            <div class="src" id="qCount"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">🖊️</span> لوحات التلاميذ <span style="font-weight:600;font-size:12.5px;color:var(--muted)">(ما يكتبه التلميذ يظهر هنا)</span></h2>
+          <div class="draw-grid" id="drawGrid"><div class="qempty">لم يرسل أحد لوحة بعد. التلميذ يفتح «لوحتي» على جواله ويكتب أو يرسم.</div></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn sm ghost" id="drawClear" type="button">مسح اللوحات</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2><span class="em">🌟</span> التلاميذ والنجوم</h2>
+          <div class="stu-list" id="stuList"><div class="qempty">لم ينضم أحد بعد. شاركي الكود أو رابط التلاميذ.</div></div>
+          <div class="row" style="margin-top:10px">
+            <button class="btn sm" id="pickBtn" type="button">اختاري تلميذًا عشوائيًا</button>
+            <button class="btn sm" id="starAll" type="button">نجمة للجميع</button>
+            <button class="btn sm ghost" id="joinLink2" type="button">رابط التلاميذ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="foot">
+      النص القرآني والتفسير من <a href="https://quran.com" target="_blank" rel="noopener">Quran.com API</a> — التفسير الميسر (مجمع الملك فهد) وتفسير السعدي.
+      التلاوة: مشاري راشد العفاسي عبر <a href="https://everyayah.com" target="_blank" rel="noopener">EveryAyah</a>.
+      شرح أحكام التجويد مبني على <a href="https://tjwid.com/tajweed/" target="_blank" rel="noopener">tjwid.com</a> و
+      <a href="https://quranweblearning.com/complete-tajweed-rules-beginners/" target="_blank" rel="noopener">Quran Web Learning</a>.
+      الاتصال بين المعلمة والتلاميذ عبر وسيط MQTT عام مجاني (بدون حساب).
+    </div>
+  </div>`;
+  initTeacher();
+}
+
+/* ===== منطق المعلمة ===== */
+function stripAr(s) {
+  return String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
+}
+
+function initTeacher() {
+  T.code = T.code || makeCode();
+  store.set('room', T.code);
+  qs('#roomcode').textContent = T.code;
+  if (!DATA[T.surah]) T.surah = 112;
+  T.ayah = Math.min(T.ayah, (curSurah() ? curSurah().verses.length - 1 : 0));
+
+  renderBoard(); renderLegend(); renderTafsir(); renderQOpts(); renderStudents();
+  qs('#mushaf').style.setProperty('--fs', T.fs);
+
+  /* --- الاتصال --- */
+  T.room = new Room(T.code, 'teacher', {
+    onStatus: (st, why) => {
+      const d = qs('#netdot');
+      d.className = 'dot ' + (st === 'on' ? 'on' : 'off');
+      T.connected = st === 'on';
+      if (st === 'off') toast(why || 'لا يوجد اتصال — التلاميذ لن يستطيعوا الإجابة');
+    },
+    onReady: () => { publishState(); },
+    onMessage: (kind, msg) => {
+      if (kind === 'hello' || kind === 'join') { publishState(); }
+      if (kind === 'join' && msg.name) {
+        if (!T.names.includes(msg.name)) { T.names.push(msg.name); toast('انضم ' + msg.name + ' 🌟'); }
+        renderStudents(); publishState();
+      } else if (kind === 'leave' && msg.name) {
+        T.names = T.names.filter((n) => n !== msg.name); renderStudents(); publishState();
+      } else if (kind === 'draw' && msg.name) {
+        if (!T.draws) T.draws = {};
+        T.draws[msg.name] = { img: msg.img || '', text: msg.text || '', ts: msg.ts || Date.now() };
+        renderDraws();
+      } else if (kind === 'answer' && msg.name) {
+        if (!T.question || msg.qid !== T.question.id) return;
+        if (!T.names.includes(msg.name)) T.names.push(msg.name);
+        T.answers[msg.name] = { choice: msg.choice, ts: msg.ts || Date.now() };
+        beep(880, 0.06, 'sine', 0.08);
+        renderBars(); renderStudents();
+      }
+    }
+  });
+  T.room.connect();
+  setInterval(() => { if (T.connected) publishState(); }, 15000);
+
+  /* --- التنقل والسورة --- */
+  qs('#surahSel').addEventListener('change', (e) => {
+    T.surah = +e.target.value; T.ayah = 0; T.blanks.clear(); store.set('surah', T.surah);
+    renderBoard(); renderTafsir(); renderLegend();
+  });
+  qs('#prevAyah').addEventListener('click', () => moveAyah(-1));
+  qs('#nextAyah').addEventListener('click', () => moveAyah(1));
+  qs('#fsUp').addEventListener('click', () => { T.fs = Math.min(1.7, T.fs + 0.1); store.set('fs', T.fs); qs('#mushaf').style.setProperty('--fs', T.fs); });
+  qs('#fsDown').addEventListener('click', () => { T.fs = Math.max(0.7, T.fs - 0.1); store.set('fs', T.fs); qs('#mushaf').style.setProperty('--fs', T.fs); });
+
+  qs('#playBtn').addEventListener('click', playAyah);
+  qs('#blankBtn').addEventListener('click', () => {
+    T.blankMode = !T.blankMode; T.blanks.clear();
+    qs('#blankBtn').classList.toggle('primary', T.blankMode);
+    if (T.blankMode) fillBlanks();
+    renderBoard();
+    toast(T.blankMode ? 'وضع إخفاء الكلمات: اضغطي الكلمة لكشفها' : 'عرض عادي');
+  });
+
+  /* --- النقر على الآيات والكلمات --- */
+  qs('#mushaf').addEventListener('click', (e) => {
+    const w = e.target.closest('.word');
+    if (w) {
+      const key = w.dataset.key, wi = +w.dataset.w;
+      if (w.classList.contains('blank')) { T.blanks.delete(wi); renderBoard(); return; }
+      showWord(key, wi); return;
+    }
+    const a = e.target.closest('.ayah');
+    if (a) { T.ayah = +a.dataset.i; renderBoard(); renderTafsir(); }
+  });
+
+  /* --- التفسير --- */
+  qsa('.tab').forEach((b) => b.addEventListener('click', () => {
+    qsa('.tab').forEach((x) => x.classList.remove('on')); b.classList.add('on');
+    T.tafsirTab = b.dataset.tab; renderTafsir();
+  }));
+
+  /* --- المؤقت --- */
+  qsa('[data-sec]').forEach((b) => b.addEventListener('click', () => setTimer(+b.dataset.sec)));
+  qs('#tStart').addEventListener('click', () => {
+    if (!T.timerTotal) setTimer(120);
+    if (T.timerPaused) { T.timerEnd = Date.now() + T.remain; T.timerPaused = false; }
+    startTicker(); toast('ابدأنا المؤقت ⏱️');
+  });
+  qs('#tPause').addEventListener('click', () => {
+    if (!T.timerTotal || T.timerPaused) return;
+    T.remain = Math.max(0, T.timerEnd - Date.now()); T.timerPaused = true;
+    clearInterval(T.timer); qs('#tLabel').textContent = 'متوقف'; beep(400, 0.1);
+  });
+  qs('#tReset').addEventListener('click', () => { clearInterval(T.timer); T.timerTotal = 0; T.timerPaused = false; drawRing(1); qs('#tMin').textContent = '00:00'; qs('#tLabel').textContent = 'جاهز'; qs('#tMsg').textContent = 'اختاري وقتًا وابدئي'; });
+
+  /* --- السؤال --- */
+  qs('#addOpt').addEventListener('click', () => { if (qsa('#qOpts .opt-input').length < 4) { renderQOpts(qsa('#qOpts input').map((i) => i.value)); } });
+  qs('#askBtn').addEventListener('click', askQuestion);
+  qs('#revealBtn').addEventListener('click', () => {
+    if (!T.question) return;
+    T.reveal = true; T.correct = +qs('#qCorrect').value;
+    publishState(); renderBars(); sndWin(); confetti(50);
+    toast('تم إظهار الإجابة الصحيحة');
+  });
+  qs('#clearQ').addEventListener('click', () => {
+    T.question = null; T.reveal = false; T.answers = {};
+    qs('#qLive').style.display = 'none'; qs('#qBuilder').style.display = '';
+    publishState();
+  });
+
+  /* --- التلاميذ --- */
+  qs('#stuList').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-star]');
+    if (!b) return;
     const name = b.dataset.star, d = +b.dataset.d;
     T.points[name] = Math.max(0, (T.points[name] || 0) + d);
     store.set('points', T.points); renderStudents(); publishState();
@@ -311,6 +605,8 @@ function initTeacher() {
     toast('غرفة جديدة: ' + T.code);
   });
   qs('#helpBtn').addEventListener('click', showHelp);
+  qs('#muteBtn').addEventListener('click', () => { setSound(!SOUND); qs('#muteBtn').textContent = soundLabel(); if (SOUND) sndOk(); });
+  qs('#muteBtn').textContent = soundLabel();
   qs('#quizBtn').addEventListener('click', () => window.openQuiz && window.openQuiz());
   qs('#wbBtn').addEventListener('click', () => window.openWhiteboard && window.openWhiteboard());
   qs('#wClose').addEventListener('click', () => { qs('#wordCard').style.display = 'none'; qs('#mushaf').querySelectorAll('.word.active').forEach((w) => w.classList.remove('active')); });
@@ -438,7 +734,7 @@ function startTicker() {
     if (left <= 0) {
       clearInterval(T.timer); T.timerTotal = 0;
       qs('#tLabel').textContent = 'انتهى'; qs('#tMsg').textContent = 'انتهى الوقت! جاهزة للإجابة؟ 🎉';
-      sndWin(); confetti(40);
+      sndTimer(); confetti(40);
     }
   }, 250);
 }
@@ -501,6 +797,17 @@ function publishState() {
 }
 
 /* ===== التلاميذ ===== */
+function renderDraws() {
+  const grid = qs('#drawGrid'); if (!grid) return;
+  const list = Object.entries(T.draws || {}).sort((a, b) => b[1].ts - a[1].ts);
+  if (!list.length) { grid.innerHTML = '<div class="qempty">لم يرسل أحد لوحة بعد.</div>'; return; }
+  grid.innerHTML = list.map(([name, d]) => (
+    '<div class="draw-card"><div class="draw-name">' + esc(name) + '</div>' +
+    (d.img ? '<img src="' + d.img + '" alt="لوحة ' + esc(name) + '">' : '') +
+    (d.text ? '<div class="draw-txt">' + esc(d.text) + '</div>' : '') + '</div>'
+  )).join('');
+}
+
 function renderStudents() {
   const box = qs('#stuList'); if (!box) return;
   if (!T.names.length) { box.innerHTML = '<div class="qempty">لم ينضم أحد بعد. شاركي الكود أو رابط التلاميذ.</div>'; return; }
