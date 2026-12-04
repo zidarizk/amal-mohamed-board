@@ -8,55 +8,6 @@ const store = {
   set(k, v) { try { localStorage.setItem('amal:' + k, JSON.stringify(v)); } catch (e) {} }
 };
 const DATA = (window.SURAH_DATA && window.SURAH_DATA.surahs) || {};
-
-function toast(msg, ms = 2200) {
-  const t = document.createElement('div');
-  t.className = 'toast'; t.textContent = msg; document.body.appendChild(t);
-  setTimeout(() => t.remove(), ms);
-}
-function confetti(n = 44) {
-  const colors = ['#2fb59a', '#ff7a59', '#f7b731', '#7b3fa0', '#43c6a8', '#ff9f80'];
-  for (let i = 0; i < n; i++) {
-    const c = document.createElement('div');
-    c.className = 'confetti';
-    c.style.left = Math.random() * 100 + 'vw';
-    c.style.background = colors[i % colors.length];
-    c.style.animationDelay = Math.random() * 0.5 + 's';
-    c.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
-    document.body.appendChild(c);
-    setTimeout(() => c.remove(), 2600);
-  }
-}
-let AC = null;
-function beep(freq = 660, dur = 0.13, type = 'sine', vol = 0.18) {
-  try {
-    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
-    const o = AC.createOscillator(), g = AC.createGain();
-    o.type = type; o.frequency.value = freq; o.connect(g); g.connect(AC.destination);
-    g.gain.setValueAtTime(vol, AC.currentTime);
-    g.gain.exponentialRampToValueAtTime(0.001, AC.currentTime + dur);
-    o.start(); o.stop(AC.currentTime + dur);
-  } catch (e) {}
-}
-const sndOk = () => { beep(784, 0.1); setTimeout(() => beep(1046, 0.14), 110); };
-const sndWin = () => { [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, 0.16), i * 110)); };
-const sndNo = () => beep(200, 0.22, 'triangle', 0.12);
-const sndTick = () => beep(1200, 0.05, 'square', 0.06);
-
-/* ===== التجويد ===== */
-const TAJWEED = {
-  ghunnah: { name: 'غُنّة', color: '#c2185b', hint: 'صوت من الأنف بمقدار حركتين في النون والميم المشددة' },
-  ham_wasl: { name: 'همزة وصل', color: '#9aa8a4', hint: 'تُنطق في الابتداء وتسقط في الوصل' },
-  laam_shamsiyah: { name: 'لام شمسية', color: '#9aa8a4', hint: 'تُكتب ولا تُنطق، والحرف بعدها مشدد' },
-const qs = (s, r = document) => r.querySelector(s);
-const qsa = (s, r = document) => Array.from(r.querySelectorAll(s));
-const esc = (s) => String(s == null ? '' : s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const arNum = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[+d]);
-const store = {
-  get(k, d) { try { const v = localStorage.getItem('amal:' + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
-  set(k, v) { try { localStorage.setItem('amal:' + k, JSON.stringify(v)); } catch (e) {} }
-};
-const DATA = (window.SURAH_DATA && window.SURAH_DATA.surahs) || {};
 let SOUND = store.get('sound', true);
 function setSound(on) { SOUND = !!on; store.set('sound', SOUND); return SOUND; }
 function soundLabel() { return SOUND ? '🔔 الصوت' : '🔇 صامت'; }
