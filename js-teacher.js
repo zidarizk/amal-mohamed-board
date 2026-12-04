@@ -20,13 +20,15 @@ function renderTeacher(root) {
   const opts = surahs.map((s) => '<option value="' + s.n + '"' + (s.n === T.surah ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.versesCount + ')</option>').join('');
   root.innerHTML = `
   <div class="topbar"><div class="inner">
-    <div class="brand"><img src="${window.AMAL_LOGO}" alt="شعار سبورة أمل محمد"><div>سبورة أمل محمد<small>AMAL MOHAMED</small></div></div>
+    <div class="brand"><img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد"><div>المعلمة أمال محمد<small>AMAL MOHAMED</small></div></div>
     <div class="spacer"></div>
     <div class="chip"><span class="dot" id="netdot"></span> كود الغرفة <b id="roomcode">----</b>
       <button class="btn sm ghost" id="copyLink" type="button">نسخ رابط التلاميذ</button>
       <button class="btn sm ghost" id="qrBtn" type="button">كود QR</button>
       <button class="btn sm ghost" id="newCode" type="button">غرفة جديدة</button>
     </div>
+    <button class="btn sm ghost" id="quizBtn" type="button">🏆 المسابقات</button>
+    <button class="btn sm ghost" id="wbBtn" type="button">🖊️ اللوحة البيضاء</button>
     <button class="btn sm ghost" id="helpBtn" type="button">طريقة الاستخدام في جوجل ميت</button>
   </div></div>
   <div class="wrap">
@@ -309,6 +311,8 @@ function initTeacher() {
     toast('غرفة جديدة: ' + T.code);
   });
   qs('#helpBtn').addEventListener('click', showHelp);
+  qs('#quizBtn').addEventListener('click', () => window.openQuiz && window.openQuiz());
+  qs('#wbBtn').addEventListener('click', () => window.openWhiteboard && window.openWhiteboard());
   qs('#wClose').addEventListener('click', () => { qs('#wordCard').style.display = 'none'; qs('#mushaf').querySelectorAll('.word.active').forEach((w) => w.classList.remove('active')); });
   qs('#wNote').addEventListener('input', () => { if (T.word) store.set('note:' + T.word.key + ':' + T.word.wi, qs('#wNote').value); });
 
