@@ -1,0 +1,141 @@
+/* ===== واجهة التلميذ ===== */
+const S = { name: store.get('name', ''), code: (store.get('room', '') || ''), joined: false, room: null, state: null, answer: null, lastQid: 0, connected: false, celebrate: false };
+
+function renderStudent(root, preCode) {
+  root.innerHTML = `
+  <div class="student">
+    <div class="stu-head">
+      <img src="${window.AMAL_LOGO}" alt="شعار سبورة أمل محمد">
+      <div style="font-weight:800;font-size:20px">سبورة أمل محمد</div>
+      <div class="src">سبورة القرآن التفاعلية — أجب من جوالك</div>
+    </div>
+    <div class="card" id="joinCard">
+      <h2><span class="em">🔑</span> ادخل إلى الحلقة</h2>
+      <label class="lbl">اسمك</label>
+      <input type="text" id="sName" value="${esc(S.name)}" placeholder="اكتب اسمك" autocomplete="name">
+      <label class="lbl" style="margin-top:10px">كود الغرفة</label>
+      <input type="text" id="sCode" value="${esc(preCode || S.code)}" placeholder="مثال: K7MA" maxlength="4" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center;font-weight:800">
+      <button class="btn primary" id="joinBtn" type="button" style="width:100%;margin-top:12px;font-size:17px;padding:12px">دخول</button>
+      <div class="src" id="joinErr" style="color:#c0392b"></div>
+    </div>
+    <div class="card hidden" id="waitCard">
+      <div class="center" style="padding:10px 0">
+        <div style="font-size:44px">⏳</div>
+        <div style="font-weight:800;font-size:17px;margin-top:6px">في انتظار المعلمة…</div>
+        <div class="src">أهلاً <b id="wName"></b> — ابقَ في هذه الصفحة، سيظهر السؤال هنا تلقائيًا.</div>
+        <div class="src" id="wNet" style="margin-top:8px">جارٍ الاتصال…</div>
+      </div>
+    </div>
+    <div class="card hidden" id="qCard">
+      <div class="row" style="justify-content:space-between;font-size:12.5px;color:var(--muted)">
+        <span id="qSurah"></span><span class="big-stars" id="qStars"></span>
+      </div>
+      <div id="qAyah" style="font-family:'Amiri Quran',serif;font-size:19px;text-align:center;line-height:2;color:#8a7a4a;margin:4px 0 10px"></div>
+      <div class="qtext" id="qText" style="font-size:19px"></div>
+      <div class="opts" id="qOptsStu"></div>
+      <div class="status" id="qStatus"></div>
+    </div>
+    <div class="foot">النص القرآني والتفسير من Quran.com — التلاوة: مشاري العفاسي عبر EveryAyah.</div>
+  </div>`;
+  initStudent(preCode);
+}
+
+function initStudent(preCode) {
+  const joinBtn = qs('#joinBtn');
+  const go = () => {
+    const name = qs('#sName').value.trim();
+    const code = (qs('#sCode').value || '').trim().toUpperCase();
+    if (!name) { qs('#joinErr').textContent = 'اكتب اسمك أولًا'; return; }
+    if (code.length < 3) { qs('#joinErr').textContent = 'كود الغرفة غير صحيح'; return; }
+    S.name = name; S.code = code;
+    store.set('name', name); store.set('room', code);
+    setURL({ role: 'student', room: code });
+    joinRoom();
+  };
+  joinBtn.addEventListener('click', go);
+  qs('#sCode').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  qs('#sName').addEventListener('keydown', (e) => { if (e.key === 'Enter') qs('#sCode').focus(); });
+  if (preCode && S.name) go();
+}
+
+function joinRoom() {
+  qs('#joinCard').classList.add('hidden');
+  qs('#waitCard').classList.remove('hidden');
+  qs('#wName').textContent = S.name;
+  S.joined = true;
+  if (S.room && S.room.client) { try { S.room.client.end(true); } catch (e) {} }
+  S.room = new Room(S.code, 'student', {
+    name: S.name,
+    onStatus: (st, why) => {
+      S.connected = st === 'on';
+      const n = qs('#wNet'); if (n) n.textContent = st === 'on' ? 'متصل ✓' : (why || 'جارٍ إعادة الاتصال…');
+      const n2 = qs('#qStatus');
+      if (st === 'off' && n2) n2.textContent = 'انقطع الاتصال — انتظر لحظة';
+    },
+    onReady: () => {
+      setInterval(() => { if (S.room && S.room.connected) S.room.publish(S.room.topic + 'hello', { name: S.name }); }, 20000);
+      setTimeout(() => { if (!S.state) qs('#wNet').textContent = 'متصل — في انتظار السؤال'; }, 1500);
+    },
+    onMessage: (kind, msg) => {
+      if (kind === 'state') { applyState(msg); }
+    }
+  });
+  S.room.connect();
+}
+
+function applyState(st) {
+  S.state = st;
+  const prevQ = S.lastQid;
+  if (st.q && st.q.id !== S.lastQid) { S.lastQid = st.q.id; S.answer = null; S.celebrate = false; }
+  qs('#waitCard').classList.add('hidden');
+  qs('#qCard').classList.remove('hidden');
+  qs('#qSurah').textContent = st.surahName ? st.surahName + ' · الآية ' + arNum(st.ayahNum) : '';
+  qs('#qAyah').textContent = st.ayahText || '';
+  const stars = (st.points && st.points[S.name]) || 0;
+  qs('#qStars').textContent = stars ? '⭐ ' + stars : '';
+  if (!st.q) {
+    qs('#qText').textContent = 'لا يوجد سؤال الآن — تابع مع المعلمة ✨';
+    qs('#qOptsStu').innerHTML = '';
+    qs('#qStatus').textContent = '';
+    return;
+  }
+  qs('#qText').textContent = st.q.text;
+  const box = qs('#qOptsStu');
+  box.innerHTML = st.q.options.map((o, i) => {
+    let cls = 'opt';
+    if (S.answer === i) cls += ' sel';
+    if (st.q.reveal) {
+      if (i === st.q.correct) cls += ' right';
+      else if (S.answer === i) cls += ' bad';
+    }
+    return '<button class="' + cls + '" data-i="' + i + '" type="button"><span class="tag">' + esc(o.k) + '</span><span>' + esc(o.label) + '</span></button>';
+  }).join('');
+  box.querySelectorAll('.opt').forEach((b) => b.addEventListener('click', () => {
+    if (st.q.reveal) return;
+    S.answer = +b.dataset.i;
+    sendAnswer(st.q.id, S.answer);
+    applyState(S.state);
+  }));
+  const stat = qs('#qStatus');
+  if (st.q.reveal) {
+    if (S.answer === st.q.correct) {
+      stat.textContent = 'إجابة صحيحة! أحسنتَ 🎉';
+      if (!S.celebrate) { S.celebrate = true; sndWin(); confetti(46); }
+    } else if (S.answer == null) {
+      stat.textContent = 'الإجابة الصحيحة: ' + st.q.options[st.q.correct].label;
+    } else {
+      stat.textContent = 'الإجابة الصحيحة: ' + st.q.options[st.q.correct].label + ' — لا بأس، حاول في السؤال القادم 💪';
+      if (!S.celebrate) { S.celebrate = true; sndNo(); }
+    }
+  } else if (S.answer != null) {
+    stat.textContent = 'تم إرسال إجابتك ✓ (يمكنك التغيير حتى تظهر النتيجة)';
+  } else {
+    stat.textContent = 'اختر إجابتك من الخيارات';
+  }
+}
+
+function sendAnswer(qid, choice) {
+  if (!S.room) return;
+  S.room.publish(S.room.topic + 'answer', { name: S.name, qid, choice, ts: Date.now() });
+  beep(720, 0.07);
+}
