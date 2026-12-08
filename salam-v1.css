@@ -108,13 +108,25 @@
 .sl-deck{display:flex;flex-direction:column;gap:10px}
 .sl-card{
   display:block;width:100%;text-align:center;cursor:pointer;position:relative;
-  background:#fff;border:2px solid #e9dcbd;border-radius:16px;padding:12px 14px;
+  background:#fff;border:2px solid #e9dcbd;border-radius:18px;padding:16px 14px;min-height:88px;
+  display:flex;align-items:center;justify-content:center;
   box-shadow:0 6px 16px rgba(120,95,30,.10);transition:transform .12s,box-shadow .12s,border-color .12s;
   font-family:inherit;
 }
 .sl-card:active{transform:scale(.985)}
 .sl-ctext{display:block;font-family:'Amiri Quran',serif;line-height:1.95;color:#243733}
-.sl-l1{font-size:22px}.sl-l2{font-size:19.5px}.sl-l3{font-size:17.5px}.sl-l4{font-size:16px}.sl-l5{font-size:14.5px}
+/* خط كروت التلميذ: كبير يملا الشاشة، وبيصغر بالتدريج للآيات الطويلة */
+.sl-ctext.sl-l1{font-size:33px}
+.sl-ctext.sl-l2{font-size:29px}
+.sl-ctext.sl-l3{font-size:25px}
+.sl-ctext.sl-l4{font-size:21px}
+.sl-ctext.sl-l5{font-size:18px}
+/* خط السلم: أصغر لأنه ملخص */
+.sl-rtext.sl-l1{font-size:20px}
+.sl-rtext.sl-l2{font-size:19px}
+.sl-rtext.sl-l3{font-size:17px}
+.sl-rtext.sl-l4{font-size:15.5px}
+.sl-rtext.sl-l5{font-size:14px}
 .sl-card.sl-ok{border-color:#2fa37a;background:#effaf5;transform:translateY(-6px) scale(.98)}
 .sl-card.sl-fly{transform:translateY(-26px) scale(.9);opacity:0;transition:transform .18s ease-in,opacity .18s ease-in}
 .sl-card.sl-no{animation:sl-shake .4s}
@@ -125,6 +137,23 @@
 .sl-wait .big{font-size:46px}
 .sl-wait b{font-size:17px;color:#1f4d45}
 .sl-wait .sl-src{max-width:300px;line-height:1.8}
+
+/* ===== شارة الجزء + شاشة ما بين الأجزاء ===== */
+.sl-part{
+  display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  background:linear-gradient(135deg,#f6cf6b,#e3a92c);color:#4a3405;
+  border-radius:12px;padding:4px 12px;font-size:13.5px;font-weight:800;
+  box-shadow:0 2px 6px rgba(200,160,40,.25);
+}
+.sl-partdone{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:44px 16px;min-height:50vh}
+.sl-pd-ico{width:74px;height:74px;border-radius:50%;background:#2fa37a;color:#fff;font-size:44px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 20px rgba(47,163,122,.35)}
+.sl-pd-t{font-size:22px;font-weight:800;color:#1f7a5a}
+.sl-pd-s{font-size:15px;font-weight:700;color:#6b5a2c}
+.sl-pd-dots{display:flex;gap:7px;margin-top:12px}
+.sl-pd-dots i{width:10px;height:10px;border-radius:50%;background:#d9b25a;animation:sl-blink 1s infinite}
+.sl-pd-dots i:nth-child(2){animation-delay:.2s}
+.sl-pd-dots i:nth-child(3){animation-delay:.4s}
+@keyframes sl-blink{0%,100%{opacity:.25}50%{opacity:1}}
 
 /* ===== الاحتفال ===== */
 .sl-win{
@@ -143,6 +172,10 @@
 
 @media(max-width:520px){
   .sl-x-t{display:none}
+  .sl-part{font-size:12px;padding:3px 9px}
+  .sl-ctext.sl-l1{font-size:31px}
+  .sl-ctext.sl-l2{font-size:27px}
+  .sl-ctext.sl-l3{font-size:23px}
   .sl-bar{gap:6px;padding-bottom:4px}
   .sl-title{order:1;font-size:16px}
   .sl-timer{order:2;margin-inline-start:auto;font-size:15px;padding:4px 10px}

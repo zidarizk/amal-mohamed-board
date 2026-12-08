@@ -5,7 +5,7 @@
 
   /* ===== الإعدادات (تُعدَّل من هنا) ===== */
   var CFG = {
-    CARDS_PER_ROUND: 8,         /* أقصى عدد آيات في الجولة الواحدة — السور الطويلة تتقسم جولات */
+    CARDS_PER_ROUND: 8,         /* عدد الآيات في الجزء الواحد — السورة الطويلة تتقسم أجزاء والتلميذ يكمّل لحد آخرها */
     SHUFFLE_EVERY_ROUND: true,  /* إعداد: ترتيب الآيات عشوائي في كل مرة (زر في شاشة المعلمة يتحكم فيه أيضًا) */
     SHOW_TIMER: true,           /* إعداد: عداد وقت بسيط */
     MIN_CARDS: 2
@@ -26,10 +26,12 @@
     return { n: s.n, name: s.name, versesCount: s.verses.length };
   }
 
-  function roundsFor(sn) {
+  function perPart() { return Math.max(CFG.MIN_CARDS, CFG.CARDS_PER_ROUND || 8); }
+
+  function partsCount(sn) {
     var s = all()[sn];
-    if (!s) return 0;
-    return Math.max(1, Math.ceil(s.verses.length / CFG.CARDS_PER_ROUND));
+    if (!s || !s.verses.length) return 0;
+    return Math.max(1, Math.ceil(s.verses.length / perPart()));
   }
 
   function shuffle(a) {
@@ -40,48 +42,45 @@
     return a;
   }
 
-  /* جولة واحدة: آيات متتالية من السورة، مرتّبة صحيحًا في verses، ومبعثرة في order */
-  function buildRound(sn, round, opts) {
+  /* السورة كلها: أجزاء متتالية، كل جزء فيه آياته بالترتيب الصحيح + ترتيب عرض مبعثر */
+  function buildSurah(sn, opts) {
     opts = opts || {};
     var s = all()[sn];
     if (!s || !s.verses || !s.verses.length) return null;
-    var per = Math.max(CFG.MIN_CARDS, CFG.CARDS_PER_ROUND || 8);
-    var total = roundsFor(sn);
-    round = Math.max(1, Math.min(total, round || 1));
-    var from = (round - 1) * per, to = Math.min(s.verses.length, from + per);
-    var verses = [], i, v;
-    for (i = from; i < to; i++) {
-      v = s.verses[i];
-      verses.push({ n: v.n, key: v.key, text: v.text });
-    }
-    var order = [];
-    for (i = 0; i < verses.length; i++) order.push(i);
+    var per = perPart(), total = s.verses.length, parts = [], i, j, v;
     var doShuffle = (opts.shuffle === undefined) ? !!CFG.SHUFFLE_EVERY_ROUND : !!opts.shuffle;
-    if (doShuffle) shuffle(order);
+    for (i = 0; i < total; i += per) {
+      var verses = [], order = [];
+      for (j = i; j < Math.min(total, i + per); j++) {
+        v = s.verses[j];
+        verses.push({ n: v.n, key: v.key, text: v.text });
+        order.push(verses.length - 1);
+      }
+      if (doShuffle) shuffle(order);
+      parts.push({ verses: verses, order: order, from: i + 1, to: Math.min(total, i + per) });
+    }
     return {
-      v: 1,
+      v: 2,
       gid: 'g' + Date.now().toString(36) + Math.floor(Math.random() * 1e6).toString(36),
-      surah: +sn, name: s.name, round: round, rounds: total,
-      total: s.verses.length, from: from + 1, to: to,
-      verses: verses, order: order, ts: Date.now()
+      surah: +sn, name: s.name, total: total, per: per, parts: parts, ts: Date.now()
     };
   }
 
-  /* الكارت الصحيح هو الآية اللي بعد آخر آية اتحطت.
+  /* الكارت الصحيح هو الآية اللي بعد آخر آية اتحطت في نفس الجزء.
      بعض الآيات نصها متطابق حرفيًا (مثل الكافرون ٣ و٥، والإنشقاق ٢ و٥)،
      فالكارتين متكافئين: أي واحد فيهم يتحسب صح في مكانه. */
-  function isCorrect(game, verseIdx, placed) {
-    if (!game || !game.verses) return false;
-    var a = game.verses[verseIdx], b = game.verses[placed];
+  function isCorrect(part, verseIdx, placed) {
+    if (!part || !part.verses) return false;
+    var a = part.verses[verseIdx], b = part.verses[placed];
     if (!a || !b) return false;
     return a.text === b.text;
   }
 
   /* الكروت اللي لسه في السطح — أي كارت اتحط بيتشال بالـ index بتاعه */
-  function deckOf(game, used) {
+  function deckOf(part, used) {
     var out = [], i;
-    if (!game || !game.order) return out;
-    for (i = 0; i < game.order.length; i++) if (used.indexOf(game.order[i]) < 0) out.push(game.order[i]);
+    if (!part || !part.order) return out;
+    for (i = 0; i < part.order.length; i++) if (used.indexOf(part.order[i]) < 0) out.push(part.order[i]);
     return out;
   }
 
@@ -90,8 +89,9 @@
     CFG: CFG,
     surahList: surahList,
     surahInfo: surahInfo,
-    roundsFor: roundsFor,
-    buildRound: buildRound,
+    partsCount: partsCount,
+    perPart: perPart,
+    buildSurah: buildSurah,
     isCorrect: isCorrect,
     deckOf: deckOf,
     shuffle: shuffle
