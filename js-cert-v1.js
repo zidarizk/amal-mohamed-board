@@ -25,101 +25,137 @@
     return { g: g, h: h };
   }
 
-  /* ===== زخرفة هندسية (نمط متكرر) ===== */
+  var PAPER = 'M88,470 C88,300 300,150 620,86 C940,150 1152,300 1152,470 L1152,1610 Q1152,1662 1100,1662 L140,1662 Q88,1662 88,1610 Z';
+  var PAPER_IN = 'M106,478 C106,318 312,172 620,110 C928,172 1134,318 1134,478 L1134,1602 Q1134,1644 1092,1644 L148,1644 Q106,1644 106,1602 Z';
+  var FRAME_OUT = 'M104,1004 L104,700 C104,556 188,480 312,454 C436,480 520,556 520,700 L520,1004 Z';
+  var FRAME_IN = 'M128,986 L128,706 C128,574 204,502 312,478 C420,502 496,574 496,706 L496,986 Z';
+  var AR = "Amiri,'Traditional Arabic','Noto Naskh Arabic','Arabic Typesetting',serif";
+  var AR_CSS = 'Amiri, "Traditional Arabic", "Noto Naskh Arabic", "Arabic Typesetting", serif';
+
+  /* ===== زخرفة هندسية (نجوم متشابكة) ===== */
   function defs() {
     return '' +
       '<defs>' +
-      '<pattern id="geo" width="120" height="120" patternUnits="userSpaceOnUse">' +
-      '<g fill="none" stroke="' + GOLD + '" stroke-width="2.2" opacity="0.85">' +
-      '<path d="M60 6 L114 60 L60 114 L6 60 Z"/>' +
-      '<path d="M60 24 L96 60 L60 96 L24 60 Z"/>' +
-      '<circle cx="60" cy="60" r="13"/>' +
-      '<path d="M0 0 L24 24 M120 0 L96 24 M0 120 L24 96 M120 120 L96 96"/>' +
+      '<pattern id="geo" width="140" height="140" patternUnits="userSpaceOnUse">' +
+      '<g fill="none" stroke="' + GOLD + '" stroke-width="2.4" opacity="0.75">' +
+      '<rect x="35" y="35" width="70" height="70"/>' +
+      '<rect x="35" y="35" width="70" height="70" transform="rotate(45 70 70)"/>' +
+      '<circle cx="70" cy="70" r="18"/>' +
+      '<path d="M0 0 L35 35 M140 0 L105 35 M0 140 L35 105 M140 140 L105 105"/>' +
+      '<path d="M70 0 L70 16 M70 124 L70 140 M0 70 L16 70 M124 70 L140 70"/>' +
       '</g></pattern>' +
       '<linearGradient id="paper" x1="0" y1="0" x2="0" y2="1">' +
-      '<stop offset="0" stop-color="#f7ebcd"/><stop offset="0.5" stop-color="' + CREAM + '"/><stop offset="1" stop-color="#efdcb4"/>' +
+      '<stop offset="0" stop-color="#faf0d6"/><stop offset="0.45" stop-color="#f4e6c6"/><stop offset="1" stop-color="#eedcb4"/>' +
       '</linearGradient>' +
-      '<clipPath id="archClip"><path d="M120 900 L120 700 A360 360 0 0 1 840 700 L840 900 Z"/></clipPath>' +
-      '<clipPath id="photoClip"><path d="M215 780 L215 620 A145 145 0 0 1 505 620 L505 780 Z"/></clipPath>' +
+      '<clipPath id="photoClip"><path d="' + FRAME_IN + '"/></clipPath>' +
       '</defs>';
   }
 
-  function mosque(x, y, s, color) {
-    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')" fill="' + color + '">' +
-      '<rect x="-60" y="-6" width="120" height="8" rx="3"/>' +
-      '<path d="M-46 -6 L-46 -46 Q-46 -70 -22 -70 L22 -70 Q46 -70 46 -46 L46 -6 Z"/>' +
-      '<path d="M0 -70 Q-16 -92 0 -112 Q16 -92 0 -70 Z"/>' +
-      '<rect x="-70" y="-46" width="12" height="40" rx="5"/><rect x="58" y="-46" width="12" height="40" rx="5"/>' +
-      '<path d="M0 -112 L0 -124" stroke="' + color + '" stroke-width="4"/>' +
+  /* ===== مسجد في أسفل الشهادة ===== */
+  function mosque(x, y, s, color, gold) {
+    return '<g transform="translate(' + x + ',' + y + ') scale(' + s + ')">' +
+      '<g fill="' + color + '" stroke="' + gold + '" stroke-width="2">' +
+      '<rect x="-250" y="-8" width="500" height="10" rx="4"/>' +
+      '<rect x="-120" y="-88" width="240" height="80"/>' +
+      '<path d="M-96 -88 A96 96 0 0 1 96 -88 Z"/>' +
+      '<rect x="-198" y="-58" width="54" height="50"/>' +
+      '<path d="M-198 -58 A27 27 0 0 1 -144 -58 Z"/>' +
+      '<rect x="144" y="-58" width="54" height="50"/>' +
+      '<path d="M144 -58 A27 27 0 0 1 198 -58 Z"/>' +
+      '<rect x="-208" y="-146" width="20" height="88" rx="6"/>' +
+      '<path d="M-208 -146 A10 13 0 0 1 -188 -146 Z"/>' +
+      '<rect x="188" y="-146" width="20" height="88" rx="6"/>' +
+      '<path d="M188 -146 A10 13 0 0 1 208 -146 Z"/>' +
+      '</g>' +
+      '<g stroke="' + gold + '" stroke-width="4" fill="none">' +
+      '<path d="M0 -184 L0 -200"/><circle cx="0" cy="-207" r="6" fill="' + gold + '" stroke="none"/>' +
+      '<path d="M-198 -166 L-198 -180 M198 -166 L198 -180"/>' +
+      '</g>' +
       '</g>';
   }
 
   /* ===== الشهادة ===== */
-  function fitFs(txt, maxW, base) {
-    var n = Math.max(6, String(txt || '').length);
-    return Math.min(base, Math.max(20, Math.round(maxW / (0.42 * n))));
+  var MC = null;
+  function textW(t, fs, weight) {
+    try {
+      if (!MC) MC = document.createElement('canvas').getContext('2d');
+      MC.font = (weight || '') + ' ' + fs + 'px ' + AR_CSS;
+      return MC.measureText(String(t)).width;
+    } catch (e) {
+      return String(t).length * fs * 0.44;
+    }
+  }
+  /* يقيس عرض النص الحقيقي ويصغّر الخط لحد ما يدخل في المساحة */
+  function fitFs(txt, maxW, base, weight) {
+    var fs = base;
+    while (fs > 16 && textW(txt, fs, weight) > maxW) fs -= 2;
+    return fs;
   }
 
   function buildSVG(st) {
     var dt = todayDates();
     var name = (st.name || 'اسم الطالب').trim();
     var parts = (st.parts || 'الجزء').trim();
+
     var photo = st.img
-      ? '<image href="' + st.img + '" x="180" y="500" width="360" height="360" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/>'
-      : '<g clip-path="url(#photoClip)"><rect x="180" y="500" width="360" height="360" fill="#e2d3ad"/>' +
-        '<text x="360" y="700" text-anchor="middle" font-size="26" fill="#9c8b62" font-family="Traditional Arabic,serif">صورة الطالب</text></g>';
+      ? '<image href="' + st.img + '" x="128" y="478" width="368" height="508" preserveAspectRatio="xMidYMid slice" clip-path="url(#photoClip)"/>'
+      : '<g clip-path="url(#photoClip)"><rect x="128" y="478" width="368" height="508" fill="#e6d8b6"/>' +
+        '<text x="312" y="700" text-anchor="middle" font-size="30" fill="#9c8b62" font-family="' + AR + '">صورة الطالب</text></g>';
 
     var s = [];
     s.push('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + ' ' + H + '">');
     s.push(defs());
-    /* الإطار الخارجي */
-    s.push('<rect width="' + W + '" height="' + H + '" fill="' + GREEN2 + '"/>');
-    s.push('<rect x="14" y="14" width="' + (W - 28) + '" height="' + (H - 28) + '" fill="url(#geo)" opacity="0.9"/>');
-    s.push('<rect x="14" y="14" width="' + (W - 28) + '" height="' + (H - 28) + '" fill="none" stroke="' + GOLD + '" stroke-width="10"/>');
-    s.push('<rect x="46" y="46" width="' + (W - 92) + '" height="' + (H - 92) + '" fill="' + GREEN + '" stroke="' + GOLD + '" stroke-width="4"/>');
-    /* الورقة الكريمي */
-    s.push('<path d="M100 300 Q100 150 300 130 L940 130 Q1140 150 1140 300 L1140 1560 Q1140 1650 1040 1650 L200 1650 Q100 1650 100 1560 Z" fill="url(#paper)" stroke="' + GOLD + '" stroke-width="8"/>');
-    s.push('<path d="M118 310 Q118 168 305 148 L935 148 Q1122 168 1122 310 L1122 1548 Q1122 1632 1032 1632 L208 1632 Q118 1632 118 1548 Z" fill="none" stroke="' + GOLD + '" stroke-width="2.5" opacity="0.8"/>');
 
-    /* القوس العلوي */
-    s.push('<path d="M120 900 L120 700 A360 360 0 0 1 840 700 L840 900" fill="none" stroke="' + GOLD + '" stroke-width="5" opacity="0.55"/>');
+    /* الإطار الأخضر بالزخرفة */
+    s.push('<rect width="' + W + '" height="' + H + '" fill="' + GREEN2 + '"/>');
+    s.push('<rect x="0" y="0" width="' + W + '" height="' + H + '" fill="url(#geo)"/>');
+    s.push('<rect x="8" y="8" width="' + (W - 16) + '" height="' + (H - 16) + '" fill="none" stroke="' + GOLD + '" stroke-width="6"/>');
+    s.push('<rect x="74" y="74" width="' + (W - 148) + '" height="' + (H - 148) + '" fill="none" stroke="' + GOLD + '" stroke-width="3"/>');
+
+    /* الورقة الكريمي بشكل قوس */
+    s.push('<path d="' + PAPER + '" fill="url(#paper)" stroke="' + GOLD + '" stroke-width="9"/>');
+    s.push('<path d="' + PAPER_IN + '" fill="none" stroke="' + GOLD + '" stroke-width="2.5" opacity="0.85"/>');
+    s.push('<g fill="' + GOLD + '"><circle cx="620" cy="72" r="11"/><path d="M620 42 L620 60" stroke="' + GOLD + '" stroke-width="5"/></g>');
 
     /* البسملة والعنوان */
-    s.push('<text x="620" y="300" text-anchor="middle" font-family="Amiri Quran,Amiri,Traditional Arabic,serif" font-size="54" fill="' + GREEN + '">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</text>');
-    s.push('<text x="620" y="430" text-anchor="middle" font-family="Amiri Quran,Amiri,Traditional Arabic,serif" font-size="86" font-weight="700" fill="' + GREEN + '">شهادةُ تقديرٍ وتوفيق</text>');
-    s.push('<rect x="430" y="465" width="380" height="6" rx="3" fill="' + GOLD + '"/>');
+    s.push('<text x="620" y="238" text-anchor="middle" font-family="' + AR + '" font-size="54" fill="' + GREEN + '">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</text>');
+    s.push('<text x="620" y="380" text-anchor="middle" font-family="' + AR + '" font-size="94" font-weight="700" fill="' + GREEN + '" stroke="' + GOLD_L + '" stroke-width="1.6" paint-order="stroke">شهادةُ تقديرٍ وتوفيق</text>');
+    s.push('<path d="M420 418 Q620 440 820 418" fill="none" stroke="' + GOLD + '" stroke-width="4"/>');
 
-    /* اللوجو */
-    s.push('<g transform="translate(1000,530)">' + mosque(0, 0, 0.42, GOLD) +
-      '<text x="0" y="52" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="40" font-weight="700" fill="' + GOLD + '">hope</text></g>');
+    /* لوجو hope */
+    s.push('<g transform="translate(1046,392)">' + mosque(0, 0, 0.14, GOLD, GOLD_L) +
+      '<text x="0" y="50" text-anchor="middle" font-family="Verdana,Arial,sans-serif" font-size="34" font-weight="700" fill="' + GOLD + '">hope</text></g>');
 
-    /* صورة الطالب + شريط الاسم */
+    /* صورة الطالب داخل إطار مقوّس */
+    s.push('<path d="' + FRAME_OUT + '" fill="' + GREEN2 + '" stroke="' + GOLD + '" stroke-width="7"/>');
     s.push(photo);
-    s.push('<path d="M215 780 L215 620 A145 145 0 0 1 505 620 L505 780" fill="none" stroke="' + GREEN + '" stroke-width="10"/>');
-    s.push('<path d="M215 780 L215 620 A145 145 0 0 1 505 620 L505 780" fill="none" stroke="' + GOLD + '" stroke-width="3"/>');
+    s.push('<path d="' + FRAME_IN + '" fill="none" stroke="' + GOLD + '" stroke-width="4"/>');
+    s.push('<rect x="152" y="900" width="320" height="60" rx="8" fill="' + CREAM + '" stroke="' + GOLD + '" stroke-width="3"/>');
+    s.push('<text x="312" y="942" text-anchor="middle" font-family="' + AR + '" font-size="' + fitFs('الحافظ: ' + name, 292, 27) + '" fill="' + GREEN + '">الحافظ: ' + esc(name) + '</text>');
 
-    /* النص الأساسي */
-    s.push('<text x="1100" y="640" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="46" fill="#1d3a34">بسعادةٍ وفخرٍ، تُمنح هذه الشهادة</text>');
-    s.push('<text x="1100" y="705" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="46" fill="#1d3a34">للابن الفاضل:</text>');
-    var nfs = Math.min(74, Math.max(38, Math.round(560 / (0.56 * Math.max(6, name.length)))));
-  s.push('<text x="1100" y="810" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="' + nfs + '" font-weight="700" fill="' + GOLD + '" stroke="#8a6d12" stroke-width="0.6">' + esc(name) + '</text>');
-
-    s.push('<text x="1100" y="900" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="' + fitFs('تقديرًا واعتزازًا بهِمَّتِه العالية وسَعْيِه الدَّؤوب في حفظ ' + parts, 930, 40) + '" fill="#1d3a34">تقديرًا واعتزازًا بهِمَّتِه العالية وسَعْيِه الدَّؤوب في حفظ ' + esc(parts) + '</text>');
-    s.push('<text x="1100" y="985" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="42" fill="#1d3a34">وقد أتَمَّ بفضل الله وتوفيقه حفظ:</text>');
-    s.push('<text x="1100" y="1105" text-anchor="end" font-family="Amiri Quran,Amiri,Traditional Arabic,serif" font-size="96" font-weight="700" fill="' + GREEN + '">' + esc(parts) + '</text>');
-    s.push('<text x="1100" y="1170" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="44" fill="#1d3a34">من القرآن الكريم</text>');
+    /* عمود النص (يمين) */
+    s.push('<text x="1112" y="500" text-anchor="end" font-family="' + AR + '" font-size="46" fill="#1d3a34">بسعادةٍ وفَخْرٍ، تُمنح هذه الشهادة</text>');
+    s.push('<text x="1112" y="566" text-anchor="end" font-family="' + AR + '" font-size="46" fill="#1d3a34">للابن الفاضل:</text>');
+    var nfs = fitFs(name, 548, 78, '700');
+    s.push('<text x="1112" y="668" text-anchor="end" font-family="' + AR + '" font-size="' + nfs + '" font-weight="700" fill="' + GOLD + '" stroke="#8a6d12" stroke-width="0.5">' + esc(name) + '</text>');
+    s.push('<text x="1112" y="742" text-anchor="end" font-family="' + AR + '" font-size="' + fitFs('تقديرًا واعتزازًا بهِمَّتِه العالية وسَعْيِه', 610, 40) + '" fill="#1d3a34">تقديرًا واعتزازًا بهِمَّتِه العالية وسَعْيِه</text>');
+    s.push('<text x="1112" y="798" text-anchor="end" font-family="' + AR + '" font-size="' + fitFs('الدَّؤُوبِ في حفظ ' + parts, 610, 40) + '" fill="#1d3a34">الدَّؤُوبِ في حفظ ' + esc(parts) + '</text>');
+    s.push('<text x="1112" y="880" text-anchor="end" font-family="' + AR + '" font-size="46" fill="#1d3a34">وقد أَتَمَّ بفَضْلِ الله وتوفيقه حِفْظ:</text>');
+    s.push('<text x="1112" y="1000" text-anchor="end" font-family="' + AR + '" font-size="' + fitFs(parts, 600, 96, '700') + '" font-weight="700" fill="' + GREEN + '">' + esc(parts) + '</text>');
+    s.push('<text x="1112" y="1064" text-anchor="end" font-family="' + AR + '" font-size="46" fill="#1d3a34">مِنَ القُرْآنِ الكَرِيم</text>');
 
     /* الدعاء */
-    s.push('<text x="620" y="1290" text-anchor="middle" font-family="Traditional Arabic,Amiri,serif" font-size="' + fitFs('سائلين المولى عزَّ وجلَّ أن يجعله نورًا في قلبه وذُخْرًا لَهُ ولِوالِدَيْه', 940, 40) + '" fill="#1d3a34">سائلين المولى عزَّ وجلَّ أن يجعله نورًا في قلبه وذُخْرًا لَهُ ولِوالِدَيْه</text>');
+    s.push('<text x="620" y="1160" text-anchor="middle" font-family="' + AR + '" font-size="' + fitFs('سائلين المَوْلَى عزَّ وجَلَّ أن يَجْعَلَهُ نُورًا في قَلْبِه وذُخْرًا لَهُ ولِوَالِدَيْه', 950, 42) + '" fill="#1d3a34">سائلين المَوْلَى عزَّ وجَلَّ أن يَجْعَلَهُ نُورًا في قَلْبِه وذُخْرًا لَهُ ولِوَالِدَيْه</text>');
 
     /* التاريخ والتوقيع */
-    s.push('<text x="1100" y="1420" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="36" fill="#1d3a34">تاريخ اليوم: ' + dt.g + '</text>');
-    if (dt.h) s.push('<text x="1100" y="1470" text-anchor="end" font-family="Traditional Arabic,Amiri,serif" font-size="32" fill="#4a6b63">' + dt.h + ' هـ</text>');
-    s.push('<text x="200" y="1420" text-anchor="start" font-family="Traditional Arabic,Amiri,serif" font-size="40" fill="#1d3a34">المعلمة / آمال محمد</text>');
-    s.push('<text x="200" y="1470" text-anchor="start" font-family="Traditional Arabic,Amiri,serif" font-size="30" fill="#4a6b63">(خادمة القرآن الكريم)</text>');
+    s.push('<text x="1112" y="1290" text-anchor="end" font-family="' + AR + '" font-size="40" fill="#1d3a34">تاريخ اليوم: ' + dt.g + '</text>');
+    if (dt.h) s.push('<text x="1112" y="1346" text-anchor="end" font-family="' + AR + '" font-size="34" fill="#4a6b63">' + dt.h + ' هـ</text>');
+    s.push('<text x="164" y="1290" text-anchor="start" font-family="' + AR + '" font-size="44" fill="#1d3a34">المعلمة / آمال محمد</text>');
+    s.push('<text x="164" y="1346" text-anchor="start" font-family="' + AR + '" font-size="32" fill="#4a6b63">(خادمة القرآن الكريم)</text>');
 
-    /* مسجد تحت */
-    s.push(mosque(620, 1580, 0.9, GOLD));
+    /* المسجد */
+    s.push(mosque(620, 1560, 0.95, GREEN, GOLD));
+
     s.push('</svg>');
     return s.join('');
   }
