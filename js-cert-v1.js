@@ -12,6 +12,30 @@
   var ST = { name: '', parts: '', img: null };
   var H_TOUCH = false;
 
+  /* ===== الأجزاء: الجملة بتتبني من عدد الشرائح المختارة ===== */
+  var SELECTED = [];
+  var JUZ_NAMES = { '29': 'تبارك', '30': 'عمّ' };
+  function chipIndex(c) {
+    var m = /^جزء\s+([٠-٩0-9]+)$/.exec(c);
+    if (m) return +m[1].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+    return c === 'ربع القرآن' ? 31 : 32;
+  }
+  function chipShort(c) {
+    var m = /^جزء\s+([٠-٩0-9]+)$/.exec(c);
+    if (m) {
+      var num = m[1].replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+      return JUZ_NAMES[num] || D(num);
+    }
+    return c;
+  }
+  function partsSentence() {
+    var s = SELECTED.slice();
+    if (!s.length) return '';
+    if (s.length === 1) return /^جزء/.test(s[0]) ? ('جزء ' + chipShort(s[0])) : s[0];
+    if (s.length === 2) return 'الأجزاء ' + chipShort(s[0]) + ' و' + chipShort(s[1]);
+    return 'الأجزاء ' + s.map(chipShort).join('، ');
+  }
+
   /* ===== التاريخ: افتراضي النهاردة + تعديل يدوي للاتنين ===== */
   function isoToday() {
     var n = new Date();
@@ -122,7 +146,7 @@
     var fs = baseFs;
     while (fs > 11 && meas(fs) > maxW) fs -= 1;
     var adv = meas(fs);
-    var pad = Math.ceil(fs * 0.55 * S);
+    var pad = Math.ceil(fs * 0.75 * S);
     var cw = Math.ceil(adv * S) + pad * 2;
     var ch = Math.ceil(fs * 2.1 * S) + pad * 2;
     var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
@@ -149,7 +173,7 @@
       }
     }
     if (maxX < 0) return null;
-    var m = Math.ceil(S * 0.7);
+    var m = Math.ceil(S * 1.6);
     minX = Math.max(0, minX - m); maxX = Math.min(cw - 1, maxX + m);
     minY = Math.max(0, minY - m); maxY = Math.min(ch - 1, maxY + m);
     var w2 = maxX - minX + 1, h2 = maxY - minY + 1;
@@ -220,16 +244,16 @@
 
     /* ٢) الاسم بعد كلمة «الحافظ:» المطبوعة */
     s.push(soft(116, 681, 254, 23, '#f3d392'));
-    if (st.hafizImg) s.push(put(st.hafizImg, 366 - st.hafizImg.w, 701));
+    if (st.hafizImg) s.push(put(st.hafizImg, 240 - st.hafizImg.w / 2, 694));
 
     /* ٣) الأجزاء — على السطر المنقّط جوه الإطار */
     s.push(soft(446, 719, 352, 32, '#fce9b3'));
     if (st.partsImg) s.push(put(st.partsImg, 630 - st.partsImg.w / 2, 743));
 
     /* ٤) التاريخ الميلادي والهجري — مكان السطر المطبوع */
-    s.push(soft(448, 915, 340, 48, '#fdecbc'));
-    if (st.dateImg) s.push(put(st.dateImg, 784 - st.dateImg.w, 945));
-    if (st.dateHImg) s.push(put(st.dateHImg, 784 - st.dateHImg.w, 979));
+    s.push(soft(452, 915, 346, 48, '#fdecbc'));
+    if (st.dateImg) s.push(put(st.dateImg, 620 - st.dateImg.w / 2, 945));
+    if (st.dateHImg) s.push(put(st.dateHImg, 620 - st.dateHImg.w / 2, 979));
 
     /* ٥) اسم المعلمة على سطر «المعلمة /» */
     s.push(soft(178, 929, 130, 25, '#fdedbb'));
@@ -250,7 +274,7 @@
     var widest = 0;
     for (var i = 0; i < lines.length; i++) widest = Math.max(widest, m0.measureText(lines[i]).width);
     var gap = fs * 1.18 * S;
-    var pad = Math.ceil(fs * 0.55 * S);
+    var pad = Math.ceil(fs * 0.75 * S);
     var cw = Math.ceil(widest) + pad * 2;
     var ch = Math.ceil(gap * (lines.length - 1) + fs * 2.1 * S) + pad * 2;
     var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
@@ -281,7 +305,7 @@
       }
     }
     if (maxX < 0) return null;
-    var m = Math.ceil(S * 0.7);
+    var m = Math.ceil(S * 1.6);
     minX = Math.max(0, minX - m); maxX = Math.min(cw - 1, maxX + m);
     minY = Math.max(0, minY - m); maxY = Math.min(ch - 1, maxY + m);
     var w2 = maxX - minX + 1, h2 = maxY - minY + 1;
@@ -290,23 +314,29 @@
     return { url: out.toDataURL('image/png'), w: w2 / S, h: h2 / S, base: (lastBase - minY) / S, fs: fs };
   }
 
-  /* الأجزاء: خط واحد كبير لو ينفع، وإلا سطرين */
+  /* الأجزاء: سطر واحد كبير لو ينفع، وإلا لف على سطرين من غير ما يخرج بره الإطار */
   function partsImage(text, maxW) {
-    var items = String(text || '').split(/[،,]/).map(function (t) { return t.trim(); }).filter(function (t) { return !!t; });
-    if (!items.length) return null;
+    var t = String(text || '').trim();
+    if (!t) return null;
     var m0 = document.createElement('canvas').getContext('2d');
-    var meas = function (t, fs) { m0.font = '700 ' + fs + 'px ' + FONT_STACK; return m0.measureText(t).width; };
-    var one = items.join('، ');
-    for (var fs = 34; fs >= 21; fs--) {
-      if (meas(one, fs) <= maxW) return renderLines([one], fs, { gold: true });
+    var meas = function (x, fs) { m0.font = '700 ' + fs + 'px ' + FONT_STACK; return m0.measureText(x).width; };
+    for (var fs = 34; fs >= 20; fs--) {
+      if (meas(t, fs) <= maxW) return renderLines([t], fs, { gold: true });
     }
-    var half = Math.ceil(items.length / 2);
-    var l1 = items.slice(0, half).join('، ');
-    var l2 = items.slice(half).join('، ');
-    for (var f2 = 28; f2 >= 15; f2--) {
-      if (meas(l1, f2) <= maxW && meas(l2, f2) <= maxW) return renderLines([l1, l2], f2, { gold: true });
+    var wrap = function (x, f) {
+      var words = x.split(' '), out = [], cur = '';
+      for (var i = 0; i < words.length; i++) {
+        var test = cur ? (cur + ' ' + words[i]) : words[i];
+        if (cur && meas(test, f) > maxW) { out.push(cur); cur = words[i]; } else { cur = test; }
+      }
+      if (cur) out.push(cur);
+      return out;
+    };
+    for (var f2 = 26; f2 >= 14; f2--) {
+      var lines = wrap(t, f2);
+      if (lines.length <= 2) return renderLines(lines, f2, { gold: true });
     }
-    return renderLines([l1, l2], 15, { gold: true });
+    return renderLines(wrap(t, 14), 14, { gold: true });
   }
 
   /* ===== SVG → PNG ===== */
@@ -430,7 +460,7 @@
           '<input type="text" id="certName" placeholder="اكتب اسم الطالب" autocomplete="off">' +
         '</div>' +
         '<div class="cert-card"><h4>الأجزاء اللي حفظها</h4>' +
-          '<input type="text" id="certParts" placeholder="مثال: جزء عمّ وتبارك">' +
+          '<div class="cert-note" id="certPartsPreview" style="margin:0 0 6px">اختَر جزء واحد أو أكتر من الشرائح — والجملة بتتكتب لوحدها.</div>' +
           '<input type="text" class="cert-find" id="certFind" placeholder="ابحث عن جزء… (١ لـ ٣٠)" autocomplete="off">' +
           '<div class="cert-chips" id="certChips"></div>' +
         '</div>' +
@@ -470,27 +500,24 @@
       return '<button class="cert-chip" type="button" data-c="' + c + '">' + c + '</button>';
     }).join('');
 
-    var segs = function (v) {
-      return String(v || '').split(/[،,]/).map(function (x) { return x.trim(); }).filter(function (x) { return !!x; });
-    };
     var syncChips = function () {
-      var v = el('certParts').value;
       var all = chipsBox.querySelectorAll('.cert-chip');
-      var list = segs(v);
       for (var k = 0; k < all.length; k++) {
         var c = all[k].getAttribute('data-c');
-        var hit = false;
-        for (var m = 0; m < list.length; m++) { if (list[m] === c) { hit = true; break; } }
-        all[k].classList.toggle('on', hit);
+        all[k].classList.toggle('on', SELECTED.indexOf(c) >= 0);
+      }
+      ST._sync = syncChips;
+      var pv = el('certPartsPreview');
+      if (pv) {
+        var s = partsSentence();
+        pv.textContent = s ? ('هتتكتب كده: ' + s) : 'اختَر جزء واحد أو أكتر من الشرائح — والجملة بتتكتب لوحدها.';
+        pv.style.color = s ? '#17806c' : '#6a817d';
       }
     };
     var toggleChip = function (c) {
-      var v = el('certParts').value.trim();
-      var list = segs(v);
-      var found = -1;
-      for (var k = 0; k < list.length; k++) { if (list[k] === c) { found = k; break; } }
-      if (found >= 0) { list.splice(found, 1); } else { list.push(c); }
-      el('certParts').value = list.join('، ');
+      var i = SELECTED.indexOf(c);
+      if (i >= 0) SELECTED.splice(i, 1); else SELECTED.push(c);
+      SELECTED.sort(function (a, b) { return chipIndex(a) - chipIndex(b); });
       syncChips();
     };
 
@@ -512,7 +539,7 @@
         all[k].style.display = (!q || norm(c).indexOf(q) >= 0 || (raw && c.indexOf(raw) >= 0)) ? '' : 'none';
       }
     });
-    el('certParts').addEventListener('input', syncChips);
+    syncChips();
 
     /* التاريخ */
     el('certDateG').value = isoToday();
@@ -571,7 +598,7 @@
 
   function render() {
     ST.name = el('certName').value.trim();
-    ST.parts = el('certParts').value.trim();
+    ST.parts = partsSentence();
     if (!ST.name) { el('certName').focus(); return; }
     var go = function () {
       var gIso = (el('certDateG').value || isoToday());
@@ -580,7 +607,7 @@
       if (hTxt && !/هـ\s*$/.test(hTxt)) hTxt += ' هـ';
       try {
         ST.nameImg = renderText(ST.name, 372, 58, { gold: true });
-        ST.hafizImg = renderText(ST.name, 236, 26, { color: INK });
+        ST.hafizImg = renderText(ST.name, 214, 23, { color: INK, weight: '700' });
         ST.partsImg = ST.parts ? partsImage(ST.parts, 330) : null;
         ST.dateImg = renderText('تاريخ اليوم: ' + gTxt + ' م', 320, 24, { color: INK });
         ST.dateHImg = hTxt ? renderText(hTxt, 320, 19, { color: '#4a6b63' }) : null;
@@ -649,7 +676,7 @@
   window.Cert = { open: open, buildSVG: buildSVG, dates: todayDates, set: function (o) {
     if (!o) return;
     if (o.name) ST.name = o.name;
-    if (o.parts) ST.parts = o.parts;
+    if (o.parts) { SELECTED = String(o.parts).split(/[،,]/).map(function (t) { return t.trim(); }).filter(function (t) { return !!t; }); if (ST._sync) ST._sync(); }
     if (o.img) ST.img = o.img;
     ensure();
     if (o.dateG) { el('certDateG').value = o.dateG; syncHijri(); }
