@@ -20,7 +20,7 @@ function renderTeacher(root) {
   const opts = surahs.map((s) => '<option value="' + s.n + '"' + (s.n === T.surah ? ' selected' : '') + '>' + esc(s.name) + ' (' + s.versesCount + ')</option>').join('');
   root.innerHTML = `
   <div class="topbar"><div class="inner">
-    <div class="brand"><img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد"><div>المعلمة أمال محمد<small>AMAL MOHAMED</small></div></div>
+    <div class="brand"><img src="${window.AMAL_LOGO}" alt="شعار أكاديمية أمل"><div><div style="font-weight:800;font-size:18px;line-height:1.2">أكاديمية أمل</div><small style="display:block;font-size:10.5px;color:#6a817d;font-weight:700;letter-spacing:1.4px;direction:ltr;text-align:right">HOPE ACADEMY</small><div style="font-size:11.5px;font-weight:700;color:#6a817d;line-height:1.35">المعلمة أمال محمد · خادمة القرآن</div></div></div>
     <div class="spacer"></div>
     <div class="chip"><span class="dot" id="netdot"></span> كود الغرفة <b id="roomcode">----</b>
       <button class="btn sm ghost" id="copyLink" type="button">نسخ رابط التلاميذ</button>

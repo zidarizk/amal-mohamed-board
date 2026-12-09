@@ -1,0 +1,13 @@
+{
+  "name": "أكاديمية أمل — سبورة القرآن التفاعلية",
+  "short_name": "أكاديمية أمل",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f1faf6",
+  "theme_color": "#2fb59a",
+  "icons": [
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

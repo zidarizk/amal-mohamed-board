@@ -5,8 +5,10 @@ function renderStudent(root, preCode) {
   root.innerHTML = `
   <div class="student">
     <div class="stu-head">
-      <img src="${window.AMAL_LOGO}" alt="شعار المعلمة أمال محمد">
-      <div style="font-weight:800;font-size:20px">المعلمة أمال محمد</div>
+      <img src="${window.AMAL_LOGO}" alt="شعار أكاديمية أمل">
+      <div style="font-weight:800;font-size:20px;line-height:1.2">أكاديمية أمل</div>
+      <div style="font-size:10.5px;letter-spacing:1.4px;color:#6a817d;font-weight:700;direction:ltr">HOPE ACADEMY</div>
+      <div style="font-size:11.5px;color:#6a817d;font-weight:700">المعلمة أمال محمد · خادمة القرآن</div>
       <div class="src">سبورة القرآن التفاعلية — أجب واكتب من جوالك</div>
       <button class="btn sm ghost" id="sMute" type="button">🔔</button>
     </div>
@@ -40,7 +42,7 @@ function renderStudent(root, preCode) {
     <div class="card hidden" id="drawCard">
       <h2><span class="em">🖊️</span> لوحتي للمعلمة</h2>
       <div class="src">اكتب أو ارسم بإصبعك، وتظهر لوحتك عند المعلمة على طول.</div>
-      <div class="wb-mini"><canvas id="sCv" width="340" height="250"></canvas></div>
+      <div class="wb-mini"><canvas id="sCv" width="660" height="560"></canvas></div>
       <div class="row" style="margin-top:8px;align-items:center">
         <span class="src">اللون</span>
         <button class="dot-btn on" data-c="#1f2d3a" style="--c:#1f2d3a" type="button"></button>
@@ -244,7 +246,7 @@ function initDraw() {
     return { x: (t.clientX - r.left) * (cv.width / r.width), y: (t.clientY - r.top) * (cv.height / r.height) };
   };
   const snap = () => { try { undoStack.push(cv.toDataURL()); if (undoStack.length > 12) undoStack.shift(); } catch (e) {} };
-  const down = (e) => { e.preventDefault(); snap(); drawing = true; const p = pos(e); ctx.strokeStyle = color; ctx.lineWidth = 3.2; ctx.beginPath(); ctx.moveTo(p.x, p.y); };
+  const down = (e) => { e.preventDefault(); snap(); drawing = true; const p = pos(e); ctx.strokeStyle = color; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(p.x, p.y); };
   const move = (e) => { if (!drawing) return; e.preventDefault(); const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke(); };
   const up = () => { if (!drawing) return; drawing = false; queueSend(); };
   cv.addEventListener('pointerdown', down); cv.addEventListener('pointermove', move);

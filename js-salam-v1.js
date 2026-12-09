@@ -445,7 +445,7 @@
       html += '<button class="sl-card" type="button" data-v="' + vi + '"><span class="sl-ctext ' + lenClass(v.text) + '">' + esc(v.text) + '</span></button>';
     }
     html += '</div>';
-    html += '<div class="sl-foot">المعلمة أمال محمد</div>';
+    html += '<div class="sl-foot">أكاديمية أمل — المعلمة أمال محمد</div>';
     el('slSBody').innerHTML = html;
     var lad = el('slSBody').querySelector('.sl-ladder');
     if (lad && newRung >= 0 && lad.children[newRung] && lad.children[newRung].scrollIntoView) {

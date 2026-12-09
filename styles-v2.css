@@ -223,8 +223,8 @@ body.no-scroll{overflow:hidden}
 
 /* ---------- student boards ---------- */
 .wb-mini{margin-top:8px;border:2px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}
-.wb-mini canvas{display:block;width:100%;height:auto;touch-action:none;cursor:crosshair}
-.draw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.wb-mini canvas{display:block;width:100%;height:auto;min-height:300px;touch-action:none;cursor:crosshair}
+.draw-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
 .draw-card{background:#fff;border:2px solid var(--line);border-radius:16px;padding:8px;display:flex;flex-direction:column;gap:6px}
 .draw-card img{width:100%;height:auto;border-radius:10px;background:#fff}
 .draw-name{font-weight:800;font-size:13.5px;color:var(--mint-d)}
