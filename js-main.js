@@ -20,7 +20,7 @@ function renderLanding(root) {
   </div>`;
   const at = qs('#asTeacher');
   if (at) at.addEventListener('click', () => { setURL({ role: 'teacher' }); boot(); });
-  qs('#asStudent').addEventListener('click', () => { setURL({ role: 'student', room: code || null }); boot(); });
+  qs('#asStudent').addEventListener('click', () => { setURL({ role: 'student' }); boot(); });
 }
 
 function boot() {
@@ -30,7 +30,7 @@ function boot() {
   root.innerHTML = '';
   document.body.style.background = '';
   if (role === 'teacher' && typeof renderTeacher === 'function') { document.title = 'أكاديمية أمل — لوحة المعلمة'; renderTeacher(root); }
-  else if (role === 'student') { document.title = 'أكاديمية أمل — إجابات التلميذ'; renderStudent(root, (p.get('room') || '').toUpperCase()); }
+  else if (role === 'student') { document.title = 'أكاديمية أمل — إجابات التلميذ'; renderStudent(root, ''); }
   else { document.title = 'أكاديمية أمل — سبورة القرآن التفاعلية'; renderLanding(root); }
 }
 window.addEventListener('DOMContentLoaded', boot);

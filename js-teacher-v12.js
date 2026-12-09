@@ -25,8 +25,8 @@ function renderTeacher(root) {
     <div class="chip"><span class="dot" id="netdot"></span> كود الغرفة <b id="roomcode">----</b>
       <button class="btn sm ghost" id="copyLink" type="button">نسخ رابط التلاميذ</button>
       <button class="btn sm ghost" id="qrBtn" type="button">كود QR</button>
-      <button class="btn sm ghost" id="newCode" type="button">كود جديد</button>
-      <button class="btn sm ghost" id="pickCode" type="button">اختيار رقم</button>
+      <button class="btn sm ghost" id="copyCode" type="button">نسخ الكود</button>
+      <span id="codeTimer" style="font-size:12px;font-weight:700;color:#6a817d"></span>
     </div>
     <button class="btn sm ghost" id="quizBtn" type="button">🏆 المسابقات</button>
     <button class="btn sm ghost" id="wbBtn" type="button">🖊️ اللوحة البيضاء</button>
@@ -207,10 +207,34 @@ function stripAr(s) {
   return String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
 
+function showCodeTimer() {
+  var el = document.getElementById('codeTimer');
+  if (!el || typeof roomCodeInfo !== 'function') return;
+  var info = roomCodeInfo();
+  var d = new Date(info.nextAt);
+  var hh = d.getHours(), mm = d.getMinutes();
+  var ap = hh < 12 ? 'ص' : 'م';
+  var h12 = hh % 12; if (h12 === 0) h12 = 12;
+  el.textContent = 'الكود شغّال لحد ' + h12 + ':' + (mm < 10 ? '0' : '') + mm + ' ' + ap;
+}
+
 function initTeacher() {
-  T.code = T.code || makeCode();
-  store.set('room', T.code);
+  /* الكود بيتحسب من الوقت — مفيش كود محفوظ ومفيش كود تختاره المعلمة */
+  T.code = makeCode();
   qs('#roomcode').textContent = T.code;
+  showCodeTimer();
+  setInterval(function () {
+    var info = roomCodeInfo();
+    showCodeTimer();
+    if (info.code !== T.code) {
+      T.code = info.code;
+      qs('#roomcode').textContent = T.code;
+      if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }
+      T.names = []; T.answers = {}; renderStudents();
+      T.room = new Room(T.code, 'teacher', T.room.h); T.room.connect();
+      toast('الكود اتغيّر: ' + T.code + ' — قوله للتلاميذ');
+    }
+  }, 15000);
   if (!DATA[T.surah]) T.surah = 112;
   T.ayah = Math.min(T.ayah, (curSurah() ? curSurah().verses.length - 1 : 0));
 
@@ -428,23 +452,11 @@ function initTeacher() {
   qs('#copyLink').addEventListener('click', copyStudentLink);
   qs('#joinLink2').addEventListener('click', copyStudentLink);
   qs('#qrBtn').addEventListener('click', showQR);
-  qs('#pickCode').addEventListener('click', () => {
-    var v = window.prompt('اكتب رقم كود الغرفة من ١ لـ ١٠٠', T.code || '');
-    if (v === null) return;
-    var ok = (typeof validCode === 'function') ? validCode(v) : null;
-    if (!ok) { toast('الكود لازم يكون رقم من ١ لـ ١٠٠'); return; }
-    T.code = ok; store.set('room', T.code); qs('#roomcode').textContent = T.code;
-    if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }
-    T.names = []; T.answers = {}; renderStudents();
-    T.room = new Room(T.code, 'teacher', T.room.h); T.room.connect();
-    toast('كود الغرفة: ' + T.code);
-  });
-  qs('#newCode').addEventListener('click', () => {
-    T.code = makeCode(); store.set('room', T.code); qs('#roomcode').textContent = T.code;
-    if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }
-    T.names = []; T.answers = {}; renderStudents();
-    T.room = new Room(T.code, 'teacher', T.room.h); T.room.connect();
-    toast('غرفة جديدة: ' + T.code);
+  qs('#copyCode').addEventListener('click', () => {
+    var txt = String(T.code);
+    var done = function () { toast('الكود اتنسخ: ' + txt); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done, function () { window.prompt('الكود:', txt); });
+    else window.prompt('الكود:', txt);
   });
   qs('#helpBtn').addEventListener('click', showHelp);
   qs('#muteBtn').addEventListener('click', () => { setSound(!SOUND); qs('#muteBtn').textContent = soundLabel(); if (SOUND) sndOk(); if (typeof updateSoundHint === 'function') updateSoundHint(); });

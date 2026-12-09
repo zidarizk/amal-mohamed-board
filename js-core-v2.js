@@ -190,16 +190,26 @@ class Room {
 }
 
 /* ===== أدوات مشتركة ===== */
-function makeCode() {
-  /* كود الغرفة أرقام فقط من ١ لـ ١٠٠ — المعلمة تقدر تختار رقم بنفسها */
-  return String(1 + Math.floor(Math.random() * 100));
+/* ===== كود الغرفة: بيتحسب من الوقت — نافذة ٣ ساعات، ومفيش كود مخزّن ===== */
+var ROOM_WINDOW_MS = 3 * 60 * 60 * 1000;
+function roomWindowIndex(ts) { return Math.floor((ts == null ? Date.now() : ts) / ROOM_WINDOW_MS); }
+function roomCodeFor(idx) {
+  /* تشويش بسيط عشان الكود ميبقاش متسلسل ولا متوقّع */
+  var x = (idx * 2654435761) % 4294967296;
+  x = (x ^ (x >>> 13)) >>> 0;
+  x = (x * 1274126177) >>> 0;
+  return String(1000 + (x % 9000));
+}
+function makeCode() { return roomCodeFor(roomWindowIndex()); }
+function roomCodeInfo() {
+  var now = Date.now(), idx = roomWindowIndex(now), next = (idx + 1) * ROOM_WINDOW_MS;
+  return { code: roomCodeFor(idx), nextAt: next, msLeft: next - now };
 }
 function validCode(v) {
+  /* الكود الحالي بس اللي بيفتح — أي رقم تاني يتمسك */
   var s = String(v == null ? '' : v).trim();
-  if (!/^[0-9]+$/.test(s)) return null;
-  var n = parseInt(s, 10);
-  if (!(n >= 1 && n <= 100)) return null;
-  return String(n);
+  if (!/^[0-9]{4}$/.test(s)) return null;
+  return s === makeCode() ? s : null;
 }
 function joinURL(code) {
   const base = location.origin + location.pathname;
