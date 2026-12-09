@@ -4,6 +4,13 @@
 (function () {
   'use strict';
 
+  var ARB_BASE = (function () {
+    try {
+      var s = document.currentScript || document.querySelector('script[src*="js-arbaeen-v1.js"]');
+      if (s && s.src) return s.src.slice(0, s.src.lastIndexOf('/') + 1);
+    } catch (e) {}
+    return '';
+  })();
   var DATA = window.ARBAEEN;
   if (!DATA) return;
 
@@ -188,7 +195,7 @@
         return;
       }
       stopAudio();
-      var a = new Audio(it.audio);
+      var a = new Audio(ARB_BASE + it.audio);
       a.preload = 'auto';
       AUD = a; AUD_IT = it;
       a.addEventListener('loadedmetadata', function () { tick(); });
