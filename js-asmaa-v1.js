@@ -285,7 +285,7 @@
   /* لو الصفحة اتعملت قبل ما الملف يتحمّل */
   setTimeout(function () { injectTeacherBtn(); injectStudentBtn(); }, 400);
 
-  window.Arbaeen = {
+  window.Asmaa = {
     open: open,
     list: openList,
     go: function (n) { ensureOverlay(); el('asOv').classList.add('on'); openName(+n); },
