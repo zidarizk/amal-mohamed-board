@@ -10,6 +10,45 @@
   var GREEN = '#123f3a', GREEN2 = '#0d322e', GOLD = '#c9a227', GOLD_L = '#e6c766', CREAM = '#f3e4c2';
 
   var ST = { name: '', parts: '', img: null };
+  var H_TOUCH = false;
+
+  /* ===== التاريخ: افتراضي النهاردة + تعديل يدوي للاتنين ===== */
+  function isoToday() {
+    var n = new Date();
+    return n.getFullYear() + '-' + String(n.getMonth() + 1).padStart(2, '0') + '-' + String(n.getDate()).padStart(2, '0');
+  }
+  function isoToDate(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return new Date();
+    var d = new Date(+p[0], +p[1] - 1, +p[2]);
+    return isNaN(d.getTime()) ? new Date() : d;
+  }
+  function fmtG(iso) {
+    var p = String(iso || '').split('-');
+    if (p.length !== 3) return '';
+    return D(p[2]) + ' / ' + D(p[1]) + ' / ' + D(p[0]);
+  }
+  function hijriText(d) {
+    var h = '';
+    try {
+      h = new Intl.DateTimeFormat('ar-SA-u-ca-islamic-umalqura', { day: 'numeric', month: 'long', year: 'numeric' }).format(d);
+    } catch (e) {
+      try { h = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(d); } catch (e2) { h = ''; }
+    }
+    h = String(h).replace(/\s*هـ\s*$/, '').trim();
+    return h ? h + ' هـ' : '';
+  }
+  function syncHijri() {
+    var g = el('certDateG');
+    if (!g || H_TOUCH) return;
+    el('certDateH').value = hijriText(isoToDate(g.value));
+  }
+  function resetDates() {
+    var t = isoToday();
+    H_TOUCH = false;
+    el('certDateG').value = t;
+    el('certDateH').value = hijriText(new Date());
+  }
 
   /* ===== التواريخ ===== */
   function todayDates() {
@@ -356,6 +395,9 @@
     + '.cert-body input[type=text]{width:100%;padding:11px 12px;border-radius:12px;border:2px solid #dcefe8;font-family:inherit;font-size:16px;font-weight:700}'
     + '.cert-chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;max-height:172px;overflow:auto;padding:2px}'
     + '.cert-chip.on{background:#17806c;border-color:#0f6b58;color:#fff}'
+    + '.cert-dates{display:flex;gap:8px;flex-wrap:wrap}' + '.cert-flab{flex:1;min-width:180px;display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:800;color:#17806c}'
+    + '.cert-dates input{width:100%;padding:10px 12px;border-radius:12px;border:2px solid #dcefe8;font-family:inherit;font-size:16px;font-weight:700;background:#fff}'
+    + '.cert-dates input[type=date]{text-align:right}'
     + '.cert-find{width:100%;margin-top:8px;padding:9px 12px;border-radius:12px;border:2px solid #dcefe8;'
     + 'font-family:inherit;font-size:15px;font-weight:700;background:#f7fdfb}'
     + '.cert-chip{padding:7px 12px;border-radius:999px;border:2px solid #f6cf6b;background:#fff7e2;color:#5a4210;'
@@ -391,6 +433,14 @@
           '<input type="text" id="certParts" placeholder="مثال: جزء عمّ وتبارك">' +
           '<input type="text" class="cert-find" id="certFind" placeholder="ابحث عن جزء… (١ لـ ٣٠)" autocomplete="off">' +
           '<div class="cert-chips" id="certChips"></div>' +
+        '</div>' +
+        '<div class="cert-card"><h4>تاريخ الشهادة</h4>' +
+          '<div class="cert-dates">' +
+            '<label class="cert-flab">التاريخ الميلادي<input type="date" id="certDateG"></label>' +
+            '<label class="cert-flab">التاريخ الهجري<input type="text" id="certDateH" placeholder="مثال: ٢٩ جمادى الآخرة ١٤٤٨ هـ" autocomplete="off"></label>' +
+          '</div>' +
+          '<button class="cert-b ghost" id="certDateReset" type="button" style="margin-top:8px;min-width:0;padding:9px 12px;font-size:14px">تاريخ النهاردة</button>' +
+          '<div class="cert-note" style="margin-top:6px">الافتراضي تاريخ النهاردة. لو عدّلت الميلادي، الهجري بيتحسب لوحده — وتقدر تعدّل الهجري بإيدك لو المتصفح حسبه غلط.</div>' +
         '</div>' +
         '<div class="cert-card"><h4>صورة الطالب</h4>' +
           '<input type="file" id="certPhoto" accept="image/*">' +
@@ -463,6 +513,14 @@
       }
     });
     el('certParts').addEventListener('input', syncChips);
+
+    /* التاريخ */
+    el('certDateG').value = isoToday();
+    el('certDateH').value = hijriText(new Date());
+    el('certDateG').addEventListener('change', syncHijri);
+    el('certDateG').addEventListener('input', syncHijri);
+    el('certDateH').addEventListener('input', function () { H_TOUCH = true; });
+    el('certDateReset').addEventListener('click', resetDates);
     el('certPhoto').addEventListener('change', function () {
       var f = this.files && this.files[0];
       if (!f) return;
@@ -516,13 +574,16 @@
     ST.parts = el('certParts').value.trim();
     if (!ST.name) { el('certName').focus(); return; }
     var go = function () {
-      var dt = todayDates();
+      var gIso = (el('certDateG').value || isoToday());
+      var gTxt = fmtG(gIso) || todayDates().g;
+      var hTxt = (el('certDateH').value || '').trim();
+      if (hTxt && !/هـ\s*$/.test(hTxt)) hTxt += ' هـ';
       try {
         ST.nameImg = renderText(ST.name, 372, 58, { gold: true });
         ST.hafizImg = renderText(ST.name, 236, 26, { color: INK });
         ST.partsImg = ST.parts ? partsImage(ST.parts, 330) : null;
-        ST.dateImg = renderText('تاريخ اليوم: ' + dt.g + ' م', 320, 24, { color: INK });
-        ST.dateHImg = dt.h ? renderText(dt.h + ' هـ', 320, 19, { color: '#4a6b63' }) : null;
+        ST.dateImg = renderText('تاريخ اليوم: ' + gTxt + ' م', 320, 24, { color: INK });
+        ST.dateHImg = hTxt ? renderText(hTxt, 320, 19, { color: '#4a6b63' }) : null;
         ST.teacherImg = renderText('أمال محمد', 152, 30, { color: INK });
       } catch (e) { ST.nameImg = null; }
       paint();
@@ -585,5 +646,13 @@
   document.addEventListener('DOMContentLoaded', patch);
   patch(); setTimeout(patch, 400); setTimeout(patch, 1500);
 
-  window.Cert = { open: open, buildSVG: buildSVG, dates: todayDates, set: function (o) { if (o) { if (o.name) ST.name = o.name; if (o.parts) ST.parts = o.parts; if (o.img) ST.img = o.img; } } };
+  window.Cert = { open: open, buildSVG: buildSVG, dates: todayDates, set: function (o) {
+    if (!o) return;
+    if (o.name) ST.name = o.name;
+    if (o.parts) ST.parts = o.parts;
+    if (o.img) ST.img = o.img;
+    ensure();
+    if (o.dateG) { el('certDateG').value = o.dateG; syncHijri(); }
+    if (o.dateH) { el('certDateH').value = o.dateH; H_TOUCH = true; }
+  } };
 })();
