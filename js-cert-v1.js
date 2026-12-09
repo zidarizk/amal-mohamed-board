@@ -30,8 +30,8 @@
   var AR_CSS = 'Amiri, "Traditional Arabic", "Noto Naskh Arabic", "Arabic Typesetting", serif';
   var INK = '#1d3a34', GOLDT = '#9c7a12', HALO = '#f6e9c8';
 
-  var PH = { x: 108, y: 330, w: 264, h: 318 };
-  var PH_ARCH = 'M108,648 L108,432 Q108,336 240,306 Q372,336 372,432 L372,648 Z';
+  var PH = { x: 97, y: 352, w: 285, h: 328 };
+  var PH_ARCH = 'M236,352L222,352L219,354L213,356L208,358L202,360L196,362L190,364L183,366L175,368L173,370L169,372L165,374L159,376L157,378L154,380L152,382L148,384L146,388L144,390L142,392L139,396L136,400L135,408L133,410L127,412L123,414L118,416L116,418L113,420L111,422L107,424L105,428L103,430L101,434L99,438L97,440L97,448L97,456L97,464L97,472L97,480L97,488L97,496L97,504L97,512L97,520L97,528L97,536L97,544L97,552L97,560L97,568L97,576L97,584L97,592L97,600L97,608L98,616L98,624L98,632L100,638L102,644L105,648L108,652L110,654L115,658L117,660L119,664L109,668L106,676L103,678L100,680L380,680L378,678L376,676L373,668L366,666L363,660L366,658L369,656L372,654L374,650L377,646L379,642L381,634L382,626L382,618L382,610L381,602L381,594L381,586L381,578L381,570L381,562L381,554L381,546L381,538L381,530L381,522L381,514L381,506L381,498L381,490L381,482L381,474L381,466L382,458L381,450L380,442L378,436L376,432L373,428L371,426L369,424L367,422L365,420L362,418L359,416L355,414L350,412L344,410L341,404L339,400L337,396L335,392L333,390L330,386L327,384L325,382L322,380L319,378L315,376L312,374L307,370L298,368L292,366L286,364L280,362L272,360L266,358L260,356L255,354L251,352Z';
 
   var BG = null, BG_ERR = false;
   function ensureBg(cb) {
@@ -184,8 +184,8 @@
     if (st.hafizImg) s.push(put(st.hafizImg, 366 - st.hafizImg.w, 701));
 
     /* ٣) الأجزاء — على السطر المنقّط جوه الإطار */
-    s.push(soft(468, 724, 324, 22, '#fce9b3'));
-    if (st.partsImg) s.push(put(st.partsImg, 630 - st.partsImg.w / 2, 740));
+    s.push(soft(446, 719, 352, 32, '#fce9b3'));
+    if (st.partsImg) s.push(put(st.partsImg, 630 - st.partsImg.w / 2, 743));
 
     /* ٤) التاريخ الميلادي والهجري — مكان السطر المطبوع */
     s.push(soft(448, 915, 340, 48, '#fdecbc'));
@@ -200,6 +200,75 @@
     return s.join('');
   }
 
+
+  /* نص متعدد السطور → صورة (لأجزاء القرآن) */
+  function renderLines(lines, fs, opt) {
+    opt = opt || {};
+    var S = 3, weight = opt.weight || '700';
+    var m0 = document.createElement('canvas').getContext('2d');
+    var setF = function (f) { return weight + ' ' + f + 'px ' + FONT_STACK; };
+    m0.font = setF(fs * S);
+    var widest = 0;
+    for (var i = 0; i < lines.length; i++) widest = Math.max(widest, m0.measureText(lines[i]).width);
+    var gap = fs * 1.18 * S;
+    var pad = Math.ceil(fs * 0.55 * S);
+    var cw = Math.ceil(widest) + pad * 2;
+    var ch = Math.ceil(gap * (lines.length - 1) + fs * 2.1 * S) + pad * 2;
+    var cv = document.createElement('canvas'); cv.width = cw; cv.height = ch;
+    var cx = cv.getContext('2d');
+    cx.font = setF(fs * S);
+    cx.direction = 'rtl'; cx.textAlign = 'center'; cx.textBaseline = 'alphabetic';
+    var firstBase = pad + fs * S * 1.35;
+    var lastBase = firstBase + gap * (lines.length - 1);
+    for (var k = 0; k < lines.length; k++) {
+      var by = firstBase + gap * k;
+      if (opt.gold) {
+        var g = cx.createLinearGradient(0, by - fs * S, 0, by + fs * S * 0.25);
+        g.addColorStop(0, '#efd489'); g.addColorStop(0.42, '#c9a227'); g.addColorStop(1, '#8a6a0d');
+        cx.lineWidth = Math.max(1, fs * S * 0.05); cx.strokeStyle = '#7a5c0b'; cx.lineJoin = 'round';
+        cx.strokeText(lines[k], cw / 2, by);
+        cx.fillStyle = g;
+      } else { cx.fillStyle = opt.color || INK; }
+      cx.fillText(lines[k], cw / 2, by);
+    }
+    var d = cx.getImageData(0, 0, cw, ch).data;
+    var minX = cw, maxX = -1, minY = ch, maxY = -1;
+    for (var y = 0; y < ch; y++) {
+      for (var x = 0; x < cw; x++) {
+        if (d[(y * cw + x) * 4 + 3] > 10) {
+          if (x < minX) minX = x; if (x > maxX) maxX = x;
+          if (y < minY) minY = y; if (y > maxY) maxY = y;
+        }
+      }
+    }
+    if (maxX < 0) return null;
+    var m = Math.ceil(S * 0.7);
+    minX = Math.max(0, minX - m); maxX = Math.min(cw - 1, maxX + m);
+    minY = Math.max(0, minY - m); maxY = Math.min(ch - 1, maxY + m);
+    var w2 = maxX - minX + 1, h2 = maxY - minY + 1;
+    var out = document.createElement('canvas'); out.width = w2; out.height = h2;
+    out.getContext('2d').drawImage(cv, minX, minY, w2, h2, 0, 0, w2, h2);
+    return { url: out.toDataURL('image/png'), w: w2 / S, h: h2 / S, base: (lastBase - minY) / S, fs: fs };
+  }
+
+  /* الأجزاء: خط واحد كبير لو ينفع، وإلا سطرين */
+  function partsImage(text, maxW) {
+    var items = String(text || '').split(/[،,]/).map(function (t) { return t.trim(); }).filter(function (t) { return !!t; });
+    if (!items.length) return null;
+    var m0 = document.createElement('canvas').getContext('2d');
+    var meas = function (t, fs) { m0.font = '700 ' + fs + 'px ' + FONT_STACK; return m0.measureText(t).width; };
+    var one = items.join('، ');
+    for (var fs = 34; fs >= 21; fs--) {
+      if (meas(one, fs) <= maxW) return renderLines([one], fs, { gold: true });
+    }
+    var half = Math.ceil(items.length / 2);
+    var l1 = items.slice(0, half).join('، ');
+    var l2 = items.slice(half).join('، ');
+    for (var f2 = 28; f2 >= 15; f2--) {
+      if (meas(l1, f2) <= maxW && meas(l2, f2) <= maxW) return renderLines([l1, l2], f2, { gold: true });
+    }
+    return renderLines([l1, l2], 15, { gold: true });
+  }
 
   /* ===== SVG → PNG ===== */
   function svgToPng(svg, scale, cb) {
@@ -331,7 +400,7 @@
         '</div>' +
         '<div class="cert-btns">' +
           '<button class="cert-b main" id="certMake" type="button">اعمل الشهادة</button>' +
-          '<button class="cert-b gold" id="certPdf" type="button" disabled>تحميل PDF (A4)</button>' +
+          '<button class="cert-b gold" id="certPdf" type="button" disabled>تحميل PDF</button>' +
           '<button class="cert-b ghost" id="certPng" type="button" disabled>تحميل صورة</button>' +
         '</div>' +
         '<div class="cert-prev" id="certPrev"><div class="cert-note" style="padding:14px">اكتب الاسم واختار الصورة واضغط «اعمل الشهادة».</div></div>' +
@@ -449,12 +518,12 @@
     var go = function () {
       var dt = todayDates();
       try {
-        ST.nameImg = renderText(ST.name, 350, 46, { gold: true });
+        ST.nameImg = renderText(ST.name, 372, 58, { gold: true });
         ST.hafizImg = renderText(ST.name, 236, 26, { color: INK });
-        ST.partsImg = ST.parts ? renderText(ST.parts, 296, 24, { color: INK }) : null;
+        ST.partsImg = ST.parts ? partsImage(ST.parts, 330) : null;
         ST.dateImg = renderText('تاريخ اليوم: ' + dt.g + ' م', 320, 24, { color: INK });
         ST.dateHImg = dt.h ? renderText(dt.h + ' هـ', 320, 19, { color: '#4a6b63' }) : null;
-        ST.teacherImg = renderText('أمال محمد', 118, 22, { color: INK });
+        ST.teacherImg = renderText('أمال محمد', 152, 30, { color: INK });
       } catch (e) { ST.nameImg = null; }
       paint();
     };
