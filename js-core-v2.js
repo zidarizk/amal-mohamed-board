@@ -191,10 +191,15 @@ class Room {
 
 /* ===== أدوات مشتركة ===== */
 function makeCode() {
-  const A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
-  let s = '';
-  for (let i = 0; i < 8; i++) s += A[Math.floor(Math.random() * A.length)];
-  return s;
+  /* كود الغرفة أرقام فقط من ١ لـ ١٠٠ — المعلمة تقدر تختار رقم بنفسها */
+  return String(1 + Math.floor(Math.random() * 100));
+}
+function validCode(v) {
+  var s = String(v == null ? '' : v).trim();
+  if (!/^[0-9]+$/.test(s)) return null;
+  var n = parseInt(s, 10);
+  if (!(n >= 1 && n <= 100)) return null;
+  return String(n);
 }
 function joinURL(code) {
   const base = location.origin + location.pathname;
@@ -205,4 +210,4 @@ function setURL(params) {
   const u = new URL(location.href);
   Object.keys(params).forEach((k) => params[k] == null ? u.searchParams.delete(k) : u.searchParams.set(k, params[k]));
   history.replaceState({}, '', u.toString());
-  }
+}

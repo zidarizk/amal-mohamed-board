@@ -141,7 +141,8 @@
     var weight = opt.weight || '700';
     var S = 3;
     var m0 = document.createElement('canvas').getContext('2d');
-    var setF = function (f) { return weight + ' ' + f + 'px ' + FONT_STACK; };
+    var stack = opt.font || FONT_STACK;
+    var setF = function (f) { return weight + ' ' + f + 'px ' + stack; };
     var meas = function (fs) { m0.font = setF(fs); return m0.measureText(text).width; };
     var fs = baseFs;
     while (fs > 11 && meas(fs) > maxW) fs -= 1;
@@ -243,7 +244,7 @@
     }
 
     /* ٢) الاسم بعد كلمة «الحافظ:» المطبوعة */
-    s.push(soft(116, 681, 254, 23, '#f3d392'));
+    s.push(soft(106, 664, 268, 38, '#f4d292'));
     if (st.hafizImg) s.push(put(st.hafizImg, 240 - st.hafizImg.w / 2, 694));
 
     /* ٣) الأجزاء — على السطر المنقّط جوه الإطار */
@@ -607,7 +608,7 @@
       if (hTxt && !/هـ\s*$/.test(hTxt)) hTxt += ' هـ';
       try {
         ST.nameImg = renderText(ST.name, 372, 58, { gold: true });
-        ST.hafizImg = renderText(ST.name, 214, 23, { color: INK, weight: '700' });
+        ST.hafizImg = renderText('الطالب: ' + ST.name, 238, 22, { color: INK, weight: '700', font: '"Baloo Bhaijaan 2","Noto Naskh Arabic","Segoe UI",sans-serif' });
         ST.partsImg = ST.parts ? partsImage(ST.parts, 330) : null;
         ST.dateImg = renderText('تاريخ اليوم: ' + gTxt + ' م', 320, 24, { color: INK });
         ST.dateHImg = hTxt ? renderText(hTxt, 320, 19, { color: '#4a6b63' }) : null;

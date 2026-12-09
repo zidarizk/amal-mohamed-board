@@ -25,7 +25,8 @@ function renderTeacher(root) {
     <div class="chip"><span class="dot" id="netdot"></span> كود الغرفة <b id="roomcode">----</b>
       <button class="btn sm ghost" id="copyLink" type="button">نسخ رابط التلاميذ</button>
       <button class="btn sm ghost" id="qrBtn" type="button">كود QR</button>
-      <button class="btn sm ghost" id="newCode" type="button">غرفة جديدة</button>
+      <button class="btn sm ghost" id="newCode" type="button">كود جديد</button>
+      <button class="btn sm ghost" id="pickCode" type="button">اختيار رقم</button>
     </div>
     <button class="btn sm ghost" id="quizBtn" type="button">🏆 المسابقات</button>
     <button class="btn sm ghost" id="wbBtn" type="button">🖊️ اللوحة البيضاء</button>
@@ -427,6 +428,17 @@ function initTeacher() {
   qs('#copyLink').addEventListener('click', copyStudentLink);
   qs('#joinLink2').addEventListener('click', copyStudentLink);
   qs('#qrBtn').addEventListener('click', showQR);
+  qs('#pickCode').addEventListener('click', () => {
+    var v = window.prompt('اكتب رقم كود الغرفة من ١ لـ ١٠٠', T.code || '');
+    if (v === null) return;
+    var ok = (typeof validCode === 'function') ? validCode(v) : null;
+    if (!ok) { toast('الكود لازم يكون رقم من ١ لـ ١٠٠'); return; }
+    T.code = ok; store.set('room', T.code); qs('#roomcode').textContent = T.code;
+    if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }
+    T.names = []; T.answers = {}; renderStudents();
+    T.room = new Room(T.code, 'teacher', T.room.h); T.room.connect();
+    toast('كود الغرفة: ' + T.code);
+  });
   qs('#newCode').addEventListener('click', () => {
     T.code = makeCode(); store.set('room', T.code); qs('#roomcode').textContent = T.code;
     if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }

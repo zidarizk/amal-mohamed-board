@@ -11,7 +11,6 @@ function renderLanding(root) {
     </div>
     <p>سبورة تفاعلية لتعليم القرآن والتجويد للأطفال: نص مصحف ملوّن بأحكام التجويد، تفسير ميسّر، مؤقتات تحفيزية، وأسئلة يجيب عنها التلاميذ من جوالاتهم أثناء حصة جوجل ميت.</p>
     <div class="role-btns">
-      <button class="big-role teacher" id="asTeacher" type="button"><span class="ico">👩‍🏫</span> أنا المعلمة</button>
       <button class="big-role student" id="asStudent" type="button"><span class="ico">🧑‍🎓</span> أنا تلميذ</button>
     </div>
     <div class="foot-note">
@@ -19,7 +18,8 @@ function renderLanding(root) {
       وأحكام التجويد مشروحة اعتمادًا على مراجع التجويد المذكورة داخل السبورة. لا يلزم تسجيل دخول، ولا يوجد أي مقابل مادي.
     </div>
   </div>`;
-  qs('#asTeacher').addEventListener('click', () => { setURL({ role: 'teacher' }); boot(); });
+  const at = qs('#asTeacher');
+  if (at) at.addEventListener('click', () => { setURL({ role: 'teacher' }); boot(); });
   qs('#asStudent').addEventListener('click', () => { setURL({ role: 'student', room: code || null }); boot(); });
 }
 
@@ -29,7 +29,7 @@ function boot() {
   const role = p.get('role');
   root.innerHTML = '';
   document.body.style.background = '';
-  if (role === 'teacher') { document.title = 'أكاديمية أمل — لوحة المعلمة'; renderTeacher(root); }
+  if (role === 'teacher' && typeof renderTeacher === 'function') { document.title = 'أكاديمية أمل — لوحة المعلمة'; renderTeacher(root); }
   else if (role === 'student') { document.title = 'أكاديمية أمل — إجابات التلميذ'; renderStudent(root, (p.get('room') || '').toUpperCase()); }
   else { document.title = 'أكاديمية أمل — سبورة القرآن التفاعلية'; renderLanding(root); }
 }

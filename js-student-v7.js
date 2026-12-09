@@ -17,7 +17,7 @@ function renderStudent(root, preCode) {
       <label class="lbl">اسمك</label>
       <input type="text" id="sName" value="${esc(S.name)}" placeholder="اكتب اسمك" autocomplete="name">
       <label class="lbl" style="margin-top:10px">كود الغرفة</label>
-      <input type="text" id="sCode" value="${esc(preCode || S.code)}" placeholder="مثال: K7MA9QW2" maxlength="8" style="text-transform:uppercase;letter-spacing:4px;font-size:22px;text-align:center;font-weight:800">
+      <input type="number" id="sCode" inputmode="numeric" min="1" max="100" value="${esc(preCode || S.code)}" placeholder="من ١ لـ ١٠٠" maxlength="3" style="font-size:22px;text-align:center;font-weight:800">
       <button class="btn primary" id="joinBtn" type="button" style="width:100%;margin-top:12px;font-size:17px;padding:12px">دخول</button>
       <div class="src" id="joinErr" style="color:#c0392b"></div>
       <div class="src" style="margin-top:10px;background:var(--mint-l);padding:8px 10px;border-radius:12px">🔒 اكتب اسمك الأول فقط. ما تكتبه أو ترسمه هنا يراه معلمك وباقي الحلقة، فلا تكتب رقم هاتف أو عنوان أو أي معلومة شخصية.</div>
@@ -66,9 +66,10 @@ function initStudent(preCode) {
   const joinBtn = qs('#joinBtn');
   const go = () => {
     const name = qs('#sName').value.trim();
-    const code = (qs('#sCode').value || '').trim().toUpperCase();
+    const rawCode = (qs('#sCode').value || '').trim();
+    const code = (typeof validCode === 'function') ? validCode(rawCode) : (rawCode || null);
     if (!name) { qs('#joinErr').textContent = 'اكتب اسمك أولًا'; return; }
-    if (code.length < 3) { qs('#joinErr').textContent = 'كود الغرفة غير صحيح'; return; }
+    if (!code) { qs('#joinErr').textContent = 'اكتب رقم كود الغرفة من ١ لـ ١٠٠'; return; }
     S.name = name; S.code = code;
     store.set('name', name); store.set('room', code);
     setURL({ role: 'student', room: code });
