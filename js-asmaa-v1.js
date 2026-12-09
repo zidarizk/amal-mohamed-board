@@ -241,7 +241,7 @@
     b.id = 'asBtn';
     b.type = 'button';
     b.className = 'ar-cta';
-    b.innerHTML = '<span class="ico">🕌</span> الأربعون النووية';
+    b.innerHTML = '<span class="ico">✨</span> أسماء الله الحسنى';
     b.title = 'الأربعون النووية: شرح صوتي وكتابي واختبار';
     b.addEventListener('click', open);
     var salam = bar.querySelector('#salamBtn');
@@ -260,7 +260,7 @@
     b.id = 'asStuBtn';
     b.type = 'button';
     b.className = 'ar-stu-cta';
-    b.innerHTML = '<span class="ico">🕌</span><span>الأربعون النووية<small>شرح واختبار بعد كل حديث</small></span>';
+    b.innerHTML = '<span class="ico">✨</span><span>أسماء الله الحسنى<small>اعرف ربك بأسمائه الحسنى</small></span>';
     b.addEventListener('click', open);
     var salam = document.querySelector('#salamStuBtn');
     if (salam && salam.parentNode) salam.parentNode.insertBefore(b, salam.nextSibling);
