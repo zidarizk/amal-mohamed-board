@@ -192,6 +192,18 @@ class Room {
 /* ===== أدوات مشتركة ===== */
 /* ===== بوابة الكود: مفيش أي حاجة تفتح قبل كود الحلقة ===== */
 window.AMAL_GATE = { need: false, ok: false };
+/* أي لينك فيه role=student أو room مايفتحش سبورة المعلمة أبدًا */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var wantsStudent = q.get('role') === 'student' || q.has('room');
+    if (!wantsStudent) return;
+    window.AMAL_GATE.need = true;
+    if (/\/t\//.test(location.pathname)) {
+      location.replace('../index.html' + location.search);
+    }
+  } catch (e) {}
+})();
 document.addEventListener('click', function (e) {
   var g = window.AMAL_GATE;
   if (!g || !g.need || g.ok) return;
