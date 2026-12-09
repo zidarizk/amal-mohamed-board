@@ -63,6 +63,13 @@ function renderStudent(root, preCode) {
   initStudent(preCode);
 }
 
+/* الاسم اللي بيتبعت على الشبكة: أول كلمة بس — والباقي بيفضل على جهاز التلميذ */
+function wireName() {
+  const s = String(S.name || '').trim();
+  if (!s) return '';
+  return s.split(/\s+/)[0].slice(0, 14);
+}
+
 function initStudent(preCode) {
   const joinBtn = qs('#joinBtn');
   const go = () => {
@@ -94,7 +101,7 @@ function joinRoom() {
   S.joined = true;
   if (S.room && S.room.client) { try { S.room.client.end(true); } catch (e) {} }
   S.room = new Room(S.code, 'student', {
-    name: S.name,
+    name: wireName(),
     onStatus: (st, why) => {
       S.connected = st === 'on';
       const n = qs('#wNet'); if (n) n.textContent = st === 'on' ? 'متصل ✓' : (why || 'جارٍ إعادة الاتصال…');
@@ -102,7 +109,7 @@ function joinRoom() {
       if (st === 'off' && n2) n2.textContent = 'انقطع الاتصال — انتظر لحظة';
     },
     onReady: () => {
-      setInterval(() => { if (S.room && S.room.connected) S.room.publish(S.room.topic + 'hello', { name: S.name }); }, 20000);
+      setInterval(() => { if (S.room && S.room.connected) S.room.publish(S.room.topic + 'hello', { name: wireName() }); }, 20000);
       setTimeout(() => { if (!S.state) qs('#wNet').textContent = 'متصل — في انتظار السؤال'; }, 1500);
     },
     onMessage: (kind, msg) => {
@@ -143,7 +150,7 @@ function showResult(stat, ok, correctLabel) {
 }
 
 function onResult(msg) {
-  if (!msg || msg.to !== S.name) return;
+  if (!msg || msg.to !== wireName()) return;
   if (S.lastQid && msg.qid !== S.lastQid) return;
   S.result = msg;
   if (msg.ok === true) { if (window.sfxCorrect) window.sfxCorrect(); else sndWin(); confetti(46); }
@@ -160,7 +167,7 @@ function applyState(st) {
   qs('#qSurah').textContent = st.surahName ? st.surahName + ' · الآية ' + arNum(st.ayahNum) : '';
   qs('#qSurah').style.display = st.surahName ? '' : 'none';
   qs('#qAyah').textContent = st.ayahText || '';
-  const stars = (st.points && st.points[S.name]) || 0;
+  const stars = (st.points && st.points[wireName()]) || 0;
   qs('#qStars').textContent = stars ? '⭐ ' + stars : '';
   if (!st.q) {
     if (qs('#qImg')) { qs('#qImg').removeAttribute('src'); qs('#qImg').style.display = 'none'; }
@@ -231,7 +238,7 @@ function applyState(st) {
 
 function sendAnswer(qid, choice) {
   if (!S.room) return;
-  S.room.publish(S.room.topic + 'answer', { name: S.name, qid, choice, ts: Date.now() });
+  S.room.publish(S.room.topic + 'answer', { name: wireName(), qid, choice, ts: Date.now() });
   beep(720, 0.07);
 }
 
@@ -273,7 +280,7 @@ function initDraw() {
     if (!S.room || !S.room.connected) { qs('#sDrawSt').textContent = 'لا يوجد اتصال الآن…'; return; }
     let img = '';
     try { img = cv.toDataURL('image/png'); } catch (e) {}
-    S.room.publish(S.room.topic + 'draw', { name: S.name, img, text: (qs('#sTxt').value || '').trim(), ts: Date.now() });
+    S.room.publish(S.room.topic + 'draw', { name: wireName(), img, text: (qs('#sTxt').value || '').trim(), ts: Date.now() });
     qs('#sDrawSt').textContent = 'وصلت للمعلمة ✓';
     beep(700, 0.07, 'sine', 0.12);
   }

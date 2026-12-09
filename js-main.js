@@ -23,10 +23,18 @@ function renderLanding(root) {
   qs('#asStudent').addEventListener('click', () => { setURL({ role: 'student' }); boot(); });
 }
 
+/* لوحة المعلمة بتفتح من صفحة t/ بس. أي لينك تاني — ولو فيه role=teacher — بيفضل بوابة تلميذ. */
+function isTeacherPage() {
+  try {
+    const p = location.pathname.replace(/\/{2,}/g, '/');
+    return /\/t\/[^\/]+\.html?$/i.test(p) || /\/t\/?$/i.test(p) || /\/t\/index\.html?$/i.test(p);
+  } catch (e) { return false; }
+}
 function boot() {
   const root = qs('#app');
   const p = new URLSearchParams(location.search);
-  const role = p.get('role');
+  let role = p.get('role');
+  if (role === 'teacher' && !isTeacherPage()) role = 'student';
   root.innerHTML = '';
   document.body.style.background = '';
   if (role === 'teacher' && typeof renderTeacher === 'function') { document.title = 'أكاديمية أمل — لوحة المعلمة'; renderTeacher(root); }

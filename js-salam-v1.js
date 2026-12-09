@@ -13,7 +13,13 @@
     return D((m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s);
   }
   function el(id) { return document.getElementById(id); }
-  function storedName() { try { return store.get('name', '') || ''; } catch (e) { return ''; } }
+  /* الاسم اللي بيروح على الشبكة: أول كلمة بس — الاسم الكامل بيفضل على جهاز التلميذ */
+  function storedName() {
+    try {
+      var s = String(store.get('name', '') || '').trim();
+      return s ? s.split(/\s+/)[0].slice(0, 14) : '';
+    } catch (e) { return ''; }
+  }
   function storedSurah() { try { return +store.get('surah', 112) || 112; } catch (e) { return 112; } }
   function lenClass(t) {
     var n = (t || '').length;
