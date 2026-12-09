@@ -207,6 +207,12 @@ function stripAr(s) {
   return String(s || '').replace(/[\u0610-\u061A\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g, '').replace(/[أإآٱ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه');
 }
 
+function pubAll(kind, obj, retain) {
+  if (!T.room) return;
+  T.room.publish(T.room.topic + kind, obj, retain);
+  (T.oldRooms || []).forEach(function (r) { if (r.client) r.publish(r.topic + kind, obj, retain); });
+}
+
 function showCodeTimer() {
   var el = document.getElementById('codeTimer');
   if (!el || typeof roomCodeInfo !== 'function') return;
@@ -229,9 +235,17 @@ function initTeacher() {
     if (info.code !== T.code) {
       T.code = info.code;
       qs('#roomcode').textContent = T.code;
-      if (T.room && T.room.client) { try { T.room.client.end(true); } catch (e) {} }
-      T.names = []; T.answers = {}; renderStudents();
-      T.room = new Room(T.code, 'teacher', T.room.h); T.room.connect();
+      /* الغرفة القديمة تفضل شغالة ٤٥ دقيقة عشان التلاميذ اللي جوّاها ميتقطعوش */
+      var oldRoom = T.room;
+      T.oldRooms = T.oldRooms || [];
+      if (oldRoom && oldRoom.client) {
+        T.oldRooms.push(oldRoom);
+        setTimeout(function () {
+          try { oldRoom.client.end(true); } catch (e) {}
+          T.oldRooms = (T.oldRooms || []).filter(function (r) { return r !== oldRoom; });
+        }, 45 * 60 * 1000);
+      }
+      T.room = new Room(T.code, 'teacher', oldRoom ? oldRoom.h : undefined); T.room.connect();
       toast('الكود اتغيّر: ' + T.code + ' — قوله للتلاميذ');
     }
   }, 15000);
@@ -266,7 +280,7 @@ function initTeacher() {
         if (!T.names.includes(msg.name)) T.names.push(msg.name);
         T.answers[msg.name] = { choice: msg.choice, ts: msg.ts || Date.now() };
         try {
-          T.room.publish(T.room.topic + 'res', { to: msg.name, qid: T.question.id, ok: (msg.choice === T.correct), correctLabel: (T.question.options[T.correct] || {}).label || '', ts: Date.now() });
+          pubAll('res', { to: msg.name, qid: T.question.id, ok: (msg.choice === T.correct), correctLabel: (T.question.options[T.correct] || {}).label || '', ts: Date.now() });
         } catch (e) {}
         beep(880, 0.06, 'sine', 0.08);
         renderBars(); renderStudents();
@@ -680,7 +694,7 @@ function renderBars() {
 function publishState() {
   if (!T.room || !T.room.connected) return;
   const s = curSurah(), v = curVerse();
-  T.room.publish(T.room.topic + 'state', {
+  pubAll('state', {
     ts: Date.now(), teacher: true,
     surah: (T.question && T.question.bank) ? null : (s ? s.n : null), surahName: (T.question && T.question.bank) ? '' : (s ? s.name : ''), ayahNum: (T.question && T.question.bank) ? 0 : (v ? v.n : 0), ayahText: (T.question && T.question.bank) ? '' : (v ? v.text : ''),
     q: T.question ? { id: T.question.id, text: T.question.text, img: T.question.img || null, options: T.question.options, reveal: T.reveal, correct: T.reveal ? T.correct : null, src: T.question.src || '', why: qWhy(T.question) } : null,

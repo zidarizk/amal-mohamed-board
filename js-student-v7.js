@@ -2,6 +2,7 @@
 const S = { name: store.get('name', ''), code: (store.get('room', '') || ''), joined: false, room: null, state: null, answer: null, lastQid: 0, connected: false, celebrate: false };
 
 function renderStudent(root, preCode) {
+  if (window.AMAL_GATE) { window.AMAL_GATE.need = true; window.AMAL_GATE.ok = false; }
   root.innerHTML = `
   <div class="student">
     <div class="stu-head">
@@ -71,6 +72,7 @@ function initStudent(preCode) {
     if (!name) { qs('#joinErr').textContent = 'اكتب اسمك أولًا'; return; }
     if (!code) { qs('#joinErr').textContent = 'الكود مش صح — خُد الكود الحالي من المعلمة'; return; }
     S.name = name; S.code = code;
+    if (window.AMAL_GATE) window.AMAL_GATE.ok = true;
     store.set('name', name); store.set('room', code);
     setURL({ role: 'student', room: code });
     joinRoom();

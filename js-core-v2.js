@@ -190,6 +190,25 @@ class Room {
 }
 
 /* ===== أدوات مشتركة ===== */
+/* ===== بوابة الكود: مفيش أي حاجة تفتح قبل كود الحلقة ===== */
+window.AMAL_GATE = { need: false, ok: false };
+document.addEventListener('click', function (e) {
+  var g = window.AMAL_GATE;
+  if (!g || !g.need || g.ok) return;
+  var t = e.target;
+  var allow = t && t.closest && t.closest('#joinCard,#waitCard,#qCard,#drawCard,#sMute,.stu-head');
+  if (allow) return;
+  e.preventDefault();
+  e.stopPropagation();
+  var err = document.getElementById('joinErr');
+  if (err) err.textContent = 'اكتب كود الحلقة الأول، وبعدها افتح أي قسم';
+  var jc = document.getElementById('joinCard');
+  if (jc) { jc.classList.remove('hidden'); try { jc.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (x) {} }
+  var sc = document.getElementById('sCode');
+  if (sc) try { sc.focus(); } catch (x) {}
+}, true);
+
+
 /* ===== كود الغرفة: بيتحسب من الوقت — نافذة ٣ ساعات، ومفيش كود مخزّن ===== */
 var ROOM_WINDOW_MS = 3 * 60 * 60 * 1000;
 function roomWindowIndex(ts) { return Math.floor((ts == null ? Date.now() : ts) / ROOM_WINDOW_MS); }
