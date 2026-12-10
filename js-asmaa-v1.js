@@ -40,7 +40,7 @@
       '<div class="ar-sheet">' +
         '<div class="ar-head">' +
           '<button class="ar-back" id="asBack" type="button" hidden aria-label="رجوع">→</button>' +
-          '<div class="ar-h1"><b>الأربعون النووية</b><small id="asSub">شرح صوتي وكتابي + اختبار بعد كل حديث</small></div>' +
+          '<div class="ar-h1"><b>أسماء الله الحسنى</b><small id="asSub">أسماء الله الحسنى التسعة والتسعون</small></div>' +
           '<button class="ar-x" id="asX" type="button" aria-label="إغلاق">✕</button>' +
         '</div>' +
         '<div class="ar-body" id="asBody"></div>' +
