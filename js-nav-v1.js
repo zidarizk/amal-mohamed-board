@@ -5,12 +5,8 @@
 
   var GOLD = 'linear-gradient(135deg,#f6cf6b,#e3a92c)';
   var SECTIONS = [
-    { id: 'quran', label: 'القرآن الكريم', ico: '📖', subs: [
-        { t: 'الشرح والتفسير', d: 'السبورة الأساسية: النص والتفسير والتجويد', go: 'board' },
-        { t: 'أسئلة على الأجزاء', d: 'أسئلة تفاعلية على أجزاء السورة', soon: 1 },
-        { t: 'الاختبارات', d: 'اختبارات قصيرة بعد كل جزء', soon: 1 },
-        { t: 'الصوت', d: 'التلاوة والتحكم في صوت السبورة', soon: 1 }
-      ] },
+    { id: 'quran', label: 'القرآن الكريم', ico: '📖', go: 'pages' },
+    { id: 'ask', label: 'الأسئلة والأجوبة', ico: '❓', dom: '#qCard' },
     { id: 'salam', label: 'سلم الآيات', ico: '🪜', orig: '#salamBtn' },
     { id: 'quiz', label: 'المسابقات', ico: '🏆', orig: '#quizBtn' },
     { id: 'arbaeen', label: 'الأربعين النووية', ico: '🕌', orig: '#arBtn' },
@@ -35,6 +31,8 @@
     + '.secbar .sec-btn:active{transform:scale(.97)}'
     + '.secbar .sec-btn .ico{font-size:19px}'
     + '.secbar .sec-btn.on{outline:3px solid #17806c;outline-offset:2px}'
+    + '.secbar .sec-btn.big{background:linear-gradient(135deg,#2fb59a,#17806c);color:#fff;font-size:17px;padding:12px 20px;box-shadow:0 10px 24px rgba(23,128,108,.35)}'
+    + '.secbar .sec-btn.big .ico{font-size:24px}'
     /* غلاف الأقسام الفرعية */
     + '.nav-ovl{position:fixed;inset:0;z-index:430;display:none;background:rgba(30,42,38,.55);padding:12px;'
     + 'padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}'
@@ -107,6 +105,47 @@
     el('navOv').classList.add('on');
   }
 
+  /* ===== غلاف بيستضيف كارت موجود في الصفحة (زي كارت الأسئلة) ===== */
+  var DOM_HOME = {};
+  function ensureDomSheet() {
+    if (el('domOv')) return;
+    var ov = document.createElement('div');
+    ov.className = 'nav-ovl'; ov.id = 'domOv';
+    ov.innerHTML = '<div class="nav-sheet"><div class="nav-head">' +
+      '<div style="flex:1"><b id="domTitle">قسم</b><small id="domSub">افتح، واسأل، وشوف إجابات التلاميذ</small></div>' +
+      '<button class="nav-x" id="domX" type="button">✕</button></div>' +
+      '<div class="nav-body" id="domBody"></div></div>';
+    document.body.appendChild(ov);
+    var close = function () {
+      ov.classList.remove('on');
+      var body = el('domBody');
+      while (body.firstChild) {
+        var n = body.firstChild;
+        var home = DOM_HOME[n.id];
+        if (home) { home.appendChild(n); n.style.display = 'none'; }
+        else body.removeChild(n);
+      }
+    };
+    el('domX').addEventListener('click', close);
+    ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
+  }
+  function openDomSheet(sec) {
+    ensureDomSheet();
+    var node = document.querySelector(sec.dom);
+    if (!node) return;
+    if (!DOM_HOME[node.id]) {
+      var holder = document.createElement('div');
+      holder.id = 'domHome-' + node.id;
+      holder.style.display = 'none';
+      node.parentNode.insertBefore(holder, node);
+      DOM_HOME[node.id] = holder;
+    }
+    el('domTitle').textContent = sec.label;
+    el('domBody').appendChild(node);
+    node.style.display = '';
+    el('domOv').classList.add('on');
+  }
+
   /* ===== بناء الصف ===== */
   function build() {
     var bar = document.querySelector('.topbar .inner');
@@ -126,7 +165,7 @@
       if (row.querySelector('[data-sec="' + sec.id + '"]')) continue;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'sec-btn';
+      b.className = 'sec-btn' + (sec.dom ? ' big' : '');
       b.setAttribute('data-sec', sec.id);
       b.innerHTML = '<span class="ico">' + sec.ico + '</span> ' + sec.label;
       (function (sec, b) {
@@ -134,6 +173,12 @@
           var all = row.querySelectorAll('.sec-btn');
           for (var j = 0; j < all.length; j++) all[j].classList.remove('on');
           b.classList.add('on');
+          if (sec.go === 'pages') {
+            if (window.QuranShowView) window.QuranShowView('pages');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            return;
+          }
+          if (sec.dom) { openDomSheet(sec); return; }
           if (sec.orig) {
             var o = document.querySelector(sec.orig);
             if (o) { o.click(); return; }

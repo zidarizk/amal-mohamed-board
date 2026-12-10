@@ -76,7 +76,7 @@
         out.push('<button class="ar-card" type="button" data-go="' + i + '">' +
           '<span class="n">الاسم ' + D(i) + '</span>' +
           '<span class="t">' + it.title + '</span>' +
-          '<span class="m">' + D(it.quiz ? it.quiz.length : 0) + ' أسئلة · ' + (hasAudio(it) ? 'شرح صوتي' : 'شرح كتابي') + '</span>' +
+          '<span class="m">' + D(it.quiz ? it.quiz.length : 0) + ' أسئلة · ' + (hasAudio(it) ? 'صوت الاسم' : 'شرح كتابي') + '</span>' +
           '</button>');
       } else {
         out.push('<div class="ar-card soon"><span class="n">الاسم ' + D(i) + '</span>' +
@@ -113,10 +113,10 @@
     /* الشرح الصوتي */
     if (hasAudio(it)) {
       h.push('<div class="ar-audio" id="asAudio">' +
-        '<button class="ar-play" id="asPlay" type="button" aria-label="تشغيل الشرح الصوتي">▶</button>' +
-        '<div class="meta"><div class="lbl">الشرح الصوتي</div>' +
+        '<button class="ar-play" id="asPlay" type="button" aria-label="اسمع الاسم">▶</button>' +
+        '<div class="meta"><div class="lbl">اسمع الاسم</div>' +
         '<div class="bar"><i id="asBar"></i></div>' +
-        '<div class="tm" id="asTime">اضغط للتشغيل</div></div></div>');
+        '<div class="tm" id="asTime">دوس على ▶ تسمع الاسم</div></div></div>');
     }
 
     /* الشرح الكتابي */
@@ -171,7 +171,9 @@
     var why = el('asWhy' + qi);
     why.hidden = false;
     why.innerHTML = (ok ? '✅ صح. ' : '❌ الإجابة الصح: ' + qq.opts[qq.a] + '. ') + qq.why;
-    try { if (window.sfxPlay) window.sfxPlay(ok ? 'pop' : 'wrong'); } catch (er) {}
+    try { if (ok) { if (window.sfxCorrect) window.sfxCorrect(); else if (window.sfxPlay) window.sfxPlay('pop'); }
+          else { if (window.sfxWrong) window.sfxWrong(); else if (window.sfxPlay) window.sfxPlay('wrong'); } } catch (er) {}
+    try { if (window.quizFx) window.quizFx(ok); } catch (er) {}
 
     var done = 0, right = 0;
     for (var k in QSTATE) { if (QSTATE.hasOwnProperty(k)) { done++; if (QSTATE[k].ok) right++; } }
@@ -204,11 +206,11 @@
         if (AUD_TIMER) { clearInterval(AUD_TIMER); AUD_TIMER = null; }
         playBtn.textContent = '▶';
         el('asBar').style.width = '100%';
-        el('asTime').textContent = 'خلص الشرح — تقدر تسمعه تاني';
+        el('asTime').textContent = 'تقدر تسمعه تاني';
       });
       a.addEventListener('error', function () {
         el('asAudio').classList.add('busy');
-        el('asTime').textContent = 'الصوت لسه بيتجهّز — الشرح المكتوب موجود تحت';
+        el('asTime').textContent = 'الصوت مش متاح دلوقتي — جرّب تاني';
         playBtn.disabled = true;
       });
       function tick() {

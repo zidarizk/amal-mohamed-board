@@ -153,8 +153,8 @@ function onResult(msg) {
   if (!msg || msg.to !== wireName()) return;
   if (S.lastQid && msg.qid !== S.lastQid) return;
   S.result = msg;
-  if (msg.ok === true) { if (window.sfxCorrect) window.sfxCorrect(); else sndWin(); confetti(46); }
-  else { if (window.sfxWrong) window.sfxWrong(); else sndNo(); }
+  if (msg.ok === true) { if (window.sfxCorrect) window.sfxCorrect(); else sndWin(); confetti(46); try { if (window.quizFx) window.quizFx(true); } catch (e) {} }
+  else { if (window.sfxWrong) window.sfxWrong(); else sndNo(); try { if (window.quizFx) window.quizFx(false); } catch (e) {} }
   if (S.state) applyState(S.state);
 }
 
@@ -216,12 +216,12 @@ function applyState(st) {
   if (st.q.reveal) {
     if (S.answer === st.q.correct) {
       showResult(stat, true, '');
-      if (!S.celebrate) { S.celebrate = true; if (window.sfxCorrect) window.sfxCorrect(); else sndWin(); confetti(46); }
+      if (!S.celebrate) { S.celebrate = true; if (window.sfxCorrect) window.sfxCorrect(); else sndWin(); confetti(46); try { if (window.quizFx) window.quizFx(true); } catch (e) {} }
     } else if (S.answer == null) {
       showResult(stat, null, (st.q.options[st.q.correct] || {}).label || '');
     } else {
       showResult(stat, false, (st.q.options[st.q.correct] || {}).label || '');
-      if (!S.celebrate) { S.celebrate = true; if (window.sfxWrong) window.sfxWrong(); else sndNo(); }
+      if (!S.celebrate) { S.celebrate = true; if (window.sfxWrong) window.sfxWrong(); else sndNo(); try { if (window.quizFx) window.quizFx(false); } catch (e) {} }
     }
   } else if (S.answer != null) {
     stat.className = 'status';

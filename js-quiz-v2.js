@@ -223,6 +223,7 @@
         try {
           if (ok && window.sfxCorrect) window.sfxCorrect();
           else if (!ok && window.sfxWrong) window.sfxWrong();
+          try { if (window.quizFx) window.quizFx(ok); } catch (e) {}
         } catch (e) {}
       });
       box.appendChild(b);

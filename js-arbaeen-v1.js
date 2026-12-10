@@ -171,7 +171,9 @@
     var why = el('arWhy' + qi);
     why.hidden = false;
     why.innerHTML = (ok ? '✅ صح. ' : '❌ الإجابة الصح: ' + qq.opts[qq.a] + '. ') + qq.why;
-    try { if (window.sfxPlay) window.sfxPlay(ok ? 'pop' : 'wrong'); } catch (er) {}
+    try { if (ok) { if (window.sfxCorrect) window.sfxCorrect(); else if (window.sfxPlay) window.sfxPlay('pop'); }
+          else { if (window.sfxWrong) window.sfxWrong(); else if (window.sfxPlay) window.sfxPlay('wrong'); } } catch (er) {}
+    try { if (window.quizFx) window.quizFx(ok); } catch (er) {}
 
     var done = 0, right = 0;
     for (var k in QSTATE) { if (QSTATE.hasOwnProperty(k)) { done++; if (QSTATE[k].ok) right++; } }
