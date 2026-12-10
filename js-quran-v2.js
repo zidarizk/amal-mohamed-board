@@ -126,7 +126,15 @@
       root.querySelector('#qvAuto').classList.toggle('on', st.auto);
       if (st.auto) playFrom(currentFirstRef());
     });
-    el.img.addEventListener('load', function () { el.load.classList.add('off'); });
+    el.img.addEventListener('load', function () {
+      el.load.classList.add('off');
+      /* ننزل لمكان أول سطر من النص (نطّي إطار الصفحة العلوي) */
+      try {
+        var h = el.img.getBoundingClientRect().height || 0;
+        el.scroll.scrollTop = Math.round(h * 0.20);
+        el.scroll.scrollLeft = Math.round((el.scroll.scrollWidth - el.scroll.clientWidth) / 2);
+      } catch (e) {}
+    });
     el.img.addEventListener('error', function () { el.load.textContent = 'الصفحة مش راضية تتحمّل — جرّب زر الصفحة التالية'; });
     render(true);
   }
