@@ -154,7 +154,7 @@
   /* ---------------- quiz ---------------- */
   let qz = null;
   function openQuiz() {
-    open('🏆 المسابقات');
+    open('المسابقات');
     qz = { tab: 'tajweed', i: 0, score: 0, answered: false, order: [] };
     body.innerHTML = `
       <div class="qz">
@@ -219,7 +219,7 @@
         if (!ok) box.children[q.a].classList.add('ok');
         if (ok) qz.score++;
         body.querySelector('#qzScore').textContent = qz.score;
-        body.querySelector('#qzFb').textContent = ok ? '✅ إجابة صحيحة، أحسنت!' : '❌ الإجابة الصحيحة: ' + q.opts[q.a];
+        body.querySelector('#qzFb').textContent = ok ? 'إجابة صحيحة، أحسنت' : 'إجابة غير صحيحة — الإجابة الصحيحة: ' + q.opts[q.a];
         try {
           if (ok && window.sfxCorrect) window.sfxCorrect();
           else if (!ok && window.sfxWrong) window.sfxWrong();

@@ -627,7 +627,7 @@ function startTicker() {
     if (idx !== lastMsg) { lastMsg = idx; qs('#tMsg').textContent = T_MSGS[idx]; }
     if (left <= 0) {
       clearInterval(T.timer); T.timerTotal = 0;
-      qs('#tLabel').textContent = 'انتهى'; qs('#tMsg').textContent = 'انتهى الوقت! جاهزة للإجابة؟ 🎉';
+      qs('#tLabel').textContent = 'انتهى'; qs('#tMsg').textContent = 'انتهى الوقت! جاهزة للإجابة؟';
       if (window.sfxChime) window.sfxChime(); else sndTimer(); confetti(40);
     }
   }, 250);
@@ -690,7 +690,7 @@ function renderBars() {
     const okLabel = T.question.options[T.correct].label;
     const why = qWhy(T.question);
     box.innerHTML = '<div style="margin:2px 0 10px;padding:12px 14px;border:2px solid #9fdfc4;background:#e9f9f1;border-radius:14px;text-align:right;line-height:1.9">' +
-      '<div style="font-size:17px;font-weight:800;color:#0f7a55">✅ الإجابة الصحيحة: ' + esc(T.question.options[T.correct].k + ') ' + okLabel) + '</div>' +
+      '<div style="font-size:17px;font-weight:800;color:#0f7a55">الإجابة الصحيحة: ' + esc(T.question.options[T.correct].k + ') ' + okLabel) + '</div>' +
       (why ? '<div style="font-size:14.5px;color:#1d3b33;margin-top:6px">لماذا: ' + esc(why) + '</div>' : '') +
       (T.question.src ? '<div style="font-size:12.5px;color:#5b7a72;margin-top:4px">المصدر: ' + esc(T.question.src) + '</div>' : '') +
       '</div>' + box.innerHTML;
@@ -805,7 +805,7 @@ function togglePen() {
 /* ===== الروابط والمساعدة ===== */
 function copyStudentLink() {
   const url = joinURL(T.code);
-  const done = () => toast('تم نسخ رابط التلاميذ ✅');
+  const done = () => toast('تم نسخ رابط التلاميذ');
   if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(url).then(done).catch(() => showLinkModal(url));
   else showLinkModal(url);
 }

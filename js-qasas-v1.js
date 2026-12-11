@@ -157,7 +157,7 @@
 
     var why = el('qsWhy' + qi);
     why.hidden = false;
-    why.innerHTML = (ok ? '✅ صح. ' : '❌ الإجابة الصح: ' + qq.opts[qq.a] + '. ') + qq.why;
+    why.innerHTML = (ok ? 'صح. ' : 'الإجابة الصح: ' + qq.opts[qq.a] + '. ') + qq.why;
     try { if (ok) { if (window.sfxCorrect) window.sfxCorrect(); else if (window.sfxPlay) window.sfxPlay('pop'); }
           else { if (window.sfxWrong) window.sfxWrong(); else if (window.sfxPlay) window.sfxPlay('wrong'); } } catch (er) {}
     try { if (window.quizFx) window.quizFx(ok); } catch (er) {}
@@ -167,7 +167,7 @@
     var sc = el('qsScore');
     if (done === it.quiz.length) {
       sc.innerHTML = 'نتيجتك: ' + D(right) + ' من ' + D(it.quiz.length) +
-        (right === it.quiz.length ? ' — ما شاء الله، كله صح 🎉' : ' — راجع القصة وأعد الاختبار');
+        (right === it.quiz.length ? ' — ما شاء الله، كله صح' : ' — راجع القصة وأعد الاختبار');
     } else {
       sc.innerHTML = 'جاوبت ' + D(done) + ' من ' + D(it.quiz.length) + ' — كمّل';
     }
