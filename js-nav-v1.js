@@ -6,10 +6,11 @@
   var GOLD = 'linear-gradient(135deg,#f6cf6b,#e3a92c)';
   var SECTIONS = [
     { id: 'quran', label: 'القرآن الكريم', ico: '📖', go: 'pages' },
-    { id: 'ask', label: 'الأسئلة والأجوبة', ico: '❓', dom: '#qCard' },
+    { id: 'ask', label: 'الأسئلة والأجوبة', ico: '❓', dom: '#qCard', big: 1 },
     { id: 'salam', label: 'سلم الآيات', ico: '🪜', orig: '#salamBtn' },
     { id: 'quiz', label: 'المسابقات', ico: '🏆', orig: '#quizBtn' },
     { id: 'arbaeen', label: 'الأربعين النووية', ico: '🕌', orig: '#arBtn' },
+    { id: 'adab', label: 'آداب الإسلام', ico: '🤲', dom: '#adabCard', sub: 'سنن وأدعية الأطفال، وكل بند مكتوب مصدره' },
     { id: 'qasas', label: 'قصص الأنبياء', ico: '🌿', orig: '#qsBtn' },
     { id: 'asmaa', label: 'أسماء الله الحسنى', ico: '✨', orig: '#asBtn' }
   ];
@@ -137,6 +138,7 @@
       DOM_HOME[node.id] = holder;
     }
     el('domTitle').textContent = sec.label;
+    var sb = el('domSub'); if (sb) sb.textContent = sec.sub || 'افتح، واسأل، وشوف إجابات التلاميذ';
     el('domBody').appendChild(node);
     node.style.display = '';
     el('domOv').classList.add('on');
@@ -161,7 +163,7 @@
       if (row.querySelector('[data-sec="' + sec.id + '"]')) continue;
       var b = document.createElement('button');
       b.type = 'button';
-      b.className = 'sec-btn' + (sec.dom ? ' big' : '');
+      b.className = 'sec-btn' + (sec.big ? ' big' : '');
       b.setAttribute('data-sec', sec.id);
       b.innerHTML = '<span class="ico">' + sec.ico + '</span> ' + sec.label;
       (function (sec, b) {
