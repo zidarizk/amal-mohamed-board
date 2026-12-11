@@ -10,19 +10,14 @@
     { id: 'salam', label: 'سلم الآيات', ico: '🪜', orig: '#salamBtn' },
     { id: 'quiz', label: 'المسابقات', ico: '🏆', orig: '#quizBtn' },
     { id: 'arbaeen', label: 'الأربعين النووية', ico: '🕌', orig: '#arBtn' },
-    { id: 'hadith', label: 'التفسير والحديث', ico: '📚', subs: [
-        { t: 'أحاديث مختارة', d: 'أحاديث بالشرح والمعنى', soon: 1 },
-        { t: 'تفسير آية آية', d: 'شرح مبسط لكل آية', soon: 1 },
-        { t: 'الاختبارات', d: 'أسئلة بعد كل حديث', soon: 1 }
-      ] },
     { id: 'qasas', label: 'قصص الأنبياء', ico: '🌿', orig: '#qsBtn' },
     { id: 'asmaa', label: 'أسماء الله الحسنى', ico: '✨', orig: '#asBtn' }
   ];
 
   var CSS = ''
-    + '.secbar{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;'
+    + '.secbar{flex-basis:100%;display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;'
     + 'overflow:visible;padding:2px 0 4px}'
-    + '.secbar .sec-btn{flex:0 1 auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;'
+    + '.secbar .sec-btn{flex:1 1 30%;min-width:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;'
     + 'padding:9px 13px;border-radius:14px;border:2px solid #fff;'
     + 'background:' + GOLD + ';color:#4a3405;font-family:inherit;font-weight:800;font-size:16px;line-height:1;'
     + 'box-shadow:0 6px 16px rgba(210,160,40,.3);white-space:normal;text-align:center;justify-content:center;'
