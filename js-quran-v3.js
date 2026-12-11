@@ -36,14 +36,15 @@
     + '.qv-ico{cursor:pointer;font-family:inherit;font-weight:900;font-size:12.5px;height:44px;padding:0 11px;border-radius:14px;'
     + 'border:2px solid #d7e9e4;background:#fff;display:inline-flex;align-items:center;justify-content:center;color:#123c34;white-space:nowrap;flex:0 0 auto}'
     + '.qv-ico:active{transform:scale(.96)}'
-    + '.qv-prev{position:relative;border-radius:14px;overflow:hidden;background:#f6f1e6;border:1px solid #e6dcc4;cursor:pointer;'
-    + 'max-width:none;margin:0;padding:0;line-height:0}'
-    + '.qv-prev img{display:block;width:100%;height:auto;margin:0;padding:0}'
-    + '.qv-prev .badge{position:absolute;inset-inline-end:8px;bottom:8px;background:rgba(15,93,79,.92);color:#fff;'
-    + 'font-family:inherit;font-weight:900;font-size:12px;padding:5px 10px;border-radius:10px;line-height:1.4}'
-    + '.qv-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:800;'
-    + 'color:#8a7c5c;background:#f6f1e6;z-index:2;font-size:14px}'
-    + '.qv-load.off{display:none}'
+    + '.qv-prev{display:flex;align-items:center;gap:10px;border-radius:14px;background:#f6f1e6;border:1px solid #e6dcc4;'
+    + 'cursor:pointer;padding:9px 10px;line-height:1.2}'
+    + '.qv-prev img{display:block;width:54px;height:78px;object-fit:cover;object-position:top center;border-radius:8px;'
+    + 'border:1px solid #e2d5b8;background:#fff}'
+    + '.qv-prev-meta{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:3px}'
+    + '.qv-prev-meta b{font-size:14px;font-weight:900;color:#123c34}'
+    + '.qv-prev-meta small{font-size:12px;font-weight:700;color:#7c8f89;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}'
+    + '.qv-open{flex:0 0 auto;font-weight:900;font-size:13px;color:#fff;background:linear-gradient(135deg,#2fb59a,#1d8f78);'
+    + 'padding:9px 12px;border-radius:11px;box-shadow:0 6px 14px rgba(31,140,118,.25)}'
     + '.qv-note{font-size:12.5px;font-weight:700;color:#6a817d;line-height:1.7}'
     /* ===== شاشة المصحف الكاملة (ثابتة) ===== */
     + '.qv-fs{position:fixed;inset:0;z-index:2147482600;background:#f6f1e6;display:none;flex-direction:column;'
@@ -95,6 +96,7 @@
     + 'font-size:13px;display:inline-flex;align-items:center;justify-content:center}'
     + '.qv-sr .nm{flex:1 1 auto;font-weight:900;font-size:16px;color:#123c34}'
     + '.qv-sr .pg{flex:0 0 auto;font-weight:800;font-size:12px;color:#7c9a93}'
+    + '.qv-sr.on{background:#e9f8f3;border-color:#9ed9c9}'
     + '.qv-idx-jump{flex:0 0 auto;display:flex;gap:8px;align-items:center;padding:8px 10px;background:#f6f1e6;border-bottom:1px solid #e6dcc4}'
     + '.qv-idx-jump input{flex:1 1 auto;min-width:0;font-family:inherit;font-weight:800;font-size:14px;padding:9px 12px;border-radius:11px;'
     + 'border:1.5px solid #d7e9e4;background:#fff;color:#123c34}'
@@ -154,49 +156,39 @@
       + '    <button type="button" class="qv-ico" id="qvIdxBtn">الفهرس</button>'
       + '    <button type="button" class="qv-ico" id="qvFsBtn">شاشة كاملة</button>'
       + '  </div>'
-      + '  <div class="qv-prev" id="qvPrev"><img id="qvPrevImg" alt="صفحة المصحف">'
-      + '    <div class="qv-load" id="qvPrevLoad">جارٍ تحميل الصفحة…</div>'
-      + '    <span class="badge" id="qvPrevBadge"></span></div>'
+      + '  <div class="qv-prev" id="qvPrev">'
+      + '    <img id="qvPrevImg" alt="صفحة المصحف">'
+      + '    <div class="qv-prev-meta"><b id="qvPrevBadge">صفحة ١</b><small id="qvPrevSub">اضغط لفتح المصحف</small></div>'
+      + '    <span class="qv-open">افتح المصحف</span>'
+      + '  </div>'
       + '  <div class="qv-note" id="qvNote"></div>'
       + '</div>';
     el.root = root;
     el.prev = root.querySelector('#qvPrev');
     el.prevImg = root.querySelector('#qvPrevImg');
-    el.prevLoad = root.querySelector('#qvPrevLoad');
     el.prevBadge = root.querySelector('#qvPrevBadge');
+    el.prevSub = root.querySelector('#qvPrevSub');
     el.note = root.querySelector('#qvNote');
     el.recLbl = root.querySelector('#qvRecLbl');
-    el.prevImg.addEventListener('load', function () { el.prevLoad.classList.add('off'); });
     el.prevImg.addEventListener('error', function () {
-      el.prevLoad.classList.remove('off');
-      el.prevLoad.textContent = 'الصفحة مش راضية تتحمّل — جرّب تاني';
+      el.prevImg.style.opacity = '.35';
     });
     root.querySelector('#qvRecBtn').addEventListener('click', openRec);
     root.querySelector('#qvIdxBtn').addEventListener('click', openIndex);
     root.querySelector('#qvFsBtn').addEventListener('click', function () { openViewer(st.page); });
     el.prev.addEventListener('click', function () { openViewer(st.page); });
-    /* الصورة تاخد عرض الكارت بالكامل من غير فراغ حوالينها */
-    try {
-      var pad = 0, node = root.parentElement;
-      while (node && node !== document.body) {
-        var cs = getComputedStyle(node);
-        var pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0;
-        if (pl > 0 || pr > 0) { pad = Math.max(pl, pr); break; }
-        node = node.parentElement;
-      }
-      if (pad) { el.prev.style.marginInline = '-' + pad + 'px'; el.prev.style.borderRadius = '0'; }
-    } catch (e) {}
     renderSection(true);
   }
 
   function renderSection(force) {
     if (!el.prevImg) return;
     el.recLbl.textContent = rec().name;
-    el.prevBadge.textContent = 'صفحة ' + arNum(st.page) + ' من ' + arNum(TOTAL) + ' · ⛶ اضغط للتكبير';
+    var names0 = [];
+    refs(st.page).forEach(function (r) { var n = surahName(r[0]); if (names0.indexOf(n) < 0) names0.push(n); });
+    el.prevBadge.textContent = 'صفحة ' + arNum(st.page) + ' من ' + arNum(TOTAL);
+    if (el.prevSub) el.prevSub.textContent = names0.length ? names0.join(' · ') : 'اضغط لفتح المصحف';
     if (force || el.prevImg.getAttribute('data-p') !== String(st.page)) {
       el.prevImg.setAttribute('data-p', String(st.page));
-      el.prevLoad.classList.remove('off');
-      el.prevLoad.textContent = 'جارٍ تحميل الصفحة…';
       el.prevImg.src = rawURL(st.page);
     }
     var names = [];
@@ -554,6 +546,48 @@
     renderViewer(); renderSection();
     if (st.auto) { var f = refs(st.page)[0]; if (f) play(f[0], f[1]); }
   }
+
+  /* ===== فهرس سور مشترك (يستخدمه قسم التجويد كمان) ===== */
+  var pickEl = null, pickCb = null;
+  function closeSurahPicker() {
+    if (pickEl) pickEl.classList.remove('on');
+    lockScroll(false);
+  }
+  function openSurahPicker(cb, currentN) {
+    css();
+    pickCb = cb || null;
+    if (!pickEl) {
+      pickEl = document.createElement('div');
+      pickEl.className = 'qv-idx'; pickEl.id = 'qvSurahPick';
+      pickEl.innerHTML = ''
+        + '<div class="qv-idx-top"><span class="t">فهرس السور</span><span class="sp"></span>'
+        + '<button type="button" id="qvPickX" title="إغلاق">✕</button></div>'
+        + '<div class="qv-surahs" id="qvPickList"></div>';
+      document.body.appendChild(pickEl);
+      pickEl.querySelector('#qvPickX').addEventListener('click', closeSurahPicker);
+      pickEl.querySelector('#qvPickList').addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('.qv-sr') : null;
+        if (!b) return;
+        var n = +b.getAttribute('data-s');
+        closeSurahPicker();
+        if (pickCb) { try { pickCb(n); } catch (err) {} }
+      });
+    }
+    var fp = surahFirstPages(), h = '';
+    for (var s = 1; s <= 114; s++) {
+      var nm = SNAMES[String(s)] || ('سورة ' + s);
+      h += '<button type="button" class="qv-sr' + (s === currentN ? ' on' : '') + '" data-s="' + s + '">'
+        + '<span class="n">' + arNum(s) + '</span><span class="nm">' + nm + '</span>'
+        + '<span class="pg">صفحة ' + arNum(fp[s] || 1) + '</span></button>';
+    }
+    var list = pickEl.querySelector('#qvPickList');
+    list.innerHTML = h;
+    pickEl.classList.add('on');
+    lockScroll(true);
+    var cur = list.querySelector('.qv-sr.on');
+    list.scrollTop = cur ? Math.max(0, cur.offsetTop - 180) : 0;
+  }
+  window.QuranSurahPicker = openSurahPicker;
 
   /* ===== التبويبات والتركيب ===== */
   function showView(v, noFs) {

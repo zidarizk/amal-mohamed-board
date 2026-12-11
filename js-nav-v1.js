@@ -20,18 +20,18 @@
   ];
 
   var CSS = ''
-    + '.secbar{flex-basis:100%;display:flex;gap:8px;align-items:center;overflow-x:auto;'
-    + 'padding:2px 0 4px;scrollbar-width:none;-ms-overflow-style:none}'
-    + '.secbar::-webkit-scrollbar{display:none}'
-    + '.secbar .sec-btn{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;cursor:pointer;'
-    + 'padding:10px 16px;border-radius:16px;border:3px solid #fff;'
+    + '.secbar{flex-basis:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:stretch;'
+    + 'overflow:visible;padding:2px 0 4px}'
+    + '.secbar .sec-btn{flex:0 1 auto;display:inline-flex;align-items:center;gap:6px;cursor:pointer;'
+    + 'padding:9px 13px;border-radius:14px;border:2px solid #fff;'
     + 'background:' + GOLD + ';color:#4a3405;font-family:inherit;font-weight:800;font-size:16px;line-height:1;'
-    + 'box-shadow:0 8px 20px rgba(210,160,40,.35);white-space:nowrap;transition:transform .1s,filter .1s}'
+    + 'box-shadow:0 6px 16px rgba(210,160,40,.3);white-space:normal;text-align:center;justify-content:center;'
+    + 'transition:transform .1s,filter .1s;max-width:100%;min-height:46px;line-height:1.25}'
     + '.secbar .sec-btn:hover{filter:brightness(1.04)}'
     + '.secbar .sec-btn:active{transform:scale(.97)}'
     + '.secbar .sec-btn .ico{font-size:19px}'
     + '.secbar .sec-btn.on{outline:3px solid #17806c;outline-offset:2px}'
-    + '.secbar .sec-btn.big{background:linear-gradient(135deg,#2fb59a,#17806c);color:#fff;font-size:17px;padding:12px 20px;box-shadow:0 10px 24px rgba(23,128,108,.35)}'
+    + '.secbar .sec-btn.big{background:linear-gradient(135deg,#2fb59a,#17806c);color:#fff;font-size:16px;padding:10px 16px;box-shadow:0 8px 20px rgba(23,128,108,.32)}'
     + '.secbar .sec-btn.big .ico{font-size:24px}'
     /* غلاف الأقسام الفرعية */
     + '.nav-ovl{position:fixed;inset:0;z-index:430;display:none;background:rgba(30,42,38,.55);padding:12px;'
@@ -52,7 +52,8 @@
     + '.nav-sub .t b{display:block;font-size:17px;color:#1e2f2c}'
     + '.nav-sub .t span{font-size:13px;color:#6a817d;font-weight:700}'
     + '.nav-sub .tag{font-size:12px;font-weight:800;color:#17806c;background:#e4f6f1;border-radius:999px;padding:4px 10px}'
-    + '@media(max-width:720px){.secbar .sec-btn{font-size:14.5px;padding:8px 12px;border-width:2px}'
+    + '@media(max-width:720px){.secbar{gap:7px}.secbar .sec-btn{font-size:13.5px;padding:8px 11px;border-width:2px;border-radius:12px}'
+    + '.secbar .sec-btn.big{font-size:14.5px;padding:9px 13px}'
     + '.secbar .sec-btn .ico{font-size:17px}'
     + '.nav-ovl{padding:0}.nav-sheet{border-radius:0;max-height:100%;height:100%}}';
 
@@ -189,7 +190,7 @@
       row.appendChild(b);
     }
     /* إخفاء زرار المسابقات القديم من صف الأدوات (بقى في صف الأقسام) */
-    var olds = ['#quizBtn', '#salamBtn', '#arBtn'];
+    var olds = ['#quizBtn', '#salamBtn', '#arBtn', '#qsBtn', '#asBtn'];
     for (var q = 0; q < olds.length; q++) {
       var o = document.querySelector(olds[q]);
       if (o && !o.dataset.moved) { o.style.display = 'none'; o.dataset.moved = '1'; }

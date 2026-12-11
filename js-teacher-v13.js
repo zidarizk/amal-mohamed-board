@@ -28,10 +28,15 @@ function renderTeacher(root) {
       <button class="btn sm ghost" id="copyCode" type="button">نسخ الكود</button>
       <span id="codeTimer" style="font-size:12px;font-weight:700;color:#6a817d"></span>
     </div>
-    <button class="btn sm ghost" id="quizBtn" type="button">🏆 المسابقات</button>
-    <button class="btn sm ghost" id="wbBtn" type="button">🖊️ اللوحة البيضاء</button>
-    <button class="btn sm ghost" id="muteBtn" type="button">🔔 الصوت</button>
-    <button class="btn sm ghost" id="helpBtn" type="button">طريقة الاستخدام في جوجل ميت</button>
+    <button class="btn sm ghost" id="quizBtn" type="button" style="display:none">المسابقات</button>
+    <div class="tools">
+      <button class="btn sm ghost" id="toolsBtn" type="button">الأدوات</button>
+      <div class="tools-menu" id="toolsMenu">
+        <button class="btn sm ghost" id="wbBtn" type="button">اللوحة البيضاء</button>
+        <button class="btn sm ghost" id="muteBtn" type="button">الصوت</button>
+        <button class="btn sm ghost" id="helpBtn" type="button">طريقة الاستخدام</button>
+      </div>
+    </div>
   </div></div>
   <div class="wrap">
     <div class="grid">
@@ -46,6 +51,7 @@ function renderTeacher(root) {
           <div class="row" style="justify-content:space-between">
             <div class="row">
               <select id="surahSel" title="اختر السورة">${opts}</select>
+              <button class="btn sm" id="surahIdxBtn" type="button">فهرس السور</button>
               <button class="btn sm" id="prevAyah" type="button">◀ السابقة</button>
               <span class="chip" style="padding:4px 10px">الآية <b id="ayahNum" style="font-size:15px">١</b></span>
               <button class="btn sm" id="nextAyah" type="button">التالية ▶</button>
@@ -298,6 +304,15 @@ function initTeacher() {
   setInterval(() => { if (T.connected) publishState(); }, 15000);
 
   /* --- التنقل والسورة --- */
+  qs('#surahIdxBtn').addEventListener('click', () => {
+    if (!window.QuranSurahPicker) return;
+    window.QuranSurahPicker(function (n) {
+      var sel = qs('#surahSel');
+      if (!sel) return;
+      sel.value = String(n);
+      sel.dispatchEvent(new Event('change', { bubbles: true }));
+    }, T.surah);
+  });
   qs('#surahSel').addEventListener('change', (e) => {
     T.surah = +e.target.value; T.ayah = 0; T.blanks.clear(); store.set('surah', T.surah);
     renderBoard(); renderTafsir(); renderLegend();
@@ -483,6 +498,12 @@ function initTeacher() {
   qs('#muteBtn').addEventListener('click', () => { setSound(!SOUND); qs('#muteBtn').textContent = soundLabel(); if (SOUND) sndOk(); if (typeof updateSoundHint === 'function') updateSoundHint(); });
   qs('#muteBtn').textContent = soundLabel();
   qs('#quizBtn').addEventListener('click', () => window.openQuiz && window.openQuiz());
+  const toolsBtn = qs('#toolsBtn'), toolsMenu = qs('#toolsMenu');
+  if (toolsBtn && toolsMenu) {
+    toolsBtn.addEventListener('click', (e) => { e.stopPropagation(); toolsMenu.classList.toggle('on'); });
+    document.addEventListener('click', (e) => { if (!toolsMenu.contains(e.target) && e.target !== toolsBtn) toolsMenu.classList.remove('on'); });
+    toolsMenu.addEventListener('click', () => toolsMenu.classList.remove('on'));
+  }
   qs('#wbBtn').addEventListener('click', () => window.openWhiteboard && window.openWhiteboard());
   qs('#wClose').addEventListener('click', () => { qs('#wordCard').style.display = 'none'; qs('#mushaf').querySelectorAll('.word.active').forEach((w) => w.classList.remove('active')); });
   qs('#wNote').addEventListener('input', () => { if (T.word) store.set('note:' + T.word.key + ':' + T.word.wi, qs('#wNote').value); });
@@ -821,7 +842,7 @@ function showQR() {
     '<p class="src center">' + esc(url) + '</p>');
 }
 function showHelp() {
-  openModal('<h3>طريقة الاستخدام في جوجل ميت</h3><ol>' +
+  openModal('<h3>طريقة الاستخدام</h3><ol>' +
     '<li>السبورة تُفتح على الكمبيوتر، ثم <b>مشاركة الشاشة</b> في جوجل ميت مع اختيار نافذة السبورة.</li>' +
     '<li>رابط التلاميذ أو كود QR يُرسل للتلاميذ، وهم يفتحونه على الجوال بدون تسجيل ويكتبون اسمهم وكود الغرفة <b>' + esc(T.code) + '</b>.</li>' +
     '<li>اختيار السورة والآية، والضغط على أي كلمة يظهر شرحها، ثم قراءة التفسير معهم.</li>' +
