@@ -6,10 +6,10 @@
   'use strict';
   var CSS = ''
     + '#qfOv{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none;'
-    + 'align-items:center;justify-content:center;flex-direction:column;gap:10px}'
+    + 'align-items:center;justify-content:center;flex-direction:column;gap:10px;padding-top:16vh}'
     + '#qfOv.on{display:flex}'
-    + '#qfMark{width:min(52vw,240px);height:min(52vw,240px);border-radius:50%;display:flex;align-items:center;'
-    + 'justify-content:center;font-size:min(30vw,150px);font-weight:900;color:#fff;line-height:1;'
+    + '#qfMark{width:min(38vw,176px);height:min(38vw,176px);border-radius:50%;display:flex;align-items:center;'
+    + 'justify-content:center;font-size:min(22vw,104px);font-weight:900;color:#fff;line-height:1;'
     + 'font-family:system-ui,"Segoe UI",sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.28)}'
     + '#qfMark.ok{background:radial-gradient(circle at 32% 28%,#5ee0b0,#12a37a 70%);'
     + 'animation:qfZoom .55s cubic-bezier(.2,1.5,.4,1) both}'
@@ -67,14 +67,19 @@
     clearTimeout(timer); clearTimeout(ftimer);
     n.mark.className = ok ? 'ok' : 'no';
     n.mark.textContent = ok ? '✓' : '✕';
+    var useCel = ok && typeof window.celebrate === 'function';
     n.txt.className = ok ? 'ok' : 'no';
-    n.txt.textContent = label || (ok ? 'أحسنت!' : 'حاول تاني');
+    n.txt.textContent = useCel ? '' : (label || (ok ? 'أحسنت!' : 'حاول تاني'));
+    n.txt.style.display = useCel ? 'none' : '';
     n.ov.classList.remove('out');
     n.ov.classList.add('on');
     /* إعادة تشغيل الأنيميشن */
     n.mark.style.animation = 'none';
     void n.mark.offsetWidth;
     n.mark.style.animation = '';
+    if (ok) {
+      if (useCel) { try { window.celebrate({ word: (label && label.length <= 16) ? label : '' }); } catch (e) {} }
+    }
     if (!ok) {
       n.fl.classList.remove('on');
       void n.fl.offsetWidth;
