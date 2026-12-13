@@ -176,5 +176,73 @@
   setTimeout(build, 400);
   setTimeout(build, 1500);
 
-  window.NoorSection = { build: build };
+  /* ===== زرار «نور البيان» في صفحة التلميذ ===== */
+  var STU_CSS = '#noorStuOv{position:fixed;inset:0;z-index:820;display:none;background:rgba(18,28,24,.62);padding:10px}'
+    + '#noorStuOv.on{display:flex;align-items:flex-start;justify-content:center}'
+    + '#noorStuSheet{width:min(760px,100%);max-height:100%;overflow:auto;background:#fbfdf4;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}'
+    + '#noorStuHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#1f4d45;color:#fff;font-weight:800;font-size:17px;border-radius:20px 20px 0 0}'
+    + '#noorStuHead b{flex:1;font-family:inherit}'
+    + '#noorStuHead button{border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;width:34px;height:34px;border-radius:10px;cursor:pointer;font-family:inherit}'
+    + '#noorStuBody{padding:10px}';
+
+  function stuShell() {
+    var ov = document.getElementById('noorStuOv');
+    if (ov) return ov;
+    var st = document.createElement('style'); st.id = 'noorStuCss'; st.textContent = STU_CSS;
+    document.head.appendChild(st);
+    ov = document.createElement('div');
+    ov.id = 'noorStuOv';
+    ov.innerHTML = '<div id="noorStuSheet"><div id="noorStuHead"><b>نور البيان</b>' +
+      '<button type="button" id="noorStuX" aria-label="إغلاق">✕</button></div><div id="noorStuBody"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.id === 'noorStuX') closeStu();
+    });
+    return ov;
+  }
+  function openStu() {
+    build();
+    var ov = stuShell();
+    var wrap = document.getElementById('noorCard'), body = document.getElementById('noorStuBody');
+    if (!wrap || !body) return;
+    body.appendChild(wrap);
+    wrap.style.display = '';
+    ov.classList.add('on');
+  }
+  function closeStu() {
+    var ov = document.getElementById('noorStuOv'), wrap = document.getElementById('noorCard');
+    if (ov) ov.classList.remove('on');
+    if (wrap) { wrap.style.display = 'none'; document.body.appendChild(wrap); }
+  }
+  function injectStudentBtn() {
+    var head = document.querySelector('.student .stu-head');
+    if (!head) return;
+    var b = document.getElementById('noorStuBtn');
+    if (!b) {
+      b = document.createElement('button');
+      b.id = 'noorStuBtn';
+      b.type = 'button';
+      b.className = 'ar-stu-cta';
+      b.innerHTML = '<span class="ico">🌱</span><span>نور البيان<small>منهج القراءة والكتابة</small></span>';
+      b.addEventListener('click', openStu);
+    }
+    var anchor = document.querySelector('#qsStuBtn') || document.querySelector('#salamStuBtn');
+    if (anchor && anchor.parentNode) {
+      if (b.previousSibling !== anchor) anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    } else if (b.parentNode !== head.parentNode) {
+      head.parentNode.insertBefore(b, head.nextSibling);
+    }
+  }
+  function patchRenders() {
+    if (window.renderStudent && !window.renderStudent.__noor) {
+      var rs = window.renderStudent;
+      window.renderStudent = function (root, code) { rs(root, code); injectStudentBtn(); };
+      window.renderStudent.__noor = 1;
+    }
+  }
+  patchRenders();
+  document.addEventListener('DOMContentLoaded', patchRenders);
+  [500, 900, 1600, 2600].forEach(function (t) { setTimeout(injectStudentBtn, t); });
+
+  window.NoorSection = { build: build, openStudent: openStu };
 })();

@@ -232,5 +232,74 @@
   setTimeout(build, 400);
   setTimeout(build, 1500);
 
-  window.TajweedSection = { build: build };
+  /* ===== زرار «التجويد» في صفحة التلميذ ===== */
+  var STU_CSS = '#tjStuOv{position:fixed;inset:0;z-index:820;display:none;background:rgba(18,28,24,.62);padding:10px}'
+    + '#tjStuOv.on{display:flex;align-items:flex-start;justify-content:center}'
+    + '#tjStuSheet{width:min(760px,100%);max-height:100%;overflow:auto;background:#fbf9ff;border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.35)}'
+    + '#tjStuHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:8px;padding:10px 12px;background:#5b2f7a;color:#fff;font-weight:800;font-size:17px;border-radius:20px 20px 0 0}'
+    + '#tjStuHead b{flex:1;font-family:inherit}'
+    + '#tjStuHead button{border:0;background:rgba(255,255,255,.18);color:#fff;font-size:18px;width:34px;height:34px;border-radius:10px;cursor:pointer;font-family:inherit}'
+    + '#tjStuBody{padding:10px}'
+    + '#tjStuBody [data-send]{display:none!important}';
+
+  function stuShell() {
+    var ov = document.getElementById('tjStuOv');
+    if (ov) return ov;
+    var st = document.createElement('style'); st.id = 'tjStuCss'; st.textContent = STU_CSS;
+    document.head.appendChild(st);
+    ov = document.createElement('div');
+    ov.id = 'tjStuOv';
+    ov.innerHTML = '<div id="tjStuSheet"><div id="tjStuHead"><b>التجويد</b>' +
+      '<button type="button" id="tjStuX" aria-label="إغلاق">✕</button></div><div id="tjStuBody"></div></div>';
+    document.body.appendChild(ov);
+    ov.addEventListener('click', function (e) {
+      if (e.target === ov || e.target.id === 'tjStuX') closeStu();
+    });
+    return ov;
+  }
+  function openStu() {
+    build();
+    var ov = stuShell();
+    var wrap = document.getElementById('tajweedCard'), body = document.getElementById('tjStuBody');
+    if (!wrap || !body) return;
+    body.appendChild(wrap);
+    wrap.style.display = '';
+    ov.classList.add('on');
+  }
+  function closeStu() {
+    var ov = document.getElementById('tjStuOv'), wrap = document.getElementById('tajweedCard');
+    if (ov) ov.classList.remove('on');
+    if (wrap) { wrap.style.display = 'none'; document.body.appendChild(wrap); }
+  }
+  function injectStudentBtn() {
+    var head = document.querySelector('.student .stu-head');
+    if (!head) return;
+    var b = document.getElementById('tjStuBtn');
+    if (!b) {
+      b = document.createElement('button');
+      b.id = 'tjStuBtn';
+      b.type = 'button';
+      b.className = 'ar-stu-cta';
+      b.innerHTML = '<span class="ico">📚</span><span>التجويد<small>دروس وأسئلة بمصادرها</small></span>';
+      b.addEventListener('click', openStu);
+    }
+    var anchor = document.querySelector('#noorStuBtn') || document.querySelector('#qsStuBtn') || document.querySelector('#salamStuBtn');
+    if (anchor && anchor.parentNode) {
+      if (b.previousSibling !== anchor) anchor.parentNode.insertBefore(b, anchor.nextSibling);
+    } else if (b.parentNode !== head.parentNode) {
+      head.parentNode.insertBefore(b, head.nextSibling);
+    }
+  }
+  function patchRenders() {
+    if (window.renderStudent && !window.renderStudent.__tj) {
+      var rs = window.renderStudent;
+      window.renderStudent = function (root, code) { rs(root, code); injectStudentBtn(); };
+      window.renderStudent.__tj = 1;
+    }
+  }
+  patchRenders();
+  document.addEventListener('DOMContentLoaded', patchRenders);
+  [600, 1000, 1700, 2700].forEach(function (t) { setTimeout(injectStudentBtn, t); });
+
+  window.TajweedSection = { build: build, openStudent: openStu };
 })();
