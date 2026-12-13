@@ -12,7 +12,34 @@
     } catch (e) { return ''; }
   })();
   var loaded = false, loading = false, cbs = [];
-  function flush() { var c = cbs.slice(); cbs = []; for (var i = 0; i < c.length; i++) { try { c[i](); } catch (e) {} } }
+  /* مؤشر تحميل واضح لما «سلم الآيات» يتفتح لأول مرة */
+  var ovl = null;
+  function injectCss() {
+    if (document.getElementById('salamLoaderCss')) return;
+    var st = document.createElement('style'); st.id = 'salamLoaderCss';
+    st.textContent = '#salamLoader{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;'
+      + 'background:rgba(18,40,34,.45);padding:16px}'
+      + '#salamLoader .sl-box{background:#fff;border-radius:20px;padding:20px 24px;text-align:center;font-family:inherit;'
+      + 'box-shadow:0 14px 44px rgba(0,0,0,.2);max-width:280px}'
+      + '#salamLoader .sl-spin{width:38px;height:38px;margin:0 auto 10px;border:4px solid #d7e9e2;border-top-color:#177e6c;'
+      + 'border-radius:50%;animation:slspin .8s linear infinite}'
+      + '@keyframes slspin{to{transform:rotate(360deg)}}'
+      + '#salamLoader .sl-txt{font-weight:800;color:#1f3a35;font-size:16px}'
+      + '#salamLoader .sl-sub{color:#5d7a72;font-size:12.5px;margin-top:4px}'
+      + '@media (prefers-reduced-motion: reduce){#salamLoader .sl-spin{animation:none}}';
+    document.head.appendChild(st);
+  }
+  function showLoader() {
+    injectCss();
+    if (ovl) return;
+    ovl = document.createElement('div');
+    ovl.id = 'salamLoader'; ovl.setAttribute('role', 'status'); ovl.setAttribute('aria-live', 'polite');
+    ovl.innerHTML = '<div class="sl-box"><div class="sl-spin"></div><div class="sl-txt">بنجهّز سلم الآيات… لحظة</div>'
+      + '<div class="sl-sub">بنحمّل السور أول مرة بس</div></div>';
+    (document.body || document.documentElement).appendChild(ovl);
+  }
+  function hideLoader() { if (ovl && ovl.parentNode) ovl.parentNode.removeChild(ovl); ovl = null; }
+  function flush() { hideLoader(); var c = cbs.slice(); cbs = []; for (var i = 0; i < c.length; i++) { try { c[i](); } catch (e) {} } }
   function load(cb) {
     if (typeof cb === 'function') cbs.push(cb);
     if (loaded) { flush(); return; }
@@ -37,7 +64,12 @@
     if (!b || loaded) return;
     e.preventDefault();
     e.stopPropagation();
-    load(function () { b.click(); });
+    showLoader();
+    load(function () {
+      hideLoader();
+      if (window.SalamGame && typeof window.SalamGame.studentOpen === 'function') { window.SalamGame.studentOpen(); return; }
+      var fresh = (b.id && document.getElementById(b.id)) || b; fresh.click();
+    });
   }, true);
 
   /* غلاف لفتح «سلم الآيات»: نحمّل البيانات الأول وبعدين نفتح */
@@ -45,12 +77,12 @@
     try {
       if (window.SalamGame && window.SalamGame.studentOpen && !window.SalamGame.__lazy) {
         var so = window.SalamGame.studentOpen;
-        window.SalamGame.studentOpen = function () { var a = arguments, t = this; load(function () { so.apply(t, a); }); };
+        window.SalamGame.studentOpen = function () { var a = arguments, t = this; if (!loaded) showLoader(); load(function () { so.apply(t, a); }); };
         window.SalamGame.__lazy = 1;
       }
       if (window.openSalam && !window.openSalam.__lazy) {
         var op = window.openSalam;
-        window.openSalam = function () { var a = arguments, t = this; load(function () { op.apply(t, a); }); };
+        window.openSalam = function () { var a = arguments, t = this; if (!loaded) showLoader(); load(function () { op.apply(t, a); }); };
         window.openSalam.__lazy = 1;
       }
     } catch (e) {}
