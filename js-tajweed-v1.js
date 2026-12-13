@@ -296,7 +296,7 @@
       b.type = 'button';
       b.className = 'ar-stu-cta';
       b.innerHTML = '<span class="ico">📚</span><span>التجويد<small>دروس وأسئلة بمصادرها</small></span>';
-      b.addEventListener('click', openStu);
+      if(!b.__wired){ b.addEventListener('click', openStu); b.__wired=1; }
     }
     var anchor = document.querySelector('#noorStuBtn') || document.querySelector('#qsStuBtn') || document.querySelector('#salamStuBtn');
     if (anchor && anchor.parentNode) {
@@ -316,5 +316,6 @@
   document.addEventListener('DOMContentLoaded', patchRenders);
   [600, 1000, 1700, 2700].forEach(function (t) { setTimeout(injectStudentBtn, t); });
 
+  if (!window.__tjDeleg) { window.__tjDeleg = 1; document.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('#tjStuBtn') : null; if (t) { e.preventDefault(); openStu(); } }, true); }
   window.TajweedSection = { build: build, openStudent: openStu };
 })();

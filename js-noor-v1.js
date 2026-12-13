@@ -224,7 +224,7 @@
       b.type = 'button';
       b.className = 'ar-stu-cta';
       b.innerHTML = '<span class="ico">🌱</span><span>نور البيان<small>منهج القراءة والكتابة</small></span>';
-      b.addEventListener('click', openStu);
+      if(!b.__wired){ b.addEventListener('click', openStu); b.__wired=1; }
     }
     var anchor = document.querySelector('#qsStuBtn') || document.querySelector('#salamStuBtn');
     if (anchor && anchor.parentNode) {
@@ -244,5 +244,6 @@
   document.addEventListener('DOMContentLoaded', patchRenders);
   [500, 900, 1600, 2600].forEach(function (t) { setTimeout(injectStudentBtn, t); });
 
+  if (!window.__noorDeleg) { window.__noorDeleg = 1; document.addEventListener('click', function (e) { var t = e.target && e.target.closest ? e.target.closest('#noorStuBtn') : null; if (t) { e.preventDefault(); openStu(); } }, true); }
   window.NoorSection = { build: build, openStudent: openStu };
 })();
