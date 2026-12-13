@@ -12,7 +12,8 @@
     { id: 'arbaeen', label: 'الأربعين النووية', ico: '🕌', orig: '#arBtn' },
     { id: 'adab', label: 'آداب الإسلام', ico: '🤲', dom: '#adabCard', sub: 'سنن وأدعية الأطفال، وكل بند مكتوب مصدره' },
     { id: 'qasas', label: 'قصص الأنبياء', ico: '🌿', orig: '#qsBtn' },
-    { id: 'asmaa', label: 'أسماء الله الحسنى', ico: '✨', orig: '#asBtn' }
+    { id: 'noor', label: 'نور البيان', ico: '🌱', dom: '#noorCard', sub: 'منهج تأسيس القراءة والكتابة للأطفال' },
+    { id: 'tajweed', label: 'التجويد', ico: '📚', dom: '#tajweedCard', sub: 'دروس التجويد و٢٠٠ سؤال بمصادرها' }
   ];
 
   var CSS = ''

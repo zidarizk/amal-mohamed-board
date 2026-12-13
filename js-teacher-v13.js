@@ -140,7 +140,7 @@ function renderTeacher(root) {
             <div id="qBank" style="margin-bottom:10px;padding:10px;border:1px dashed var(--line);border-radius:12px">
               <div class="row" style="gap:8px;flex-wrap:wrap">
                 <label class="lbl" style="margin:0">البنك
-                  <select id="bankSel" style="width:auto"><option value="tajweed">التجويد (200 سؤال)</option><option value="quran">القرآن (200 سؤال)</option></select>
+                  <select id="bankSel" style="width:auto"><option value="quran">القرآن (197 سؤال)</option></select>
                 </label>
                 <label class="lbl" style="margin:0">النوع
                   <select id="bankType" style="width:auto"></select>
