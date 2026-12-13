@@ -31,7 +31,7 @@
   window.needSalamData = load;
   window.salamDataReady = function () { return loaded; };
   /* فتح «سلم الآيات» قبل ما البيانات تكون جاهزة: نحمّلها الأول وبعدين نفتح */
-  document.addEventListener('click', function (e) {
+  window.addEventListener('click', function (e) {
     var t = e.target;
     var b = (t && t.closest) ? t.closest('#salamStuBtn,#salamBtn') : null;
     if (!b || loaded) return;
@@ -39,4 +39,23 @@
     e.stopPropagation();
     load(function () { b.click(); });
   }, true);
+
+  /* غلاف لفتح «سلم الآيات»: نحمّل البيانات الأول وبعدين نفتح */
+  function wrapOpeners() {
+    try {
+      if (window.SalamGame && window.SalamGame.studentOpen && !window.SalamGame.__lazy) {
+        var so = window.SalamGame.studentOpen;
+        window.SalamGame.studentOpen = function () { var a = arguments, t = this; load(function () { so.apply(t, a); }); };
+        window.SalamGame.__lazy = 1;
+      }
+      if (window.openSalam && !window.openSalam.__lazy) {
+        var op = window.openSalam;
+        window.openSalam = function () { var a = arguments, t = this; load(function () { op.apply(t, a); }); };
+        window.openSalam.__lazy = 1;
+      }
+    } catch (e) {}
+  }
+  wrapOpeners();
+  [400, 1200, 2500, 4000].forEach(function (t) { setTimeout(wrapOpeners, t); });
+  document.addEventListener('DOMContentLoaded', wrapOpeners);
 })();
