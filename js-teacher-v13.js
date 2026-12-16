@@ -386,7 +386,7 @@ function initTeacher() {
     if (!pool.length) return toast('مفيش أسئلة في الاختيار ده');
     const q = pool[Math.floor(Math.random() * pool.length)];
     T.qid++;
-    T.question = { id: T.qid, bank: true, text: q.q, options: q.opts.map((label, i) => ({ k: LETTERS[i], label })), src: q.src || '', kind: q.k || '', why: q.why || '' };
+    T.question = { id: T.qid, bank: true, text: q.q, options: q.opts.map((label, i) => ({ k: LETTERS[i], label })), src: q.ref || q.src || '', kind: q.k || '', why: q.why || '' };
     T.correct = q.a; T.reveal = false; T.answers = {};
     qs('#qBuilder').style.display = 'none';
     qs('#qLive').style.display = '';

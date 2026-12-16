@@ -141,7 +141,7 @@
       }
       html += '<div class="tj-ans"><b>الإجابة:</b> ' + esc(LET[it.a] + ') ' + it.opts[it.a]) +
         (it.why ? '<br><b>لماذا:</b> ' + esc(it.why) : '') +
-        '<br><b>المصدر:</b> ' + esc(it.src || 'مراجع التجويد المذكورة في السبورة') + '</div>' +
+        '<br><b>المصدر:</b> ' + esc(it.ref || it.src || 'مراجع التجويد المذكورة في السبورة') + '</div>' +
         '<div class="tj-act">' +
         '<button class="tj-btn primary" type="button" data-send="' + q + '">أرسل للتلاميذ</button>' +
         '<button class="tj-btn" type="button" data-toggle="1">أظهر الإجابة</button>' +
@@ -176,7 +176,7 @@
       T.question = {
         id: T.qid, bank: true, text: it.q,
         options: it.opts.map(function (label, i) { return { k: LET[i], label: label }; }),
-        src: it.src || '', kind: it.k || '', why: it.why || ''
+        src: it.ref || it.src || '', kind: it.k || '', why: it.why || ''
       };
       T.correct = it.a; T.reveal = false; T.answers = {};
       var b = document.getElementById('qBuilder'), l = document.getElementById('qLive');
@@ -185,7 +185,7 @@
       var lt = document.getElementById('qLiveText');
       if (lt) lt.textContent = it.q;
       var ls = document.getElementById('qLiveSrc');
-      if (ls) ls.textContent = 'المصدر: ' + (it.src || '');
+      if (ls) ls.textContent = 'المصدر: ' + (it.ref || it.src || '');
       publishState();
       if (typeof renderBars === 'function') renderBars();
       if (typeof toast === 'function') toast('ظهر السؤال على أجهزة التلاميذ 📱');
