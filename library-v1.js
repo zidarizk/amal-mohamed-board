@@ -36,6 +36,11 @@
     top.appendChild(el('div', 'plib-logo', 'أ'));
     top.appendChild(el('div', 'plib-brand', 'أكاديمية أمل<small>المعلمة أمال محمد · خادمة القرآن</small>'));
     top.appendChild(el('div', 'plib-sp'));
+    var joinTop = el('button', 'plib-close', 'دخول بالكود');
+    joinTop.type = 'button';
+    joinTop.addEventListener('click', function () { root.classList.remove('on'); });
+    top.appendChild(joinTop);
+
     var closeTop = el('button', 'plib-close', 'الصفحة الأصلية');
     closeTop.type = 'button';
     closeTop.addEventListener('click', function () { root.classList.remove('on'); });
@@ -147,7 +152,6 @@
     (function wait() {
       var anyBtn = document.querySelector('#noorStuBtn,#tjStuBtn,#qsStuBtn,#salamStuBtn');
       if (document.getElementById('plib')) return;                       // اتبنت خلاص
-      if (joinVisible()) { if (tries++ < 80) return setTimeout(wait, 1200); return; }  // لسه في شاشة الدخول
       if (!anyBtn) { if (tries++ < 40) return setTimeout(wait, 250); return; }
       var root = build();
       root.classList.add('on');
