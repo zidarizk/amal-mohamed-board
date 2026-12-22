@@ -208,7 +208,7 @@ document.addEventListener('click', function (e) {
   var g = window.AMAL_GATE;
   if (!g || !g.need || g.ok) return;
   var t = e.target;
-  var allow = t && t.closest && t.closest('#joinCard,#waitCard,#qCard,#drawCard,#sMute,.stu-head');
+  var allow = t && t.closest && t.closest('#joinCard,#waitCard,#qCard,#drawCard,#sMute,.stu-head,#plib,#plib-pill,.plib-ov,#noorStuOv,#tjStuOv,#qsOv,#arOv,#slSOvl,#adabCard');
   if (allow) return;
   e.preventDefault();
   e.stopPropagation();

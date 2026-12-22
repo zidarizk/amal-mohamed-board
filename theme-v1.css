@@ -1,0 +1,94 @@
+/* theme-v1.css — الهوية الجديدة: عنابي + ذهبي + كريمي
+   بتشتغل على صفحة التلميذ وصفحة المعلمة. مفيش أي وظيفة بتتغير، ومولّد الشهادات مش متلمس. */
+:root{
+  --mint:#5A1626; --mint-d:#74202F; --mint-l:#F3E7CE;
+  --gold:#C9A227; --plum:#7B3FA0;
+  --coral:#B3261E; --coral-d:#8E1B15;
+  --ink:#2A1A16; --muted:#7A6257;
+  --card:#FFFDF8; --bg:#FAF4E8; --line:#EADFC8;
+  --r:22px; --sh:0 10px 26px rgba(90,22,38,.10);
+}
+body{
+  background:
+    radial-gradient(circle at 12% 4%,#FFF9EC 0,transparent 42%),
+    radial-gradient(circle at 88% 94%,#F3E3C4 0,transparent 46%),
+    var(--bg) !important;
+  color:var(--ink);
+}
+a{color:#74202F}
+
+/* ===== الهيدر الموحّد: لوجو + أكاديمية أمل + Hope Academy + سطر المعلمة ===== */
+.amal-brand{display:flex;align-items:center;gap:11px;min-width:0}
+.amal-brand img{width:46px;height:46px;border-radius:50%;object-fit:cover;flex:none;
+  background:#FAF4E8;box-shadow:0 0 0 2px #C9A227,0 6px 14px rgba(0,0,0,.22)}
+.amal-bt{display:flex;flex-direction:column;line-height:1.18;min-width:0}
+.amal-bt b{font-family:Amiri,'Baloo Bhaijaan 2',serif;font-size:21px;font-weight:700;color:#fff;letter-spacing:.2px}
+.amal-bt .en{font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;font-size:9.5px;letter-spacing:2.6px;
+  color:#F0DCA0;direction:ltr;text-align:right;font-weight:700}
+.amal-bt .sub{font-size:11px;color:#EBD9BF;font-weight:600;margin-top:1px}
+
+/* ===== شريط المعلمة العلوي ===== */
+.topbar{background:linear-gradient(135deg,#5A1626 0%,#74202F 100%) !important;
+  border-bottom:3px solid #C9A227 !important;backdrop-filter:none !important;
+  box-shadow:0 8px 20px -12px rgba(90,22,38,.7)}
+.topbar .brand{color:#fff}
+.topbar .chip{background:rgba(255,255,255,.10);border-color:rgba(240,220,160,.42);color:#F7E9C8}
+.topbar .chip b{color:#F0DCA0}
+.topbar .chip .dot{box-shadow:0 0 0 2px rgba(240,220,160,.25)}
+.topbar .btn.ghost{background:rgba(255,255,255,.12);border-color:rgba(240,220,160,.42);color:#F7E9C8}
+.topbar .btn.ghost:hover{background:rgba(255,255,255,.2)}
+.topbar .btn.primary{background:linear-gradient(180deg,#E3C766,#C9A227);color:#4A1220;border:0}
+.topbar #codeTimer{color:#F0DCA0 !important}
+.topbar .tools-menu{background:#FFFDF8;border:1px solid #EADFC8;box-shadow:0 14px 30px -14px rgba(90,22,38,.5)}
+.topbar .tools-menu .btn.ghost{background:#F7EEDC;border-color:#EADFC8;color:#5A1626}
+
+/* ===== صفحة التلميذ ===== */
+.stu-head .amal-brand{flex-direction:column;gap:9px;text-align:center}
+.stu-head img{width:96px !important;height:96px !important;border-radius:50%;object-fit:cover;
+  background:#FAF4E8;box-shadow:0 0 0 3px #C9A227,0 12px 24px -10px rgba(90,22,38,.5) !important}
+.stu-head .amal-bt b{color:#5A1626;font-size:27px}
+.stu-head .amal-bt .en{color:#A9803A;letter-spacing:3.4px;text-align:center}
+.stu-head .amal-bt .sub{color:#7A6257;font-size:11.5px}
+.stu-head .src{color:#7A6257}
+
+/* ===== كروت وأزرار وشرائح ===== */
+.card{border-color:#EADFC8 !important;background:#FFFDF8}
+.card h2{color:#5A1626}
+.btn.primary{background:linear-gradient(180deg,#74202F,#5A1626) !important;color:#fff !important}
+.btn{background:#F3E7CE;color:#74202F}
+.btn.ghost{background:#FFFDF8;border-color:#EADFC8}
+.tab{border-color:#EADFC8;color:#7A6257}
+.tab.on{background:#5A1626;border-color:#5A1626;color:#fff}
+.chip{border-color:#EADFC8}
+.chip b{color:#74202F}
+.lbl{color:#5A1626}
+input,select,textarea{border-color:#EADFC8}
+input:focus,select:focus,textarea:focus{outline-color:#C9A227}
+
+/* ===== صف الأقسام ===== */
+.secbar .sec-btn{background:linear-gradient(135deg,#E3C766,#C9A227) !important;color:#4A1220 !important;border-color:#FFFDF8 !important}
+.secbar .sec-btn.big{background:linear-gradient(135deg,#74202F,#5A1626) !important;color:#fff !important}
+.secbar .sec-btn.on{outline-color:#C9A227 !important}
+
+/* ===== الشاشات المنبثقة الداخلية (نور البيان، التجويد، قصص، الأربعين، السلم، آداب، المصحف) ===== */
+#noorStuOv,#tjStuOv{background:#FAF4E8 !important}
+#noorStuHead,#tjStuHead,.ar-head,.sl-bar{
+  background:linear-gradient(135deg,#5A1626 0%,#74202F 100%) !important;
+  color:#fff !important;border-bottom:3px solid #C9A227 !important}
+#noorStuHead small,.ar-head .ar-h1 small,.sl-sub,#tjStuHead small{color:#F0DCA0 !important}
+#noorStuSheet,#tjStuSheet,.ar-sheet,.sl-sheet{background:#FAF4E8 !important}
+#noorStuHead button,#tjStuHead button,.ar-x,.ar-back,.sl-bar .btn.sm{
+  background:rgba(255,255,255,.12) !important;color:#F0DCA0 !important;
+  border:1px solid rgba(240,220,160,.45) !important}
+.nav-head{background:linear-gradient(135deg,#5A1626,#74202F) !important;border-bottom:3px solid #C9A227}
+.nav-head small{color:#F0DCA0 !important}
+.nav-x{background:rgba(255,255,255,.12) !important;color:#F0DCA0 !important;border-color:rgba(240,220,160,.45) !important}
+.nav-sheet{background:#FAF4E8 !important}
+.nav-sub{border-color:#EADFC8 !important}
+.nav-sub .t b{color:#5A1626 !important}
+.nav-sub .tag{color:#5A1626 !important;background:#F3E7CE !important}
+.ar-go{background:linear-gradient(180deg,#E3C766,#C9A227) !important;color:#4A1220 !important}
+.ar-card{border-color:#EADFC8 !important}
+.ar-q,.ar-opt{border-color:#EADFC8 !important}
+
+/* الشهادات: مفيش أي تنسيق هنا — المولّد زي ما هو بالحرف */
