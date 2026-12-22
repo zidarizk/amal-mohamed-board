@@ -121,3 +121,20 @@ input:focus,select:focus,textarea:focus{outline-color:#C9A227}
 .tj-bar,.tj-head{background:linear-gradient(135deg,#5A1626,#74202F) !important;color:#fff !important;
   border-bottom:3px solid #C9A227 !important}
 .tj-chip.on{background:#C9A227 !important;border-color:#C9A227 !important;color:#3A1018 !important}
+
+/* ===== كروت الشاشات الداخلية (قصص / الأربعين / التجويد / نور) ===== */
+.ar-card{background:#FFFDF8 !important;border-color:#EADFC8 !important}
+.ar-card .n{background:#F3E7CE !important;color:#5A1626 !important;border-color:#E3D2B4 !important}
+.ar-card .t{color:#5A1626 !important}
+.ar-card .m{color:#7A6257 !important}
+.ar-card:hover{border-color:#C9A227 !important}
+.ar-q{background:#FFFDF8 !important;border-color:#EADFC8 !important}
+.ar-q .qh .qn{background:#5A1626 !important;color:#fff !important}
+.ar-opt{background:#FFFCF4 !important;border-color:#EADFC8 !important}
+.ar-opt.ok{background:#F3E7CE !important;border-color:#C9A227 !important;color:#4A1220 !important}
+.ar-opt.no{background:#FDECEB !important;border-color:#E9B4AE !important;color:#8E1B15 !important}
+.ar-why{background:#FFF9EC !important;color:#4A342C !important}
+.ar-score{background:#FFF3D4 !important;border-color:#C9A227 !important;color:#4A1220 !important}
+.ar-note{color:#7A6257 !important}
+.tj-btn.primary{background:linear-gradient(180deg,#74202F,#5A1626) !important;color:#fff !important}
+.tj-chip{border-color:#E3D2B4 !important;color:#6B4B3A !important}
