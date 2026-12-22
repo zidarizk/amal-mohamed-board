@@ -96,6 +96,23 @@
 
     document.body.appendChild(root);
 
+    /* فتح الكتب من مستوى الـdocument (بعض سكربتات الصفحة بتوقف انتشار الكليك) */
+    if (!window.__plibDeleg) {
+      window.__plibDeleg = 1;
+      document.addEventListener('click', function (e) {
+        var t = e.target;
+        var hit = (t && t.closest) ? t.closest('#plib .plib-open') : null;
+        if (!hit) return;
+        var card = hit.closest ? hit.closest('.plib-book') : null;
+        var name = card ? card.getAttribute('data-name') : '';
+        var bk = null;
+        for (var i = 0; i < BOOKS.length; i++) if (BOOKS[i].title === name) bk = BOOKS[i];
+        if (!bk || bk.soon) return;
+        e.preventDefault(); e.stopPropagation();
+        openBook(bk);
+      }, true);
+    }
+
     var pill = document.createElement('button');
     pill.id = 'plib-pill';
     pill.type = 'button';
