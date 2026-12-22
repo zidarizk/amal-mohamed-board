@@ -90,23 +90,6 @@
     });
     root.appendChild(grid);
 
-    /* coming soon */
-    var sec2 = el('div', 'plib-sec');
-    sec2.appendChild(el('h2', null, 'قريبًا'));
-    sec2.appendChild(el('div', 'plib-badge', 'بمصادرها'));
-    root.appendChild(sec2);
-    var grid2 = el('div', 'plib-grid');
-    SOON.forEach(function (b) {
-      var card = el('div', 'plib-book plib-soon');
-      card.setAttribute('data-name', b.title);
-      card.appendChild(el('div', 'plib-cover', '<div class="plib-ct">' + b.cover + '</div>'));
-      card.appendChild(el('div', 'plib-bname', b.title));
-      card.appendChild(el('div', 'plib-meta', 'محتاج مراجعة قبل النشر'));
-      card.appendChild(el('button', 'plib-open', 'قريبًا'));
-      grid2.appendChild(card);
-    });
-    root.appendChild(grid2);
-
     var strip = el('div', 'plib-strip', 'عندك <b>كود الغرفة</b> من المعلمة؟ اكتبيه في صفحة التلميذ وهتلاقي السؤال جاهز.');
     root.appendChild(strip);
     root.appendChild(el('div', 'plib-pad'));
