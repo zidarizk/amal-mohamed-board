@@ -112,15 +112,13 @@
   function openBook(b) {
     var lib = document.getElementById('plib');
     if (lib) lib.classList.remove('on');
-    var target = document.querySelector(b.open);
-    if (!target) {
-      // fall back to the API if the button isn't on this view
+    try {
       if (b.id === 'noor' && window.NoorSection) return window.NoorSection.openStudent();
       if (b.id === 'tj' && window.TajweedSection) return window.TajweedSection.openStudent();
       if (b.id === 'salam' && window.SalamGame) return window.SalamGame.studentOpen();
-      return;
-    }
-    target.click();
+    } catch (e) {}
+    var target = document.querySelector(b.open);
+    if (target) target.click();
   }
 
   function joinVisible() {
