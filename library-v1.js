@@ -152,7 +152,7 @@
     (function wait() {
       var anyBtn = document.querySelector('#noorStuBtn,#tjStuBtn,#qsStuBtn,#salamStuBtn');
       if (document.getElementById('plib')) return;                       // اتبنت خلاص
-      if (!anyBtn) { if (tries++ < 40) return setTimeout(wait, 250); return; }
+      if (!anyBtn) { if (tries++ < 240) return setTimeout(wait, 500); return; }
       var root = build();
       root.classList.add('on');
       try {
