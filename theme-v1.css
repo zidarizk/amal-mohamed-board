@@ -92,3 +92,16 @@ input:focus,select:focus,textarea:focus{outline-color:#C9A227}
 .ar-q,.ar-opt{border-color:#EADFC8 !important}
 
 /* الشهادات: مفيش أي تنسيق هنا — المولّد زي ما هو بالحرف */
+
+/* ===== إصلاحات الموبايل ===== */
+.qv-open{background:linear-gradient(135deg,#E3C766,#C9A227) !important;color:#4A1220 !important}
+.ar-stu-cta,.salam-cta,.ar-cta{background:linear-gradient(135deg,#74202F,#5A1626) !important;color:#fff !important;border-color:#C9A227 !important}
+@media(max-width:560px){
+  .topbar .inner{gap:8px;padding:8px 10px}
+  .topbar .brand,.amal-brand{max-width:100%}
+  .amal-bt b{font-size:19px}
+  .topbar .chip{width:100%;flex-wrap:wrap;justify-content:flex-start;row-gap:6px;column-gap:8px}
+  .topbar .chip b{white-space:nowrap;font-size:15px}
+  .topbar .chip .btn.sm{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:5px 9px}
+  .topbar .chip #codeTimer{font-size:11px}
+}
