@@ -105,3 +105,19 @@ input:focus,select:focus,textarea:focus{outline-color:#C9A227}
   .topbar .chip .btn.sm{flex:0 0 auto;white-space:nowrap;font-size:12px;padding:5px 9px}
   .topbar .chip #codeTimer{font-size:11px}
 }
+
+/* ===== هيدر الشاشات الداخلية في صفحة المعلمة ===== */
+.qv-fs-top{background:linear-gradient(135deg,#5A1626 0%,#74202F 100%) !important;color:#fff !important;
+  border-bottom:3px solid #C9A227 !important}
+.qv-fs-top .btn,.qv-fs-top .btn.sm,.qv-fs-top .btn.ghost{background:rgba(255,255,255,.12) !important;
+  color:#F0DCA0 !important;border-color:rgba(240,220,160,.45) !important}
+.ovl-bar{background:linear-gradient(135deg,#5A1626 0%,#74202F 100%) !important;color:#fff !important;
+  border-bottom:3px solid #C9A227 !important}
+.ovl-bar .btn,.ovl-bar .btn.sm.ghost{background:rgba(255,255,255,.12) !important;color:#F0DCA0 !important;
+  border-color:rgba(240,220,160,.45) !important}
+.noor-bar{background:#FFF8E8 !important}
+.noor-chip.on{background:#C9A227 !important;border-color:#C9A227 !important;color:#3A1018 !important}
+.noor-chip{border-color:#E3D2B4 !important;color:#6B4B3A !important}
+.tj-bar,.tj-head{background:linear-gradient(135deg,#5A1626,#74202F) !important;color:#fff !important;
+  border-bottom:3px solid #C9A227 !important}
+.tj-chip.on{background:#C9A227 !important;border-color:#C9A227 !important;color:#3A1018 !important}
