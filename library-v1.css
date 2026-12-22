@@ -92,14 +92,63 @@
   padding:9px 15px;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;font-weight:800;font-size:12px;
   box-shadow:0 10px 22px -10px rgba(0,0,0,.55);cursor:pointer}
 
-/* ---- هوية المكتبة جوه الصفحات الداخلية (هيدر وأزرار بس، الصور ما بتتلمسش) ---- */
-#noorStuOv .noor-bar, #noorStuOv > div:first-child{background:#5A1626 !important;color:#fff !important}
+/* ---- هوية المكتبة جوه الصفحات الداخلية (هيدر وأزرار بس، محتوى الصور ما بيتلمسش) ---- */
+#noorStuOv,#tjStuOv{background:#FAF4E8 !important}
+#noorStuHead,#tjStuHead,.ar-head,.sl-bar{
+  background:linear-gradient(135deg,#5A1626 0%,#74202F 100%) !important;
+  color:#fff !important;border-bottom:3px solid #C9A227 !important}
+#noorStuHead small,.ar-head .ar-h1 small,.sl-sub,#tjStuHead small{color:#F0DCA0 !important}
+#noorStuSheet,#tjStuSheet,.ar-sheet,.sl-sheet{background:#FAF4E8 !important}
+#noorStuHead button,#tjStuHead button,.ar-x,.ar-back,.sl-bar .btn.sm{
+  background:rgba(255,255,255,.12) !important;color:#F0DCA0 !important;
+  border:1px solid rgba(240,220,160,.45) !important}
 #noorStuOv .noor-chip.on{background:#C9A227 !important;border-color:#C9A227 !important;color:#3A1018 !important}
 #noorStuOv .noor-chip{border-color:#E3D2B4 !important;color:#6B4B3A !important}
-#noorStuOv .noor-unit{background:#74202F !important}
-#noorStuOv{background:#FAF4E8 !important}
-#tjStuOv > div:first-child, #tjStuOv .tj-head{background:#5A1626 !important;color:#fff !important}
-#tjStuOv{background:#FAF4E8 !important}
-#slSOvl{background:#FAF4E8 !important}
-#slSOvl > div:first-child{background:#5A1626 !important;color:#fff !important}
-#noorStuOv button:not(.noor-chip), #tjStuOv button{ }
+#noorStuOv .noor-bar{background:#FFF8E8 !important}
+.ar-go,.ar-card .ar-go{background:linear-gradient(180deg,#E3C766,#C9A227) !important;color:#4A1220 !important}
+
+/* ---- شاشات المكتبة الداخلية: المصحف والتلاوة + آداب الإسلام ---- */
+.plib-ov{position:fixed;inset:0;z-index:840;display:none;background:rgba(42,17,22,.55);padding:10px;
+  padding-top:calc(10px + env(safe-area-inset-top));padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.plib-ov.on{display:flex;align-items:stretch;justify-content:center}
+.plib-sheet{width:min(820px,100%);max-height:100%;display:flex;flex-direction:column;overflow:hidden;
+  border-radius:20px;background:#FAF4E8;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.plib-shead{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px;
+  background:linear-gradient(135deg,#5A1626,#74202F);color:#fff;border-bottom:3px solid #C9A227}
+.plib-sh1{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.plib-sh1 b{font-family:Amiri,serif;font-size:19px}
+.plib-sh1 small{font-size:11px;color:#F0DCA0;font-weight:600}
+.plib-x{flex:none;width:42px;height:42px;border-radius:12px;border:1px solid rgba(240,220,160,.45);
+  background:rgba(255,255,255,.12);color:#F0DCA0;font-size:19px;font-family:inherit;font-weight:800;cursor:pointer}
+.plib-sbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px;background:#FAF4E8}
+.plib-load{display:flex;align-items:center;justify-content:center;gap:10px;padding:26px 12px;
+  font-weight:700;color:#5A1626;font-size:14px;text-align:center;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif}
+.plib-spin{width:20px;height:20px;border:3px solid #E3D2B4;border-top-color:#5A1626;border-radius:50%;
+  display:inline-block;animation:plibspin .8s linear infinite}
+@keyframes plibspin{to{transform:rotate(360deg)}}
+.plib-mbar{position:sticky;top:0;z-index:2;background:#FAF4E8;padding:2px 0 8px}
+.plib-mbar select{width:100%;font-family:inherit;font-size:14px;font-weight:700;color:#3A1018;background:#fff;
+  border:1px solid #E3D2B4;border-radius:12px;padding:10px 12px}
+.plib-mhead{font-family:Amiri,serif;font-size:17px;color:#5A1626;text-align:center;padding:4px 0 10px;font-weight:700}
+.plib-ayah{display:flex;align-items:flex-start;gap:8px;background:#fff;border:1px solid #EADFC8;
+  border-radius:14px;padding:9px 10px;margin-bottom:8px}
+.plib-ayn{flex:none;min-width:24px;height:24px;padding:0 5px;border-radius:999px;background:#F1E5CE;
+  color:#5A1626;font-size:11.5px;font-weight:800;display:grid;place-items:center;margin-top:4px}
+.plib-ayt{flex:1;min-width:0;font-family:"Amiri Quran","Amiri",serif;font-size:19px;line-height:2.05;
+  color:#2A1A16;text-align:right}
+.plib-play{flex:none;width:38px;height:38px;border-radius:11px;border:1px solid #E3D2B4;
+  background:linear-gradient(180deg,#E3C766,#C9A227);color:#4A1220;font-size:14px;font-weight:800;
+  cursor:pointer;font-family:inherit}
+.plib-play.on{background:linear-gradient(180deg,#74202F,#5A1626);color:#F0DCA0;border-color:#74202F}
+.plib-mnote{font-size:11px;line-height:1.7;color:#7A6257;padding:8px 4px 14px;text-align:center}
+#plibAdab .plib-sbody{padding:0}
+#plibAdab #adabCard{display:block}
+#plibAdab #adabCard .adab-chip.on{background:#5A1626 !important;border-color:#5A1626 !important;color:#fff !important}
+#plibAdab #adabCard .adab-chip{border-color:#E3D2B4 !important;color:#6B4B3A !important;background:#fff !important}
+#plibAdab #adabCard .adab-src{background:#F1E5CE !important;color:#5A1626 !important}
+#plibAdab #adabCard .adab-grade{background:#FFF7E6 !important;color:#8A6D16 !important}
+#plibAdab #adabCard .adab-audio{background:linear-gradient(180deg,#E3C766,#C9A227) !important;color:#4A1220 !important}
+#plibAdab #adabCard .adab-text{background:#FFFCF4 !important;border-color:#E3D2B4 !important}
+#plibAdab #adabCard .adab-bar{background:#FFF8E8 !important}
+@media(max-width:380px){.plib-ayt{font-size:17.5px;line-height:2}.plib-sbody{padding:8px}
+  .plib-ayah{padding:8px;gap:6px}.plib-play{width:34px;height:34px}.plib-x{width:40px;height:40px}}
