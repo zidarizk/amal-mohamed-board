@@ -5,10 +5,14 @@
   'use strict';
 
   var BOOKS = [
-    { id: 'noor',   title: 'نور البيان',        cover: 'نور<br>البيان',   meta: '٩٤ صفحة',      open: '#noorStuBtn' },
-    { id: 'tj',     title: 'التجويد وأحكامه',   cover: 'التجويد<br>الميسّر', meta: '١١ درسًا',  open: '#tjStuBtn' },
-    { id: 'qs',     title: 'قصص الأنبياء',      cover: 'قصص<br>الأنبياء', meta: '٢٥ قصة',        open: '#qsStuBtn' },
-    { id: 'salam',  title: 'سلم الآيات',        cover: 'سلم<br>الآيات',   meta: 'لعبة ترتيب الآيات', open: '#salamStuBtn' },
+    { id: 'mushaf', title: 'المصحف والتلاوة',   cover: 'المصحف<br>والتلاوة', meta: 'في لوحة المعلمة', note: true },
+    { id: 'tj',     title: 'التجويد وأحكامه',   cover: 'التجويد<br>الميسّر', meta: 'أحد عشر درسًا', api: 'tajweed' },
+    { id: 'noor',   title: 'نور البيان',        cover: 'نور<br>البيان',   meta: '٩٤ صفحة', api: 'noor' },
+    { id: 'salam',  title: 'سلم الآيات',        cover: 'سلم<br>الآيات',   meta: 'لعبة ترتيب الآيات', api: 'salam' },
+    { id: 'qs',     title: 'قصص الأنبياء',      cover: 'قصص<br>الأنبياء', meta: '٢٥ قصة', api: 'qasas' },
+    { id: 'quiz',   title: 'المسابقات',         cover: 'المسابقات',       meta: 'أسئلة وأجوبة', api: 'quiz' },
+    { id: 'arb',    title: 'الأربعين النووية',  cover: 'الأربعين<br>النووية', meta: '٤٢ حديثًا', api: 'arbaeen' },
+    { id: 'adab',   title: 'آداب الإسلام',      cover: 'آداب<br>الإسلام', meta: 'في لوحة المعلمة', note: true },
     { id: 'sira',   title: 'السيرة النبوية',    cover: 'السيرة<br>النبوية', meta: 'المحتوى قيد المراجعة', soon: true },
     { id: 'sahaba', title: 'صحابة رسول الله ﷺ', cover: 'صحابة<br>رسول الله ﷺ', meta: 'المحتوى قيد المراجعة', soon: true }
   ];
@@ -71,7 +75,7 @@
     /* books */
     var sec = el('div', 'plib-sec');
     sec.appendChild(el('h2', null, 'كل الكتب'));
-    sec.appendChild(el('div', 'plib-badge', '٦ كتب'));
+    sec.appendChild(el('div', 'plib-badge', '١٠ كتب'));
     sec.appendChild(el('div', 'plib-more', 'مرتّبة بالتصنيف'));
     root.appendChild(sec);
 
@@ -82,7 +86,7 @@
       card.appendChild(el('div', 'plib-cover', '<div class="plib-rib"></div><div class="plib-ct">' + b.cover + '</div>'));
       card.appendChild(el('div', 'plib-bname', b.title));
       card.appendChild(el('div', 'plib-meta', b.meta));
-      var btn = el('button', 'plib-open', b.soon ? 'قريبًا' : 'افتح');
+      var btn = el('button', 'plib-open', b.soon ? 'قريبًا' : (b.note ? 'للمعلمة' : 'افتح'));
       btn.type = 'button';
       if (!b.soon) btn.addEventListener('click', function () { openBook(b); });
       card.appendChild(btn);
@@ -130,12 +134,14 @@
     var lib = document.getElementById('plib');
     if (lib) lib.classList.remove('on');
     try {
-      if (b.id === 'noor' && window.NoorSection) return window.NoorSection.openStudent();
-      if (b.id === 'tj' && window.TajweedSection) return window.TajweedSection.openStudent();
-      if (b.id === 'salam' && window.SalamGame) return window.SalamGame.studentOpen();
+      if (b.api === 'noor' && window.NoorSection) return window.NoorSection.openStudent();
+      if (b.api === 'tajweed' && window.TajweedSection) return window.TajweedSection.openStudent();
+      if (b.api === 'salam' && window.SalamGame) return window.SalamGame.studentOpen();
+      if (b.api === 'qasas' && window.Qasas && window.Qasas.open) return window.Qasas.open();
+      if (b.api === 'arbaeen' && window.Arbaeen && window.Arbaeen.open) return window.Arbaeen.open();
+      if (b.api === 'quiz' && window.openQuiz) return window.openQuiz();
     } catch (e) {}
-    var target = document.querySelector(b.open);
-    if (target) target.click();
+    if (b.note) { if (lib) lib.classList.add('on'); return; }
   }
 
   function joinVisible() {

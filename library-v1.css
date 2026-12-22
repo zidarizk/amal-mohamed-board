@@ -91,3 +91,15 @@
   background:#5A1626;color:#F0DCA0;border:1px solid #C9A227;border-radius:999px;
   padding:9px 15px;font-family:"Baloo Bhaijaan 2",system-ui,sans-serif;font-weight:800;font-size:12px;
   box-shadow:0 10px 22px -10px rgba(0,0,0,.55);cursor:pointer}
+
+/* ---- هوية المكتبة جوه الصفحات الداخلية (هيدر وأزرار بس، الصور ما بتتلمسش) ---- */
+#noorStuOv .noor-bar, #noorStuOv > div:first-child{background:#5A1626 !important;color:#fff !important}
+#noorStuOv .noor-chip.on{background:#C9A227 !important;border-color:#C9A227 !important;color:#3A1018 !important}
+#noorStuOv .noor-chip{border-color:#E3D2B4 !important;color:#6B4B3A !important}
+#noorStuOv .noor-unit{background:#74202F !important}
+#noorStuOv{background:#FAF4E8 !important}
+#tjStuOv > div:first-child, #tjStuOv .tj-head{background:#5A1626 !important;color:#fff !important}
+#tjStuOv{background:#FAF4E8 !important}
+#slSOvl{background:#FAF4E8 !important}
+#slSOvl > div:first-child{background:#5A1626 !important;color:#fff !important}
+#noorStuOv button:not(.noor-chip), #tjStuOv button{ }
