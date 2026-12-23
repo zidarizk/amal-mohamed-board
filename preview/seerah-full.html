@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>السيرة والصحابة — أكاديمية أمل</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5A1626;--maroon2:#74202F;--gold:#C9A227;--gold2:#E3C766;--cream:#FAF4E8;--ink:#2A1A16;--muted:#7A6257;--line:#EADFC8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+  font-family:'Baloo Bhaijaan 2','Noto Naskh Arabic',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(circle at 12% 4%,#FFF9EC 0,transparent 42%),radial-gradient(circle at 88% 94%,#F3E3C4 0,transparent 46%),var(--cream);min-height:100vh}
+.hdr{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-bottom:3px solid var(--gold);
+  padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.hdr .bt{display:flex;flex-direction:column;line-height:1.15}
+.hdr b{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:20px}
+.hdr small{font-size:9.5px;letter-spacing:2.4px;color:#F0DCA0;direction:ltr;text-align:right;font-weight:700}
+.hdr span.sub{font-size:10.5px;color:#EBD9BF}
+.hdr .tag{margin-inline-start:auto;font-size:10px;font-weight:800;color:#4A1220;background:linear-gradient(180deg,var(--gold2),var(--gold));padding:5px 10px;border-radius:999px}
+.wrap{padding:14px 12px 30px;max-width:560px;margin:0 auto}
+h1{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:24px;color:var(--maroon);margin:6px 0 2px}
+.lead{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.8}
+
+/* ===== بلال ===== */
+.hero{background:#fff;border:1px solid var(--line);border-radius:22px;padding:10px;margin-bottom:14px;
+  box-shadow:0 14px 30px -22px rgba(90,22,38,.7)}
+.hero .vid{position:relative;border-radius:16px;overflow:hidden;background:#F2E7D2;aspect-ratio:16/9}
+.hero video{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.hero .who{display:flex;align-items:center;gap:9px;padding:9px 4px 2px}
+.hero .who img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);flex:none}
+.hero .who b{font-size:15px;color:var(--maroon);display:block;line-height:1.3}
+.hero .who span{font-size:11px;color:var(--muted)}
+.hero .say{background:#FFF8E8;border:1px solid var(--line);border-radius:14px;padding:8px 11px;margin:8px 2px 2px;
+  font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',sans-serif;font-size:14px;color:var(--maroon);font-weight:700}
+.chip{display:inline-block;font-size:10px;font-weight:800;color:#7A5A12;background:#FFF3D4;border:1px solid var(--gold2);
+  border-radius:999px;padding:3px 9px;margin-inline-start:6px;vertical-align:middle}
+
+/* ===== كروت الأقسام ===== */
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;gap:10px;align-items:center;
+  margin-bottom:12px;cursor:pointer;box-shadow:0 10px 22px -16px rgba(90,22,38,.6);transition:transform .12s}
+.card:active{transform:scale(.985)}
+.cover{width:74px;height:88px;border-radius:14px;flex:none;display:grid;place-items:center;overflow:hidden;
+  background:linear-gradient(160deg,var(--maroon2),#45101C);box-shadow:inset 0 0 0 2px rgba(227,199,102,.45)}
+.cover svg{width:74px;height:88px;display:block}
+.card .t{flex:1;min-width:0}
+.card .t em{font-style:normal;font-size:10.5px;font-weight:800;color:var(--gold);letter-spacing:.4px}
+.card .t b{display:block;font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',sans-serif;font-size:15px;line-height:1.4;margin:2px 0}
+.card .t span{font-size:11.5px;color:var(--muted)}
+.card .go{flex:none;border:0;border-radius:12px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:13px;
+  color:#4A1220;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.note{font-size:11.5px;line-height:1.9;color:var(--muted);background:#FFF8E8;border:1px dashed #D9BE7E;border-radius:14px;padding:10px 12px}
+
+/* ===== شاشة القصة ===== */
+.story{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--cream)}
+.story.on{display:flex}
+.sbar{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-bottom:3px solid var(--gold);
+  padding:9px 12px;display:flex;align-items:center;gap:10px}
+.sbar b{font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',sans-serif;flex:1;font-size:15px;line-height:1.3}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(240,220,160,.35)}
+.dots i.on{background:var(--gold2)}
+.sbar .x{width:42px;height:42px;border-radius:12px;border:1px solid rgba(240,220,160,.45);background:rgba(255,255,255,.12);
+  color:#F0DCA0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;flex:none}
+.sbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 26px;max-width:560px;margin:0 auto;width:100%}
+.narr{display:flex;align-items:flex-end;gap:9px;margin-bottom:10px}
+.narr .av{width:62px;height:62px;flex:none;border-radius:50%;overflow:hidden;border:2px solid var(--gold2);background:#F2E7D2}
+.narr .av img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--maroon);position:relative;flex:1}
+.bubble:after{content:"";position:absolute;inset-inline-start:-7px;top:16px;width:12px;height:12px;background:#fff;
+  border-inline-start:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.scene{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#12202B;margin-bottom:10px}
+.scene svg{display:block;width:100%;height:auto}
+.beat{font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',serif;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;
+  font-size:16.5px;line-height:2;animation:slide .35s ease both}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.85;color:var(--muted)}
+.src b{color:var(--maroon);font-size:10.5px}
+.saw{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:1.05em}
+.foot{display:flex;gap:8px;margin-top:4px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;flex:1}
+.btn.primary{background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fff}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#4A1220}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:4px}
+.quiz .qh{font-family:'Noto Naskh Arabic','Baloo Bhaijaan 2',sans-serif;font-size:16px;font-weight:800;color:var(--maroon);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.quiz .qh .em{width:30px;height:30px;border-radius:50%;background:#FFF3D4;display:grid;place-items:center;border:1px solid var(--gold2);flex:none}
+.opt{display:block;width:100%;text-align:right;background:#FFFCF4;border:2px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-bottom:9px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--gold);background:#FFF3D4;color:#4A1220}
+.opt.no{border-color:#E9B4AE;background:#FDECEB;color:#8E1B15;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:6px;font-size:13px;font-weight:800;min-height:22px}
+.fb.ok{color:#0f7a55}.fb.no{color:#8E1B15}
+.win{margin-top:10px;background:#FFF3D4;border:1px solid var(--gold2);border-radius:16px;padding:12px;text-align:center;
+  font-weight:800;color:var(--maroon);display:none}
+.win.on{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+@media (prefers-reduced-motion: reduce){*{animation:none !important}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="bt"><b>أكاديمية أمل</b><small>Hope Academy</small><span class="sub">المعلمة أمال محمد · خادمة القرآن</span></div>
+  <span class="tag">معاينة</span>
+</div>
+
+<div class="wrap" id="home">
+  <h1>السيرة والصحابة — أكاديمية أمل</h1>
+  <p class="lead">السيرة النبوية كاملة والصحابة، بالشكل الجديد: بلال الراوي + مشهد رمزي + المصدر على كل كارت.</p>
+
+  <div class="hero">
+    <div class="vid">
+      <video src="bilal-child-motion.mp4" poster="bilal-child-portrait.jpg" autoplay muted loop playsinline preload="metadata"></video>
+    </div>
+    <div class="who">
+      <img src="bilal-child-portrait.jpg" alt="بلال">
+      <div><b>بلال</b><span>راوي الحكايات · هو اللي بيحكي في كل الأقسام</span></div>
+    </div>
+    <div class="say">«أهلاً إخواتي، أنا بلال»<span class="chip">الصوت بيتضاف قبل النشر</span></div>
+  </div>
+
+  <div id="cards"></div>
+  <div class="note">نسخة كاملة جاهزة للتركيب على السبورة بعد موافقته. مفيش رسم للنبي ﷺ ولا للصحابة.</div>
+</div>
+
+<div class="story" id="story">
+  <div class="sbar">
+    <button class="x" id="sx" type="button" aria-label="إغلاق">✕</button>
+    <b id="stitle">قصة</b>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="sbody" id="sbody"></div>
+</div>
+
+<script>
+var DATA = [{"key": "seerah", "label": "السيرة النبوية", "title": "مولد النبي ﷺ ونشأته يتيمًا", "beats": ["وُلد النبي محمد ﷺ في مكة المكرمة، في العام الذي سُمّي عام الفيل. مات أبوه عبد الله قبل أن يُولد، فكفله جدّه عبد المطلب، ثم مات جدّه وهو في سنّ صغيرة، فكفله عمّه أبو طالب.", "نشأ ﷺ يتيمًا فقيرًا، يرعى الغنم، ويحفظ الأمانة، ويبتعد عن أخلاق أهل الجاهلية. رعاه الله في صغره، وذكّره الله بعد ذلك بهذه النعمة فقال: ﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى﴾."], "source": "القرآن الكريم، سورة الضحى، الآيات ٦–٨؛ الرحيق المختوم للمباركفوري، «المولد وأربعون عامًا قبل النبوة»؛ البداية والنهاية لابن كثير، «مولده ﷺ عام الفيل».", "q": "أين وُلد النبي ﷺ؟", "opts": ["في المدينة المنورة", "في مكة المكرمة", "في الطائف"], "ans": 1}, {"key": "seerah", "label": "السيرة النبوية", "title": "الصادق الأمين", "beats": ["قبل النبوة عرف أهل مكة محمدًا ﷺ بالصدق والأمانة، فلقّبوه بـ«الأمين»، وكانوا يتركون عنده أموالهم وودائعهم. ولما أرادت قريش رفع الكعبة واختلفوا في من يضع الحجر الأسود، احتكموا إلى أول داخل، فكان النبي ﷺ، فقالوا: هذا الأمين، رضينا.", "فأخذ الحجر ووضعه في ثوب، وأمر كل قبيلة أن ترفع بناحية، ثم وضعه بيده الشريفة، فحلّ الخلاف بصدقه. ومن يومها زادت ثقة الناس بأمانته وحكمته."], "source": "سيرة ابن هشام، «حديث بنيان الكعبة وحكم رسول الله ﷺ بين قريش في وضع الحجر»؛ الرحيق المختوم، «بناء الكعبة وقضية التحكيم»؛ البداية والنهاية، «حديث بنيان الكعبة وحكم رسول الله ﷺ بين قريش في وضع الحجر».", "q": "بماذا لقّب أهل مكة النبي ﷺ قبل النبوة؟", "opts": ["بالأمين", "بالشاعر", "بالحاكم"], "ans": 0}, {"key": "seerah", "label": "السيرة النبوية", "title": "غار حراء وبدء الوحي", "beats": ["كان النبي ﷺ يحب الخلوة والتفكّر، فيذهب إلى غار حراء في جبل النور يتعبّد فيه. وفي يوم من الأيام نزل عليه جبريل عليه السلام فقال: اقرأ، فقال ﷺ: ما أنا بقارئ.", "فضمّه جبريل ثم قال: ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾. رجع ﷺ إلى بيته يرجف فؤاده، فطمأنته خديجة رضي الله عنها وقالت: والله لا يخزيك الله أبدًا.", "وكانت هذه أول آيات القرآن تنزل على النبي ﷺ في مكة."], "source": "صحيح البخاري، كتاب بدء الوحي، حديث ٣ (sunnah.com/bukhari:3)؛ القرآن الكريم، سورة العلق، الآيات ١–٥؛ الرحيق المختوم، «في غار حراء».", "q": "في أي مكان نزل الوحي على النبي ﷺ أول مرة؟", "opts": ["في غار ثور", "في المسجد الحرام", "في غار حراء"], "ans": 2}, {"key": "seerah", "label": "السيرة النبوية", "title": "بداية الدعوة في مكة", "beats": ["بعد الوحي بدأ النبي ﷺ يدعو إلى الله بحكمة وهدوء. آمن به أولًا زوجته خديجة رضي الله عنها، ثم علي بن أبي طالب، ثم أبو بكر الصديق، ثم زيد بن حارثة.", "وكان ﷺ يعلّم من أسلم في بيت الأرقم بن أبي الأرقم، يقرأ عليهم القرآن ويصلّون. ومكث على ذلك ثلاث سنين، ثم أُمِر أن يجهر بالدعوة، فأعلنها في مكة، وبدأ الناس يدخلون في دين الله."], "source": "الرحيق المختوم، «المرحلة الأولى جهاد الدعوة» و«المرحلة الثانية الدعوة جهارًا»؛ سيرة ابن هشام، «ذكر عدوان المشركين على المستضعفين ممن أسلم بالأذى والفتنة».", "q": "من أول من آمن بالنبي ﷺ؟", "opts": ["خديجة رضي الله عنها", "أبو بكر رضي الله عنه", "علي رضي الله عنه"], "ans": 0}, {"key": "seerah", "label": "السيرة النبوية", "title": "الصبر على الأذى في مكة", "beats": ["لقي النبي ﷺ وأصحابه في مكة أذى كثيرًا من المشركين، فصبروا وثبتوا على دينهم. جاء خبّاب بن الأرت إلى النبي ﷺ وهو متوسّد بردته في ظل الكعبة، فسأله أن يدعو الله لهم، فجلس ﷺ وقد احمرّ وجهه، وذكر لهم أن من كان قبلهم ثبتوا على دينهم مهما اشتدّ عليهم الأمر، ثم قال: والله ليتمنّ الله هذا الأمر حتى يسير الراكب من صنعاء إلى حضرموت لا يخاف إلا الله."], "source": "صحيح البخاري، كتاب مناقب الأنصار، باب ما لقي النبي ﷺ وأصحابه من المشركين بمكة، حديث ٣٨٥٢؛ الرحيق المختوم، «المرحلة الثانية الدعوة جهارًا».", "q": "ما الدرس الذي علّمه النبي ﷺ لأصحابه وقت الأذى؟", "opts": ["أن يستعجلوا النصر", "أن يصبروا ويثبتوا على دينهم", "أن يتركوا الدعوة"], "ans": 1}, {"key": "seerah", "label": "السيرة النبوية", "title": "الإسراء والمعراج", "beats": ["أُسري بالنبي ﷺ ليلًا من المسجد الحرام إلى المسجد الأقصى في بيت المقدس، ثم عُرج به إلى السماء، وفرض الله عليه في تلك الليلة الصلوات الخمس. قال الله: ﴿سُبْحَانَ الَّذِي أَسْرَى بِعَبْدِهِ لَيْلًا مِنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى﴾.", "أخبر ﷺ الناس بما رأى فصدّقه من صدّق، وكانت هذه الرحلة تثبيتًا له بعد شدة، وربطًا بين المسجدين. وأصبحت الصلوات الخمس عمودًا يجمع المسلمين كل يوم."], "source": "القرآن الكريم، سورة الإسراء، الآية ١؛ صحيح البخاري، كتاب الصلاة، باب كيف فرضت الصلاة في الإسراء، حديث ٣٤٩؛ صحيح مسلم، كتاب الإيمان، حديث ١٦٢؛ البداية والنهاية، «الإسراء والمعراج».", "q": "ما الفريضة التي فُرضت في ليلة الإسراء والمعراج؟", "opts": ["الصيام", "الزكاة", "الصلوات الخمس"], "ans": 2}, {"key": "seerah", "label": "السيرة النبوية", "title": "الهجرة إلى المدينة", "beats": ["لما اشتدّ أذى قريش أذن الله لنبيّه ﷺ بالهجرة. خرج ﷺ من مكة مع أبي بكر رضي الله عنه، فاختبأا في غار ثور، وجاء المشركون يبحثون عنهما، فقال أبو بكر: لو نظر أحدهم تحت قدميه لرآنا.", "فقال ﷺ: ما ظنك باثنين الله ثالثهما. ثم سارا حتى وصلا إلى المدينة، فاستقبله الأنصار بالفرح، وبنى ﷺ فيها مجتمعًا جديدًا.", "وكانت هذه الهجرة بداية قوة المسلمين في المدينة."], "source": "صحيح البخاري، كتاب مناقب الأنصار، باب هجرة النبي ﷺ وأصحابه إلى المدينة، حديث ٣٩٠٥؛ القرآن الكريم، سورة التوبة، الآية ٤٠؛ سيرة ابن هشام، «هجرة الرسول ﷺ».", "q": "من صاحب النبي ﷺ في هجرته إلى المدينة؟", "opts": ["عمر بن الخطاب", "أبو بكر الصديق", "علي بن أبي طالب"], "ans": 1}, {"key": "seerah", "label": "السيرة النبوية", "title": "بناء المسجد والمؤاخاة بين المسلمين", "beats": ["أول ما فعله النبي ﷺ في المدينة أنه بنى المسجد، وكان يحمل الحجارة مع أصحابه، فصار المسجد مكانًا للصلاة وتعليم القرآن والتشاور. ثم آخى ﷺ بين المهاجرين والأنصار، فصار كل مهاجر أخًا لأنصاري.", "قال سعد بن الربيع لعبد الرحمن بن عوف: أقاسمك مالي، فقال عبد الرحمن: بارك الله لك في مالك، دلّوني على السوق. فآثر الأنصار إخوانهم على أنفسهم.", "وكان المسلمون يفرحون بالمسجد، لأنه جمعهم بعد فرقة، ووحّد صفوفهم."], "source": "صحيح البخاري، كتاب الصلاة، باب الاستعانة بالنجار والصناع في أعواد المنبر والمسجد، حديث ٤٤٨؛ صحيح البخاري، كتاب مناقب الأنصار، باب إخاء النبي ﷺ بين المهاجرين والأنصار، حديث ٣٧٨٠؛ سيرة ابن هشام، «المؤاخاة بين المهاجرين والأنصار»؛ البداية والنهاية، «بناء المسجد سنة ١».", "q": "بين من آخى النبي ﷺ في المدينة؟", "opts": ["بين المهاجرين والأنصار", "بين قريش وثقيف", "بين أهل مكة وأهل الطائف"], "ans": 0}, {"key": "seerah", "label": "السيرة النبوية", "title": "غزوة بدر الكبرى", "beats": ["في السنة الثانية للهجرة خرج النبي ﷺ وأصحابه إلى بدر، وكانوا نحو ثلاثمائة، وكان المشركون نحو ألف. بات ﷺ يدعو الله ويرفع يديه حتى سقط رداؤه، يقول: اللهم أنجز لي ما وعدتني.", "فأمدّ الله المسلمين بالملائكة، ونصرهم نصرًا عظيمًا. وفي هذه الغزوة تعلّم المسلمون أن النصر من الله، وأن يأخذوا بالأسباب ويدعوا ربهم في الشدة.", "وكانت بدر أول معركة فاصلة بين الحق والباطل."], "source": "صحيح مسلم، كتاب الجهاد والسير، باب الإمداد بالملائكة في غزوة بدر وإباحة الغنائم، حديث ١٧٦٣؛ القرآن الكريم، سورة آل عمران، الآية ١٢٣؛ الرحيق المختوم، «غزوة بدر الكبرى».", "q": "بماذا أمدّ الله المسلمين في غزوة بدر؟", "opts": ["بالخيل", "بالطعام", "بالملائكة"], "ans": 2}, {"key": "seerah", "label": "السيرة النبوية", "title": "صلح الحديبية", "beats": ["خرج النبي ﷺ وأصحابه يريدون العمرة، فردّتهم قريش، فجرت مفاوضات انتهت بصلح الحديبية. ومن شروطه أن يرجع المسلمون هذا العام ويعودوا في العام القادم.", "حزن بعض الصحابة لظاهر الصلح، لكن الله سمّاه فتحًا، وقال: ﴿إِنَّا فَتَحْنَا لَكَ فَتْحًا مُبِينًا﴾. وفي هدوء الصلح انتشر الإسلام، ودخل الناس في دين الله أفواجًا.", "وتعلّم الصحابة أن ما يبدو خسارة قد يكون فتحًا من الله، وأن الله يقدّر الأمور بحكمة."], "source": "صحيح البخاري، كتاب الشروط، باب الشروط في الجهاد والمصالحة مع أهل الحرب وكتابة الشروط، حديث ٢٧٣١؛ القرآن الكريم، سورة الفتح، الآية ١؛ الرحيق المختوم، «وقعة الحديبية في ذي القعدة سنة ٦ هـ»؛ البداية والنهاية، «صلح الحديبية».", "q": "ماذا فعل المسلمون في العام الأول من صلح الحديبية؟", "opts": ["اعتمروا ودخلوا مكة", "رجعوا ولم يدخلوا مكة", "قاتلوا قريشًا"], "ans": 1}, {"key": "seerah", "label": "السيرة النبوية", "title": "فتح مكة والعفو عن أهلها", "beats": ["في السنة الثامنة للهجرة عاد النبي ﷺ إلى مكة فاتحًا ومعه جيش كبير من المسلمين. دخل ﷺ مكة متواضعًا لله، لا ينتقم لنفسه، وأزال الأصنام من حول الكعبة، وقال لأهل مكة الذين آذوه كثيرًا: اذهبوا فأنتم الطلقاء.", "فدخل الناس في دين الله أفواجًا. وتعلّم المسلمون أن العفو عند القدرة من أعظم الأخلاق، وأن الرحمة تفتح القلوب.", "ودخل كثير من أهل مكة في الإسلام بعد ذلك اليوم وهم آمنون في بيوتهم."], "source": "الرحيق المختوم، «غزوة فتح مكة» و«لا تثريب عليكم اليوم»؛ القرآن الكريم، سورة النصر، الآيات ١–٣؛ البداية والنهاية، «فتح مكة»؛ صحيح البخاري، كتاب المغازي، باب أين ركز النبي ﷺ الراية يوم الفتح، حديث ٤٢٨٠.", "q": "ماذا قال النبي ﷺ لأهل مكة يوم الفتح؟", "opts": ["اذهبوا فأنتم الطلقاء", "لا أمان لكم", "اخرجوا من مكة"], "ans": 0}, {"key": "seerah", "label": "السيرة النبوية", "title": "حجة الوداع", "beats": ["في السنة العاشرة للهجرة حجّ النبي ﷺ حجة الوداع ومعه أعداد كبيرة من المسلمين. وقف ﷺ فيهم فأوصاهم بتقوى الله، وبالاعتصام بكتاب الله، وأوصاهم بالنساء خيرًا، وبيّن أن دماء المسلمين وأموالهم وأعراضهم حرام.", "ثم ودّعهم، فسُمّيت حجة الوداع. وكانت آخر حجة للنبي ﷺ، وفيها ودّع أمّته وترك لها ما يعصمها من الضلال.", "وخطب ﷺ في الناس يوم عرفة، فسمع كلامه جمع كبير منهم."], "source": "صحيح مسلم، كتاب الحج، باب حجة النبي ﷺ، حديث ١٢١٨؛ الرحيق المختوم، «حجة الوداع»؛ البداية والنهاية، «حجة الوداع سنة ١٠».", "q": "بماذا أوصى النبي ﷺ المسلمين في خطبة حجة الوداع؟", "opts": ["بجمع المال", "بترك الحج", "بتقوى الله والاعتصام بكتابه"], "ans": 2}, {"key": "seerah", "label": "السيرة النبوية", "title": "رحمة النبي ﷺ بالأطفال", "beats": ["كان النبي ﷺ رحيمًا بالأطفال، يقبّلهم ويلاعبهم ويرحمهم. دخل عليه الأقرع بن حابس فرأى النبي ﷺ يقبّل الحسن بن علي، فقال: إن لي عشرة من الولد ما قبّلت أحدًا منهم.", "فنظر إليه النبي ﷺ وقال: من لا يرحم لا يُرحم. وقال الله عنه: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا رَحْمَةً لِلْعَالَمِينَ﴾، فرحمته شملت الصغار والكبار.", "وكان يوصي المسلمين بالرفق بالصغار، ويعلّمهم أن الرحمة من صفات المؤمن."], "source": "صحيح البخاري، كتاب الأدب، باب رحمة الولد وتقبيله ومعانقته، حديث ٥٩٩٧؛ القرآن الكريم، سورة الأنبياء، الآية ١٠٧.", "q": "ماذا قال النبي ﷺ لمن لا يرحم الأطفال؟", "opts": ["من لا يرحم يُمدح", "من لا يرحم لا يُرحم", "من لا يرحم يُعذر"], "ans": 1}, {"key": "seerah", "label": "السيرة النبوية", "title": "وفاة النبي ﷺ", "beats": ["في السنة الحادية عشرة للهجرة مرض النبي ﷺ واشتدّ به المرض، فتوفّي في بيت عائشة رضي الله عنها وهو متكئ عليها. حزن الصحابة حزنًا شديدًا، فقام أبو بكر رضي الله عنه فقال: من كان يعبد محمدًا فإن محمدًا قد مات، ومن كان يعبد الله فإن الله حي لا يموت، وتلا: ﴿وَمَا مُحَمَّدٌ إِلَّا رَسُولٌ قَدْ خَلَتْ مِنْ قَبْلِهِ الرُّسُلُ﴾.", "ودُفن ﷺ في بيته بالمدينة."], "source": "صحيح البخاري، كتاب المغازي، باب مرض النبي ﷺ ووفاته، حديث ٤٤٤٩؛ القرآن الكريم، سورة آل عمران، الآية ١٤٤؛ الرحيق المختوم، «إلى الرفيق الأعلى»؛ البداية والنهاية، «وفاته ﷺ».", "q": "ماذا قال أبو بكر رضي الله عنه للناس بعد وفاة النبي ﷺ؟", "opts": ["إن النبي ﷺ لم يمت", "اخرجوا من المدينة", "من كان يعبد محمدًا فإن محمدًا قد مات"], "ans": 2}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "أبو بكر الصديق رضي الله عنه", "beats": ["أبو بكر الصديق رضي الله عنه أول من آمن من الرجال، وكان صاحب النبي ﷺ في الهجرة. وقف معه في الغار وقال: لو نظر أحدهم تحت قدميه لرآنا، فقال ﷺ: ما ظنك باثنين الله ثالثهما.", "أنفق ماله في سبيل الله، واشترى بلالًا فأعتقه. ولما مات النبي ﷺ ثبّت المسلمين، وكان أول خليفة لهم، فعُرف بالصدق والرحمة والعدل.", "وكان شديد الرأفة بالمسلمين، يخفف عنهم، ويقف مع الضعفاء والفقراء."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب المهاجرين وفضلهم، حديث ٣٦٥٣؛ صحيح البخاري، كتاب فضائل الصحابة، باب مناقب بلال بن رباح، حديث ٣٧٥٤؛ القرآن الكريم، سورة التوبة، الآية ٤٠؛ سير أعلام النبلاء للذهبي، ترجمة أبي بكر الصديق.", "q": "من صاحب النبي ﷺ في الغار؟", "opts": ["أبو بكر رضي الله عنه", "عمر رضي الله عنه", "عثمان رضي الله عنه"], "ans": 0}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "عمر بن الخطاب رضي الله عنه", "beats": ["عمر بن الخطاب رضي الله عنه من أعظم الصحابة، عُرف بعدله وقوته في الحق. قال النبي ﷺ: إن يكن في أمتي محدَّثون فهو عمر.", "كان يخرج في الليل يتفقد الناس بنفسه، ويحمل الطعام للفقراء، ويسأل عن حال الرعية. وفي زمنه فُتحت بلاد كثيرة وانتشر العدل، وكان رحيمًا بالضعفاء شديدًا على الظالمين، يخاف الله في كل ما يفعله.", "وكان يجلس للناس ويسمع شكواهم، ولا يرد أحدًا جاء يطلب حقه."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب عمر بن الخطاب، حديث ٣٦٨٩؛ سير أعلام النبلاء، ترجمة عمر بن الخطاب؛ الاستيعاب لابن عبد البر، ترجمة عمر بن الخطاب.", "q": "بماذا اشتهر عمر بن الخطاب رضي الله عنه؟", "opts": ["بعدله", "بشعره", "بحبه للدنيا"], "ans": 0}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "عثمان بن عفان رضي الله عنه", "beats": ["عثمان بن عفان رضي الله عنه من السابقين إلى الإسلام، وكان تاجرًا كريمًا ينفق ماله في سبيل الله. دخل النبي ﷺ حائطًا وأمر أبا موسى بحراسة بابه، فجاء أبو بكر ثم عمر ثم عثمان، فقال النبي ﷺ لكل واحد منهم: بشّره بالجنة.", "وكان عثمان شديد الحياء، وفي عهده كُتب القرآن في مصاحف بقيت تتلى إلى اليوم. وكان يفرح بعطاء المال في الخير، ولا يخاف الفقر."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب عثمان بن عفان، حديث ٣٦٩٥؛ سير أعلام النبلاء، ترجمة عثمان بن عفان؛ الاستيعاب، ترجمة عثمان بن عفان.", "q": "بماذا بشّر النبي ﷺ عثمان بن عفان رضي الله عنه؟", "opts": ["بمال كثير", "بسفر بعيد", "بالجنة"], "ans": 2}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "علي بن أبي طالب رضي الله عنه", "beats": ["علي بن أبي طالب رضي الله عنه ابن عم النبي ﷺ وزوج ابنته فاطمة، وأول من أسلم من الصبيان. في غزوة خيبر قال النبي ﷺ: لأعطين الراية غدًا رجلًا يحبه الله ورسوله، فأعطاها عليًا ففتح الله على يديه.", "وقال له ﷺ: أنت مني بمنزلة هارون من موسى، إلا أنه لا نبي بعدي. وكان علي شجاعًا عالمًا عادلًا يحكم بالحق.", "وكان مع النبي ﷺ في كل مشهد، وشهد معه أكثر الغزوات."], "source": "صحيح البخاري، كتاب الجهاد والسير، باب فضل من أسلم على يديه رجل، حديث ٣٠٠٩؛ صحيح البخاري، كتاب فضائل الصحابة، باب مناقب علي بن أبي طالب، حديث ٣٧٠٦؛ سير أعلام النبلاء، ترجمة علي بن أبي طالب.", "q": "من الذي أعطاه النبي ﷺ الراية في غزوة خيبر؟", "opts": ["علي رضي الله عنه", "عمر رضي الله عنه", "أبو عبيدة رضي الله عنه"], "ans": 0}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "بلال بن رباح رضي الله عنه", "beats": ["بلال بن رباح رضي الله عنه كان عبدًا عند أمية بن خلف، فلما أسلم عُذّب في رمضاء مكة، فصبر وثبت يردد: أحدٌ أحد. فمرّ به أبو بكر فاشتراه وأعتقه.", "صار بلال مؤذن النبي ﷺ، وأول من أذّن للمسلمين. وقال له النبي ﷺ يومًا: إني سمعت صوت قدميك في الجنة، فسأله عن عمله، فقال: ما توضّأت إلا صلّيت.", "وكان بلال رضي الله عنه رجلًا صابرًا محبوبًا بين المسلمين، يصلي كثيرًا."], "source": "صحيح البخاري، كتاب التهجد، باب فضل الطهور بالليل والنهار وفضل الصلاة بعد الوضوء، حديث ١١٤٩؛ صحيح البخاري، كتاب فضائل الصحابة، باب مناقب بلال بن رباح مولى أبي بكر، حديث ٣٧٥٤؛ سير أعلام النبلاء، ترجمة بلال بن رباح.", "q": "من الذي اشترى بلالًا فأعتقه؟", "opts": ["عمر رضي الله عنه", "علي رضي الله عنه", "أبو بكر رضي الله عنه"], "ans": 2}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "خديجة بنت خويلد رضي الله عنها", "beats": ["خديجة بنت خويلد رضي الله عنها أول من آمن بالنبي ﷺ، وواسته بمالها ونفسها. لما رجع ﷺ من غار حراء خائفًا قالت له: كلا والله لا يخزيك الله أبدًا، إنك لتصل الرحم وتحمل الكل وتكسب المعدوم.", "بشّرها الله ببيت في الجنة من قصب، وأرسل لها السلام مع جبريل. وكان النبي ﷺ يذكرها ويُثني عليها بعد موتها.", "وكانت رضي الله عنها تُعرف بالعقل والحكمة، ويُرجَع إلى رأيها في الأمور."], "source": "صحيح البخاري، كتاب مناقب الأنصار، باب تزويج النبي ﷺ خديجة وفضلها، حديث ٣٨١٦؛ صحيح البخاري، كتاب بدء الوحي، حديث ٣؛ سير أعلام النبلاء، ترجمة خديجة بنت خويلد.", "q": "من أول من آمن بالنبي ﷺ؟", "opts": ["عائشة رضي الله عنها", "خديجة رضي الله عنها", "أم سلمة رضي الله عنها"], "ans": 1}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "عائشة بنت أبي بكر رضي الله عنها", "beats": ["عائشة بنت أبي بكر رضي الله عنها زوج النبي ﷺ، وكانت من أعلم الناس بالدين. في سفر لها فقدت عقدًا، فتوقف المسلمون يبحثون عنه ولم يجدوا ماءً للصلاة، فأنزل الله آية التيمم، ففرح المسلمون بذلك.", "روت عائشة عن النبي ﷺ أحاديث كثيرة، وكان كبار الصحابة يسألونها عن أمور الدين، فصارت من أكثر الصحابة علمًا ورواية. وكان بيتها مدرسة يسمع فيها الناس حديث النبي ﷺ."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب فضل عائشة، حديث ٣٧٧٣؛ سير أعلام النبلاء، ترجمة عائشة أم المؤمنين.", "q": "ما سبب نزول آية التيمم في قصة عائشة رضي الله عنها؟", "opts": ["مرضها", "سفرها إلى الشام", "فقدان عقدها وتوقف المسلمين عن الماء"], "ans": 2}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "فاطمة بنت النبي ﷺ", "beats": ["فاطمة بنت النبي ﷺ رضي الله عنها، أم الحسن والحسين، وزوجة علي بن أبي طالب. قال النبي ﷺ: فاطمة بضعة مني، فمن أغضبها أغضبني.", "كانت تشبه أباها في أخلاقه وهديه، وتصبر على شدة العيش، وتخدم بيتها بيدها، وتعلّم أولادها الخير. وكان النبي ﷺ يحبها ويوصي بها، فكانت من أعظم نساء الأمة وأطهرهن سيرة.", "وكان بيتها بيت النبوة، تربّى فيه الحسن والحسين على محبة الله ورسوله."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب قرابة رسول الله ﷺ، حديث ٣٧١٤؛ سير أعلام النبلاء، ترجمة فاطمة بنت رسول الله ﷺ.", "q": "ماذا قال النبي ﷺ عن فاطمة رضي الله عنها؟", "opts": ["فاطمة بضعة مني", "فاطمة أول من أسلم", "فاطمة من المهاجرات الأول"], "ans": 0}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "سعد بن أبي وقاص رضي الله عنه", "beats": ["سعد بن أبي وقاص رضي الله عنه من السابقين إلى الإسلام، وهو من بني زهرة وخال النبي ﷺ. قال عن نفسه: كنت أول من رمى بسهم في سبيل الله.", "وكان مع النبي ﷺ في الشدائد، يصف جوعهم وقلة طعامهم، ويبقى ثابتًا. عُرف بالشجاعة والصدق، وكان الناس يأخذون عنه العلم، فصار من كبار الصحابة.", "وكان رضي الله عنه من أعيان الصحابة، يُستشار في الأمور ويُرجَع إليه."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب سعد بن أبي وقاص الزهري، حديث ٣٧٢٨؛ سير أعلام النبلاء، ترجمة سعد بن أبي وقاص.", "q": "بماذا كان سعد بن أبي وقاص رضي الله عنه أول الناس؟", "opts": ["أول من أذّن", "أول من رمى بسهم في سبيل الله", "أول من جمع القرآن"], "ans": 1}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "مصعب بن عمير رضي الله عنه", "beats": ["مصعب بن عمير رضي الله عنه كان فتى مكة أنعمهم عيشًا، فلما أسلم ترك النعيم كله لله. أرسله النبي ﷺ إلى المدينة قبل الهجرة يعلّم الناس القرآن والإسلام، فأسلم على يديه عدد كبير من الأنصار.", "وفي غزوة أُحد حمل راية المسلمين، فثبت حتى استُشهد. ترك الدنيا وآثر الآخرة، فصار مثالًا في الإيثار والصدق مع الله.", "وكان شابًا قوي الإيمان، لا يخاف في الله لومة لائم."], "source": "صحيح البخاري، كتاب المغازي، باب من قُتل من المسلمين يوم أُحد، حديث ٤٠٨٢؛ سيرة ابن هشام، «العقبة الأولى ومصعب بن عمير»؛ سير أعلام النبلاء، ترجمة مصعب بن عمير.", "q": "إلى أين أرسل النبي ﷺ مصعب بن عمير قبل الهجرة؟", "opts": ["إلى الطائف", "إلى الشام", "إلى المدينة يعلّم الناس القرآن"], "ans": 1}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "أنس بن مالك رضي الله عنه", "beats": ["أنس بن مالك رضي الله عنه خدم النبي ﷺ عشر سنين وهو غلام صغير. قال: خدمت النبي ﷺ عشر سنين، فما قال لي قط: أُف، ولا قال لشيء فعلته: لم فعلته، ولا لشيء لم أفعله: ألا فعلته.", "وكان النبي ﷺ يدعو له، فبارك الله في عمره وماله وولده. روى أنس عن النبي ﷺ أحاديث كثيرة، ونفع الله بها المسلمين.", "وكان يفتخر بخدمة النبي ﷺ، ويحمد الله أن جعله خادمًا لنبيه."], "source": "صحيح البخاري، كتاب الأدب، باب حسن الخلق والسخاء وما يُكره من البخل، حديث ٦٠٣٨؛ صحيح مسلم، كتاب الفضائل، باب كان رسول الله ﷺ أحسن الناس خلقًا، حديث ٢٣٠٩؛ سير أعلام النبلاء، ترجمة أنس بن مالك.", "q": "كم سنة خدم أنس بن مالك رضي الله عنه النبي ﷺ؟", "opts": ["عشر سنين", "خمس سنين", "عشرين سنة"], "ans": 0}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "title": "أبو عبيدة بن الجراح رضي الله عنه", "beats": ["أبو عبيدة عامر بن الجراح رضي الله عنه من السابقين إلى الإسلام، قال فيه النبي ﷺ: لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح. عُرف بالأمانة والتواضع والعدل، وكان من قادة المسلمين في الشام، يحب جنده ويحبه الناس.", "وكان يخشى الله في ولايته، ويقضي بين الناس بالحق، ولا يطلب دنيا ولا شهرة. وكان يوصي قوّاده بالرفق بالناس، وبالعدل في الحكم بينهم."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب أبي عبيدة بن الجراح، حديث ٣٧٤٤؛ سير أعلام النبلاء، ترجمة أبي عبيدة بن الجراح؛ الاستيعاب، ترجمة أبي عبيدة بن الجراح.", "q": "بماذا وصف النبي ﷺ أبا عبيدة بن الجراح رضي الله عنه؟", "opts": ["بأنه أمين هذه الأمة", "بأنه سيف الله", "بأنه شاعر النبي ﷺ"], "ans": 0}];
+var PORTRAIT = 'bilal-child-portrait.jpg';
+var SCENES = {
+ nur: '<svg viewBox="0 0 360 190" role="img" aria-label="مشهد رمزي: نور فوق جبال مكة">'
+  + '<defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="100%" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>'
+  + '<rect width="360" height="190" fill="#0E1B26"/>'
+  + '<circle cx="60" cy="34" r="1.6" fill="#fff" opacity=".8"/><circle cx="300" cy="26" r="1.3" fill="#fff" opacity=".7"/>'
+  + '<circle cx="250" cy="52" r="1.7" fill="#fff" opacity=".6"/><circle cx="120" cy="22" r="1.2" fill="#fff" opacity=".6"/>'
+  + '<circle cx="180" cy="96" r="66" fill="url(#g1)"/>'
+  + '<circle cx="180" cy="96" r="15" fill="#FFE9A8" opacity=".95"><animate attributeName="r" values="15;18;15" dur="2.6s" repeatCount="indefinite"/></circle>'
+  + '<path d="M0 190 L70 118 L120 152 L175 104 L235 158 L300 116 L360 160 L360 190 Z" fill="#173042"/>'
+  + '<path d="M0 190 L60 150 L140 176 L230 146 L320 178 L360 164 L360 190 Z" fill="#0B1620"/>'
+  + '</svg>',
+ cave: '<svg viewBox="0 0 360 190" role="img" aria-label="مشهد رمزي: غار بلا رسم أشخاص">'
+  + '<rect width="360" height="190" fill="#0E1B26"/>'
+  + '<circle cx="52" cy="30" r="1.5" fill="#fff" opacity=".7"/><circle cx="312" cy="40" r="1.3" fill="#fff" opacity=".6"/>'
+  + '<path d="M0 190 L0 96 C40 62 96 50 150 58 L150 190 Z" fill="#1B3140"/>'
+  + '<path d="M360 190 L360 88 C320 56 262 46 210 56 L210 190 Z" fill="#1B3140"/>'
+  + '<path d="M150 190 L150 78 C176 62 184 62 210 78 L210 190 Z" fill="#0A131B"/>'
+  + '<circle cx="180" cy="120" r="10" fill="#FFE9A8" opacity=".9"><animate attributeName="opacity" values=".9;.45;.9" dur="3s" repeatCount="indefinite"/></circle>'
+  + '<circle cx="180" cy="120" r="26" fill="#FFE9A8" opacity=".14"/>'
+  + '</svg>'
+};
+
+var AC = null;
+function beep(f, d) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = f; g.gain.value = .06;
+    o.connect(g); g.connect(AC.destination); o.start(); o.stop(AC.currentTime + (d || .09));
+  } catch (e) {}
+}
+function confetti() {
+  var box = document.createElement('div'); box.className = 'confetti';
+  var cols = ['#C9A227','#E3C766','#5A1626','#74202F','#2F6B5A'];
+  for (var i = 0; i < 40; i++) {
+    var s = document.createElement('i');
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.top = '-20px';
+    s.style.background = cols[i % cols.length];
+    s.style.animationDelay = (Math.random() * .5) + 's';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 2400);
+}
+
+var cards = document.getElementById('cards');
+DATA.forEach(function (it, i) {
+  var el = document.createElement('div');
+  el.className = 'card';
+  el.innerHTML = '<div class="cover">' + SCENES[it.key === 'seerah' ? 'nur' : 'cave'] + '</div>'
+    + '<div class="t"><em>' + it.label + '</em><b>' + it.title + '</b>'
+    + '<span>' + it.beats.length + ' وقفات · المصدر على الكارت · سؤال في الآخر</span></div>'
+    + '<button class="go" type="button">افتح</button>';
+  el.addEventListener('click', function () { openStory(i); });
+  cards.appendChild(el);
+});
+
+var story = document.getElementById('story');
+var sbody = document.getElementById('sbody');
+var stitle = document.getElementById('stitle');
+var dots = document.getElementById('dots');
+var cur = 0, step = 0;
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
+function saw(t){return esc(t).replace(/\uFDFA/g,'<span class="saw">\uFDFA</span>');}
+
+function openStory(i) {
+  cur = i; step = 0;
+  stitle.textContent = DATA[i].title;
+  dots.innerHTML = DATA[i].beats.map(function () { return '<i></i>'; }).join('');
+  sbody.innerHTML = '';
+  story.classList.add('on');
+  sbody.scrollTop = 0;
+  renderStep();
+}
+
+function renderStep() {
+  var it = DATA[cur];
+  var dotsEls = dots.querySelectorAll('i');
+  for (var k = 0; k < dotsEls.length; k++) dotsEls[k].className = k <= step ? 'on' : '';
+
+  var head = document.createElement('div');
+  head.className = 'narr';
+  head.innerHTML = '<div class="av"><img src="' + PORTRAIT + '" alt="بلال"></div>'
+    + '<div class="bubble">' + (step === 0 ? 'تعالى نعرف الحكاية… أنا بلال هحكيلك.' : 'كمّل معايا…') + '</div>';
+  sbody.appendChild(head);
+
+  if (step === 0) {
+    var sc = document.createElement('div');
+    sc.className = 'scene';
+    sc.innerHTML = SCENES[it.key === 'seerah' ? 'nur' : 'cave'];
+    sbody.appendChild(sc);
+  }
+
+  for (var j = 0; j <= step; j++) {
+    if (sbody.querySelector('[data-b="' + j + '"]')) continue;
+    var b = document.createElement('div');
+    b.className = 'beat';
+    b.setAttribute('data-b', j);
+    b.innerHTML = saw(it.beats[j]);
+    sbody.appendChild(b);
+  }
+
+  var old = sbody.querySelector('.foot'); if (old) old.remove();
+  var oldq = sbody.querySelector('.quizwrap'); if (oldq) oldq.remove();
+
+  var foot = document.createElement('div');
+  foot.className = 'foot';
+  if (step < it.beats.length - 1) {
+    var more = document.createElement('button');
+    more.className = 'btn gold'; more.type = 'button'; more.textContent = 'كمّل الحكاية';
+    more.onclick = function () { step++; renderStep(); sbody.scrollTop = sbody.scrollHeight; };
+    foot.appendChild(more);
+  } else {
+    var q = document.createElement('button');
+    q.className = 'btn primary'; q.type = 'button'; q.textContent = 'يلا نلعب سؤال';
+    q.onclick = function () { renderQuiz(); };
+    foot.appendChild(q);
+  }
+  sbody.appendChild(foot);
+  sbody.scrollTop = sbody.scrollHeight;
+}
+
+function renderQuiz() {
+  var it = DATA[cur];
+  var old = sbody.querySelector('.foot'); if (old) old.remove();
+  var wrap = document.createElement('div');
+  wrap.className = 'quizwrap';
+  wrap.innerHTML = '<div class="quiz"><div class="qh"><span class="em">🎯</span><span>' + it.q + '</span></div>'
+    + '<div id="opts"></div><div class="fb" id="fb"></div><div class="win" id="win">أحسنت! إجابة صحيحة 🎉</div></div>'
+    + '<div class="src"><b>المصدر:</b> ' + it.source + '</div>';
+  sbody.appendChild(wrap);
+  var opts = wrap.querySelector('#opts');
+  it.opts.forEach(function (o, idx) {
+    var b = document.createElement('button');
+    b.className = 'opt'; b.type = 'button'; b.textContent = o;
+    b.onclick = function () {
+      if (idx === it.ans) {
+        b.classList.add('ok');
+        wrap.querySelector('#fb').className = 'fb ok';
+        wrap.querySelector('#fb').textContent = 'صح! برافو عليك 👏';
+        wrap.querySelector('#win').classList.add('on');
+        beep(880, .12); setTimeout(function () { beep(1180, .16); }, 130);
+        confetti();
+        opts.querySelectorAll('button').forEach(function (x) { x.disabled = true; });
+      } else {
+        b.classList.add('no');
+        wrap.querySelector('#fb').className = 'fb no';
+        wrap.querySelector('#fb').textContent = 'مش دي الإجابة — جرّب تاني بهدوء 🙂';
+        setTimeout(function () { b.classList.remove('no'); b.disabled = true; }, 700);
+      }
+    };
+    opts.appendChild(b);
+  });
+  sbody.scrollTop = sbody.scrollHeight;
+}
+
+document.getElementById('sx').onclick = function () { story.classList.remove('on'); };
+if (location.search.indexOf('open=') > -1) { openStory(parseInt(location.search.split('open=')[1],10) || 0); }
+</script>
+</body>
+</html>
