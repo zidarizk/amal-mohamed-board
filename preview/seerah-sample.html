@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>عيّنة السيرة والصحابة — أكاديمية أمل</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--maroon:#5A1626;--maroon2:#74202F;--gold:#C9A227;--gold2:#E3C766;--cream:#FAF4E8;--ink:#2A1A16;--muted:#7A6257;--line:#EADFC8}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--cream);color:var(--ink);
+  font-family:'Baloo Bhaijaan 2',system-ui,sans-serif;-webkit-text-size-adjust:100%}
+body{background:radial-gradient(circle at 12% 4%,#FFF9EC 0,transparent 42%),radial-gradient(circle at 88% 94%,#F3E3C4 0,transparent 46%),var(--cream);min-height:100vh}
+.hdr{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-bottom:3px solid var(--gold);
+  padding:10px 12px;display:flex;align-items:center;gap:10px;position:sticky;top:0;z-index:5}
+.hdr .bt{display:flex;flex-direction:column;line-height:1.15}
+.hdr b{font-family:Amiri,serif;font-size:20px}
+.hdr small{font-size:9.5px;letter-spacing:2.4px;color:#F0DCA0;direction:ltr;text-align:right;font-weight:700}
+.hdr span.sub{font-size:10.5px;color:#EBD9BF}
+.hdr .x{margin-inline-start:auto;width:42px;height:42px;border-radius:12px;border:1px solid rgba(240,220,160,.45);
+  background:rgba(255,255,255,.12);color:#F0DCA0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit}
+.wrap{padding:14px 12px 30px;max-width:560px;margin:0 auto}
+h1{font-family:Amiri,serif;font-size:24px;color:var(--maroon);margin:6px 0 2px}
+.lead{font-size:12.5px;color:var(--muted);margin:0 0 14px;line-height:1.8}
+.card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:10px;display:flex;gap:10px;align-items:center;
+  margin-bottom:12px;cursor:pointer;box-shadow:0 10px 22px -16px rgba(90,22,38,.6);transition:transform .12s}
+.card:active{transform:scale(.985)}
+.cover{width:74px;height:88px;border-radius:14px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(160deg,var(--maroon2),#45101C);box-shadow:inset 0 0 0 2px rgba(227,199,102,.45)}
+.cover svg{width:56px;height:66px}
+.card .t{flex:1;min-width:0}
+.card .t b{display:block;font-size:15px;line-height:1.35}
+.card .t span{font-size:11.5px;color:var(--muted)}
+.card .go{flex:none;border:0;border-radius:12px;padding:9px 14px;font-family:inherit;font-weight:800;font-size:13px;
+  color:#4A1220;background:linear-gradient(180deg,var(--gold2),var(--gold))}
+.note{font-size:11.5px;line-height:1.9;color:var(--muted);background:#FFF8E8;border:1px dashed #D9BE7E;border-radius:14px;padding:10px 12px}
+
+/* ===== شاشة القصة ===== */
+.story{position:fixed;inset:0;z-index:20;display:none;flex-direction:column;background:var(--cream)}
+.story.on{display:flex}
+.sbar{background:linear-gradient(135deg,var(--maroon),var(--maroon2));color:#fff;border-bottom:3px solid var(--gold);
+  padding:9px 12px;display:flex;align-items:center;gap:10px}
+.sbar b{flex:1;font-size:15px;line-height:1.3}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:rgba(240,220,160,.35)}
+.dots i.on{background:var(--gold2)}
+.sbar .x{width:42px;height:42px;border-radius:12px;border:1px solid rgba(240,220,160,.45);background:rgba(255,255,255,.12);
+  color:#F0DCA0;font-size:19px;font-weight:800;cursor:pointer;font-family:inherit;flex:none}
+.sbody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:10px 12px 26px;max-width:560px;margin:0 auto;width:100%}
+.narr{display:flex;align-items:center;gap:9px;margin-bottom:10px}
+.narr .av{width:52px;height:52px;flex:none;border-radius:50%;background:#FFF6DF;border:2px solid var(--gold2);overflow:hidden}
+.bubble{background:#fff;border:1px solid var(--line);border-radius:16px;padding:9px 12px;font-size:12.5px;font-weight:700;color:var(--maroon);position:relative}
+.bubble:after{content:"";position:absolute;inset-inline-start:-7px;top:16px;width:12px;height:12px;background:#fff;
+  border-inline-start:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.scene{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#12202B;margin-bottom:10px}
+.scene svg{display:block;width:100%;height:auto}
+.beat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px 14px;margin-bottom:10px;
+  font-size:16.5px;line-height:2;animation:slide .35s ease both}
+@keyframes slide{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.src{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:10.5px;line-height:1.85;color:var(--muted)}
+.src b{color:var(--maroon);font-size:10.5px}
+.foot{display:flex;gap:8px;margin-top:4px}
+.btn{border:0;border-radius:14px;padding:13px 16px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer;flex:1}
+.btn.primary{background:linear-gradient(180deg,var(--maroon2),var(--maroon));color:#fff}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#4A1220}
+.quiz{background:#fff;border:1px solid var(--line);border-radius:20px;padding:14px;margin-top:4px}
+.quiz .qh{font-size:16px;font-weight:800;color:var(--maroon);margin-bottom:10px;display:flex;gap:8px;align-items:center}
+.quiz .qh .em{width:30px;height:30px;border-radius:50%;background:#FFF3D4;display:grid;place-items:center;border:1px solid var(--gold2)}
+.opt{display:block;width:100%;text-align:right;background:#FFFCF4;border:2px solid var(--line);border-radius:14px;
+  padding:13px 14px;margin-bottom:9px;font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);cursor:pointer;transition:.15s}
+.opt:active{transform:scale(.99)}
+.opt.ok{border-color:var(--gold);background:#FFF3D4;color:#4A1220}
+.opt.no{border-color:#E9B4AE;background:#FDECEB;color:#8E1B15;animation:shake .4s}
+@keyframes shake{0%,100%{transform:none}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.fb{margin-top:6px;font-size:13px;font-weight:800;min-height:22px}
+.fb.ok{color:#0f7a55}.fb.no{color:#8E1B15}
+.win{margin-top:10px;background:#FFF3D4;border:1px solid var(--gold2);border-radius:16px;padding:12px;text-align:center;
+  font-weight:800;color:var(--maroon);display:none}
+.win.on{display:block;animation:pop .4s}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+.confetti{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}
+.confetti i{position:absolute;width:9px;height:14px;border-radius:2px;animation:fall 1.6s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg);opacity:.2}}
+</style>
+</head>
+<body>
+<div class="hdr">
+  <div class="bt"><b>أكاديمية أمل</b><small>Hope Academy</small><span class="sub">المعلمة أمال محمد · خادمة القرآن</span></div>
+</div>
+
+<div class="wrap" id="home">
+  <h1>عيّنة السيرة والصحابة</h1>
+  <p class="lead">قصة واحدة من كل قسم بالشكل الجديد: طفل راوي + مشهد رمزي + مصدر ظاهر على الكارت + سؤال مرح في الآخر.</p>
+  <div id="cards"></div>
+  <div class="note">في العيّنة دي: مفيش رسم للنبي ﷺ ولا للصحابة. اللي بيظهر هو «حكيم» الراوي، ومشهد رمزي (نور / غار). المصادر مكتوبة كاملة على كل كارت، والأسئلة من الملف المراجع.</div>
+</div>
+
+<div class="story" id="story">
+  <div class="sbar">
+    <button class="x" id="sx" type="button" aria-label="إغلاق">✕</button>
+    <b id="stitle">قصة</b>
+    <div class="dots" id="dots"></div>
+  </div>
+  <div class="sbody" id="sbody"></div>
+</div>
+
+<script>
+var DATA = [{"key": "seerah", "label": "السيرة النبوية", "scene": "nur", "title": "مولد النبي ﷺ ونشأته يتيمًا", "beats": ["وُلد النبي محمد ﷺ في مكة المكرمة، في العام الذي سُمّي عام الفيل. مات أبوه عبد الله قبل أن يُولد، فكفله جدّه عبد المطلب، ثم مات جدّه وهو في سنّ صغيرة، فكفله عمّه أبو طالب.", "نشأ ﷺ يتيمًا فقيرًا، يرعى الغنم، ويحفظ الأمانة، ويبتعد عن أخلاق أهل الجاهلية. رعاه الله في صغره، وذكّره الله بعد ذلك بهذه النعمة فقال: ﴿أَلَمْ يَجِدْكَ يَتِيمًا فَآوَى﴾."], "source": "القرآن الكريم، سورة الضحى، الآيات ٦–٨؛ الرحيق المختوم للمباركفوري، «المولد وأربعون عامًا قبل النبوة»؛ البداية والنهاية لابن كثير، «مولده ﷺ عام الفيل».", "q": "أين وُلد النبي ﷺ؟", "opts": ["في المدينة المنورة", "في مكة المكرمة", "في الطائف"], "ans": 1}, {"key": "sahaba", "label": "صحابة رسول الله ﷺ", "scene": "cave", "title": "أبو بكر الصديق رضي الله عنه", "beats": ["أبو بكر الصديق رضي الله عنه أول من آمن من الرجال، وكان صاحب النبي ﷺ في الهجرة. وقف معه في الغار وقال: لو نظر أحدهم تحت قدميه لرآنا، فقال ﷺ: ما ظنك باثنين الله ثالثهما.", "أنفق ماله في سبيل الله، واشترى بلالًا فأعتقه. ولما مات النبي ﷺ ثبّت المسلمين، وكان أول خليفة لهم، فعُرف بالصدق والرحمة والعدل.", "وكان شديد الرأفة بالمسلمين، يخفف عنهم، ويقف مع الضعفاء والفقراء."], "source": "صحيح البخاري، كتاب فضائل الصحابة، باب مناقب المهاجرين وفضلهم، حديث ٣٦٥٣؛ صحيح البخاري، كتاب فضائل الصحابة، باب مناقب بلال بن رباح، حديث ٣٧٥٤؛ القرآن الكريم، سورة التوبة، الآية ٤٠؛ سير أعلام النبلاء للذهبي، ترجمة أبي بكر الصديق.", "q": "من صاحب النبي ﷺ في الغار؟", "opts": ["أبو بكر رضي الله عنه", "عمر رضي الله عنه", "عثمان رضي الله عنه"], "ans": 0}];
+
+var NARRATOR = '<svg viewBox="0 0 60 60" width="52" height="52" aria-hidden="true">'
+ + '<circle cx="30" cy="30" r="30" fill="#FFF6DF"/>'
+ + '<path d="M12 58c0-11 8-18 18-18s18 7 18 18z" fill="#2F6B5A"/>'
+ + '<circle cx="30" cy="26" r="12" fill="#F2C79B"/>'
+ + '<path d="M18 22c0-7 5-11 12-11s12 4 12 11c-4-3-8-4-12-4s-8 1-12 4z" fill="#5A1626"/>'
+ + '<circle cx="25" cy="27" r="1.9" fill="#2A1A16"/><circle cx="35" cy="27" r="1.9" fill="#2A1A16"/>'
+ + '<path d="M26 33c2 2 6 2 8 0" stroke="#2A1A16" stroke-width="1.8" fill="none" stroke-linecap="round"/>'
+ + '</svg>';
+
+var SCENES = {
+ nur: '<svg viewBox="0 0 360 190" role="img" aria-label="مشهد رمزي: نور فوق جبال مكة">'
+  + '<defs><radialGradient id="g1" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#FFE9A8" stop-opacity=".95"/><stop offset="100%" stop-color="#FFE9A8" stop-opacity="0"/></radialGradient></defs>'
+  + '<rect width="360" height="190" fill="#0E1B26"/>'
+  + '<circle cx="60" cy="34" r="1.6" fill="#fff" opacity=".8"/><circle cx="300" cy="26" r="1.3" fill="#fff" opacity=".7"/>'
+  + '<circle cx="250" cy="52" r="1.7" fill="#fff" opacity=".6"/><circle cx="120" cy="22" r="1.2" fill="#fff" opacity=".6"/>'
+  + '<circle cx="180" cy="96" r="66" fill="url(#g1)"/>'
+  + '<circle cx="180" cy="96" r="15" fill="#FFE9A8" opacity=".95"><animate attributeName="r" values="15;18;15" dur="2.6s" repeatCount="indefinite"/></circle>'
+  + '<path d="M0 190 L70 118 L120 152 L175 104 L235 158 L300 116 L360 160 L360 190 Z" fill="#173042"/>'
+  + '<path d="M0 190 L60 150 L140 176 L230 146 L320 178 L360 164 L360 190 Z" fill="#0B1620"/>'
+  + '</svg>',
+ cave: '<svg viewBox="0 0 360 190" role="img" aria-label="مشهد رمزي: غار بلا رسم أشخاص">'
+  + '<rect width="360" height="190" fill="#0E1B26"/>'
+  + '<circle cx="52" cy="30" r="1.5" fill="#fff" opacity=".7"/><circle cx="312" cy="40" r="1.3" fill="#fff" opacity=".6"/>'
+  + '<path d="M0 190 L0 96 C40 62 96 50 150 58 L150 190 Z" fill="#1B3140"/>'
+  + '<path d="M360 190 L360 88 C320 56 262 46 210 56 L210 190 Z" fill="#1B3140"/>'
+  + '<path d="M150 190 L150 78 C176 62 184 62 210 78 L210 190 Z" fill="#0A131B"/>'
+  + '<circle cx="180" cy="120" r="10" fill="#FFE9A8" opacity=".9"><animate attributeName="opacity" values=".9;.45;.9" dur="3s" repeatCount="indefinite"/></circle>'
+  + '<circle cx="180" cy="120" r="26" fill="#FFE9A8" opacity=".14"/>'
+  + '<path d="M150 92 L210 92 M150 104 L210 104 M150 116 L210 116 M150 128 L210 128" stroke="#C9A227" stroke-width="1" opacity=".35"/>'
+  + '</svg>'
+};
+
+var CELEB = 'https://zidarizk.github.io/amal-mohamed-board/amal-celebrate-2-hype-kids-fw-56b17433.mp3';
+var AC = null;
+function beep(f, d) {
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    var o = AC.createOscillator(), g = AC.createGain();
+    o.type = 'sine'; o.frequency.value = f;
+    g.gain.value = .06; o.connect(g); g.connect(AC.destination);
+    o.start(); o.stop(AC.currentTime + (d || .09));
+  } catch (e) {}
+}
+function celebrate() {
+  beep(880, .12);
+  try { var a = new Audio(CELEB); a.volume = .55; a.play().catch(function(){}); } catch (e) {}
+}
+function confetti() {
+  var box = document.createElement('div');
+  box.className = 'confetti';
+  var cols = ['#C9A227','#E3C766','#5A1626','#74202F','#2F6B5A'];
+  for (var i = 0; i < 42; i++) {
+    var s = document.createElement('i');
+    s.style.insetInlineStart = Math.random() * 100 + '%';
+    s.style.top = '-20px';
+    s.style.background = cols[i % cols.length];
+    s.style.animationDelay = (Math.random() * .5) + 's';
+    box.appendChild(s);
+  }
+  document.body.appendChild(box);
+  setTimeout(function () { box.remove(); }, 2300);
+}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c];});}
+
+function buildHome() {
+  var h = '';
+  DATA.forEach(function (s, i) {
+    h += '<div class="card" data-i="' + i + '">' +
+      '<div class="cover">' + SCENES[s.scene].replace('<svg','<svg width="56" height="66"') + '</div>' +
+      '<div class="t"><b>' + esc(s.title) + '</b><span>' + esc(s.label) + ' · قصة + سؤال</span></div>' +
+      '<button class="go" type="button">افتح</button></div>';
+  });
+  document.getElementById('cards').innerHTML = h;
+  document.getElementById('cards').addEventListener('click', function (e) {
+    var c = e.target.closest ? e.target.closest('.card') : null;
+    if (!c) return;
+    beep(660);
+    openStory(+c.getAttribute('data-i'));
+  });
+}
+
+var CUR = null, STEP = 0;
+
+function openStory(i) {
+  CUR = DATA[i]; STEP = 0;
+  document.getElementById('stitle').textContent = CUR.title;
+  document.getElementById('story').classList.add('on');
+  document.getElementById('sbody').scrollTop = 0;
+  render();
+}
+function closeStory() {
+  document.getElementById('story').classList.remove('on');
+}
+
+function render() {
+  var s = CUR, body = document.getElementById('sbody');
+  var dots = '';
+  for (var d = 0; d < s.beats.length; d++) dots += '<i class="' + (d <= STEP ? 'on' : '') + '"></i>';
+  document.getElementById('dots').innerHTML = dots;
+
+  var h = '';
+  h += '<div class="narr"><div class="av">' + NARRATOR + '</div>' +
+    '<div class="bubble">' + (STEP === 0 ? 'تعالى نعرف الحكاية… أنا حكيم هحكيلك' : 'كمّل معايا…') + '</div></div>';
+  h += '<div class="scene">' + SCENES[s.scene] + '</div>';
+  for (var b = 0; b <= STEP; b++) {
+    h += '<div class="beat">' + esc(s.beats[b]) +
+      '<div class="src"><b>المصدر:</b> ' + esc(s.source) + '</div></div>';
+  }
+  if (STEP < s.beats.length - 1) {
+    h += '<div class="foot"><button class="btn primary" id="next" type="button">التالي</button></div>';
+  } else {
+    h += '<div class="quiz"><div class="qh"><span class="em">❓</span><span>' + esc(s.q) + '</span></div>' +
+      '<div id="opts"></div><div class="fb" id="fb"></div><div class="win" id="win">أحسنت! 🎉</div></div>';
+  }
+  body.innerHTML = h;
+  if (STEP < s.beats.length - 1) {
+    document.getElementById('next').addEventListener('click', function () {
+      STEP++; beep(720); render(); body.scrollTop = body.scrollHeight;
+    });
+  } else {
+    var o = '';
+    s.opts.forEach(function (t, i) { o += '<button class="opt" type="button" data-i="' + i + '">' + esc(t) + '</button>'; });
+    document.getElementById('opts').innerHTML = o;
+    document.getElementById('opts').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.opt') : null;
+      if (!btn) return;
+      var i = +btn.getAttribute('data-i');
+      var fb = document.getElementById('fb');
+      if (i === s.ans) {
+        btn.classList.add('ok');
+        fb.className = 'fb ok'; fb.textContent = 'إجابة صحيحة! أحسنتَ';
+        document.getElementById('win').classList.add('on');
+        celebrate(); confetti();
+        document.querySelectorAll('#opts .opt').forEach(function (x) { x.disabled = true; });
+      } else {
+        btn.classList.add('no');
+        fb.className = 'fb no'; fb.textContent = 'مش صح — جرّب تاني';
+        beep(220, .16);
+      }
+    });
+  }
+}
+
+document.getElementById('sx').addEventListener('click', function () { beep(520); closeStory(); });
+buildHome();
+</script>
+</body>
+</html>
