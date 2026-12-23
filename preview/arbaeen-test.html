@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>اختبار قسم الأربعين النووية (الشكل الجديد) — أكاديمية أمل</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@400;500;600;700;800&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;padding:0;background:#FAF4E8;color:#2A1A16;
+  font-family:'Baloo Bhaijaan 2','Noto Naskh Arabic',system-ui,sans-serif}
+.wrap{max-width:640px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:Amiri,'Noto Naskh Arabic',serif;font-size:24px;color:#5A1626;margin:0 0 6px}
+p{font-size:13px;color:#7A6257;line-height:1.9;margin:0 0 14px}
+button.go{border:0;border-radius:14px;padding:14px 18px;font-family:inherit;font-weight:800;font-size:15px;
+  background:linear-gradient(180deg,#74202F,#5A1626);color:#fff;cursor:pointer}
+.note{font-size:11px;color:#7A6257;margin-top:16px;line-height:1.9}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>قسم الأربعين النووية — الشكل الجديد</h1>
+  <p>صفحة اختبار للموديول الجديد بنفس شكل قسم السيرة: كارت لكل حديث، وقفات (النص ثم الشرح)، سؤال بعد كل وقفة، والمصدر ورقم الحديث على الكارت. المحتوى من ملف الأربعين الأصلي.</p>
+  <button class="go" id="open" type="button">افتح القسم</button>
+  <div class="note">مفيش رسم للنبي ﷺ ولا للصحابة. الراوي بلال.</div>
+</div>
+<script src="../js-arbaeen-data.js?v=40"></script>
+<script src="../js-arbaeen-v2.js?v=1"></script>
+<script>
+document.getElementById('open').addEventListener('click', function () {
+  if (window.Arbaeen) window.Arbaeen.open();
+});
+var m = location.search.match(/open=(\d+)/);
+if (m && window.Arbaeen) window.Arbaeen.go(parseInt(m[1], 10));
+else if (location.search.indexOf('list=1') > -1 && window.Arbaeen) window.Arbaeen.open();
+</script>
+</body>
+</html>
