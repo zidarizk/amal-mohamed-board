@@ -15,7 +15,8 @@
     } catch (e) {}
     return '';
   })();
-  var PORTRAIT = BASE + 'preview/bilal-child-portrait.jpg';
+  var PORTRAIT = BASE + 'preview/bilal-cartoon.png';
+  var NARR_VIDEO = BASE + 'preview/bilal-cartoon-speaking.mp4';
   var D = function (n) { return String(n).replace(/\d/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'[+d]; }); };
   function el(id) { return document.getElementById(id); }
   function byN(n) { for (var i = 0; i < DATA.items.length; i++) if (DATA.items[i].n === n) return DATA.items[i]; return null; }
@@ -65,7 +66,7 @@
     + '.ab2-card .go{flex:none;border:0;border-radius:12px;padding:9px 13px;font-family:inherit;font-weight:800;font-size:13px;'
     + 'color:#4a1220;background:linear-gradient(180deg,#e3c766,#c9a227)}'
     + '.ab2-narr{display:flex;align-items:flex-end;gap:9px;margin-bottom:10px}'
-    + '.ab2-narr img{width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 20%;'
+    + '.ab2-narr img,.ab2-narr video{width:58px;height:58px;cursor:pointer;border-radius:50%;object-fit:cover;object-position:50% 20%;'
     + 'border:2px solid #e3c766;flex:none;background:#f2e7d2}'
     + '.ab2-bub{flex:1;background:#fff;border:1px solid #eadfc8;border-radius:16px;padding:9px 12px;font-size:13px;'
     + 'font-weight:800;color:#5a1626}'
@@ -112,7 +113,7 @@
     } catch (e) {}
   }
   function celebrate() {
-    beep(880, .12); setTimeout(function () { beep(1180, .16); }, 130);
+    try { if (window.sfxCorrect) window.sfxCorrect(); else { beep(880, .12); setTimeout(function () { beep(1180, .16); }, 130); } } catch (e) { beep(880, .12); }
     try { if (window.Celebrate && window.Celebrate.play) window.Celebrate.play(); } catch (e) {}
     var box = document.createElement('div'); box.className = 'ab2-conf';
     var cols = ['#c9a227', '#e3c766', '#5a1626', '#74202f', '#2f6b5a'];
@@ -126,6 +127,26 @@
     }
     document.body.appendChild(box);
     setTimeout(function () { box.remove(); }, 2400);
+  }
+
+
+  var NARR_DONE = false;
+  /* الراوي: كليب بلال 8 ثواني بصوته، بيتشغّل أول ما الكارت يفتح، وبيتكرر بلمسة عليه */
+  function playNarr(scope) {
+    var v = scope.querySelector('video');
+    if (!v) return;
+    function go(muted) {
+      try {
+        v.muted = !!muted;
+        v.currentTime = 0;
+        var p = v.play();
+        if (p && p.catch) p.catch(function () {
+          if (!muted) { try { v.muted = true; v.play().catch(function () {}); } catch (e) {} }
+        });
+      } catch (e) {}
+    }
+    v.addEventListener('click', function (e) { e.preventDefault(); go(false); });
+    go(false);
   }
 
   function esc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
@@ -180,7 +201,7 @@
 
   function openHadith(n) {
     ensureOverlay(); styleOnce();
-    CUR = byN(n); STEP = 0;
+    CUR = byN(n); STEP = 0; NARR_DONE = false;
     if (!CUR) return;
     el('ab2Title').innerHTML = saw(CUR.title);
     el('ab2Ov').classList.add('on');
@@ -191,7 +212,7 @@
     var body = el('ab2Body');
     var it = CUR;
     var beats = beatsOf(it);
-    var h = '<div class="ab2-narr"><img src="' + PORTRAIT + '" alt="بلال">'
+    var h = '<div class="ab2-narr"><video class="ab2-vid" src="' + NARR_VIDEO + '" poster="' + PORTRAIT + '" muted playsinline webkit-playsinline preload="metadata" aria-label="بلال"></video>'
       + '<div class="ab2-bub">' + (STEP === 0 ? 'تعالى نسمع الحديث… أنا بلال هحكيلك.' : 'تمام! كمّل معايا…') + '</div>';
     if (it.audio) h += '<button class="ab2-play" id="ab2Play" type="button">▶ اسمع</button>';
     h += '</div>';
@@ -220,6 +241,7 @@
     }
 
     body.innerHTML = h;
+    if (STEP === 0 && !NARR_DONE) { NARR_DONE = true; playNarr(body); }
 
     body.querySelectorAll('.ab2-q').forEach(function (qEl) {
       var parts = qEl.getAttribute('data-q').split('-');
@@ -257,7 +279,7 @@
     var nx = el('ab2Next');
     if (nx) nx.addEventListener('click', function () { STEP++; renderStep(); body.scrollTop = body.scrollHeight; });
     var ag = el('ab2Again');
-    if (ag) ag.addEventListener('click', function () { STEP = 0; renderStep(); body.scrollTop = 0; });
+    if (ag) ag.addEventListener('click', function () { STEP = 0; NARR_DONE = false; renderStep(); body.scrollTop = 0; });
     var bk = el('ab2Back');
     if (bk) bk.addEventListener('click', function () { stopAudio(); el('ab2Title').textContent = 'الأربعين النووية'; renderList(); });
 
